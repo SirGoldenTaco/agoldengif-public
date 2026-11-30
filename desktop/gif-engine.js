@@ -73,7 +73,8 @@ function toolList() {
     get: t.get ? t.key : "", apt: !t.get && !WIN && t.apt ? "sudo apt install " + t.apt : "" }; });
 }
 // tool downloads go to Downloads/<this app's own name> tools (a test copy: "aGoldenGIF Test tools")
-const toolDownloads = () => path.join(app.getPath("downloads"), app.getName() + " tools");
+const toolDownloads = () => path.join(tf.dir(), ".downloads");      // inside the shared tools folder (never a folder in Downloads); emptied after each one
+setImmediate(() => { try { fs.rmdirSync(path.join(app.getPath("downloads"), app.getName() + " tools")); } catch {} });      // the old download folder in Downloads, if it was left empty
 const getting = new Map();
 async function getTool(e, key) {
   const t = TOOLS.find((x) => x.key === key && x.get); if (!t) return { ok: false, error: "Not available here." };
@@ -208,7 +209,7 @@ exports.setup = function () {
   ipcMain.handle("gif-job-drop", (_e, id) => { const j = jobs.get(String(id)); if (j && j.uploadId) dropUpload(j.uploadId); return dropJob(id); });
   ipcMain.handle("gif-links", (_e, on) => { linksOn = !!on; return linksOn; });
   ipcMain.handle("eng-tools", () => toolList());
-  ipcMain.handle("eng-tool-info", async (_e, key) => { try { return Object.assign({ ok: true, folder: path.basename(toolDownloads()) }, await SOURCES[String(key)]()); } catch (err) { return { ok: false, error: String(err.message || err) }; } });
+  ipcMain.handle("eng-tool-info", async (_e, key) => { try { return Object.assign({ ok: true, folder: "the aGolden tools folder (" + tf.dir() + ")" }, await SOURCES[String(key)]()); } catch (err) { return { ok: false, error: String(err.message || err) }; } });
   ipcMain.handle("eng-tool-get", (e, key) => getTool(e, String(key)));
   ipcMain.handle("eng-tool-site", (_e, key) => { const t = TOOLS.find((x) => x.key === key); if (t) shell.openExternal(t.site); });
 };

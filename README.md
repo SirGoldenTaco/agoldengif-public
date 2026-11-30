@@ -11,7 +11,7 @@ Makes smooth, small GIFs from your videos, on your own computer. For Windows and
   animated WebP, MP4 (with or without sound) or APNG. Options: frame rate, width, speed (0.25×–4×), normal, reverse or
   boomerang, quality, a "smaller file" slider, **fit under N MB** (it shrinks it until it fits, e.g. 10 MB for Discord),
   a caption, mirror, **Loop forever** (off at first: turn it on for a GIF that repeats), smoothing the seam of a loop.
-- **Save** puts it in Downloads/aGoldenGIF (or the folder you choose in Settings → Saving).
+- **Save** puts it in Documents/aGoldenGIF (or the folder you choose in Settings → Saving).
 - **Make GIFs from links** (optional, off: Settings → Links): a box where you paste a video's link (YouTube, Reddit, X,
   TikTok…), optionally only a part of it; **yt-dlp** downloads that video on your computer. Some sites' terms don't
   allow downloading: use it only where you may.
@@ -29,6 +29,10 @@ Makes smooth, small GIFs from your videos, on your own computer. For Windows and
 
 <sub>The screenshots are the app's own interface made from this code (the small *Web* label next to its name is the preview mode they were taken in). Paths shown are made up (`C:\Users\You\…`).</sub>
 
+## First start
+
+The first time you open it (and once after an update), a short **Start setup** goes through every setting, one screen at a time. Nothing changes unless you change it; **Skip the start setup** leaves everything as it is, and Settings → Start setup → **Run the start setup again** shows it again. **Ask before quitting** (Settings, off) makes the X and Quit ask first.
+
 ## The tools
 
 GIFs are made by free tools on your computer. **Settings → Tools** lists each one, whether it's found, and what it's for:
@@ -44,7 +48,7 @@ file from its own GitHub releases: ffmpeg from [BtbN's FFmpeg builds](https://gi
 [gifski](https://github.com/ImageOptim/gifski), [yt-dlp](https://github.com/yt-dlp/yt-dlp) and
 [ImageMagick](https://github.com/ImageMagick/ImageMagick). The file is checked against the SHA-256 GitHub gives for it
 before anything else, then put in the shared aGolden tools folder (ImageMagick: its own installer opens). The downloads go into
-Downloads/aGoldenGIF tools. yt-dlp, once you got it this way, also has **Get the newest** (sites change, and
+the .downloads folder inside the shared aGolden tools folder (emptied after each one). yt-dlp, once you got it this way, also has **Get the newest** (sites change, and
 yt-dlp follows). On Linux, ffmpeg and ImageMagick are installed with the command the list shows (for example
 `sudo apt install ffmpeg`). Every tool also has an **Its website** button.
 
@@ -78,10 +82,10 @@ made into GIFs on your computer and never leave it.
 
 ## What it writes on your computer
 
-The GIFs you save, in Downloads/aGoldenGIF (or your chosen folder); while you work, a temporary folder of its own
+The GIFs you save, in Documents/aGoldenGIF (or your chosen folder); while you work, a temporary folder of its own
 (previews, frames, the GIF being made), deleted when the app closes; in the app's own settings folder: its settings
 your Claude API key (only if you add one), the tools you get with Get it, and where the tools you chose with Choose a file… are; tool downloads in
-Downloads/aGoldenGIF tools.
+the .downloads folder inside the shared aGolden tools folder (emptied after each one).
 
 ## Licences
 
@@ -111,7 +115,11 @@ next to it in the app's folder when its download has one.
 
 ## Removing it
 
-**Windows:** Close it (also from the tray) and delete `aGoldenGIF.exe`, then `%APPDATA%\aGoldenGIF` and, if you want, your files in `Downloads\aGoldenGIF`. Tools you got with *Get it* are in `%LOCALAPPDATA%\aGolden tools` (other aGolden apps use them too: delete it only if none needs them). If you turned on *Start with Windows*, turn it off first.
+**From the app:** Settings → **Danger zone** (dark red, folded until you open it). Press a button 3 times, then the app asks once more and shows what will be deleted; nothing happens unless you say Yes. **Reset the app** deletes its settings and opens it again; **Uninstall** removes the app's own file (or, in an unzipped copy, only the files on its own list that are still exactly as built: same name, size and SHA-256), its Start menu shortcuts and starting with Windows; **Uninstall and delete its settings** does both. Folders go only if nothing else is left in them. One plain, visible command window does what only works once the app has closed. Files you saved with it always stay.
+
+**By hand:**
+
+**Windows:** Close it (also from the tray) and delete `aGoldenGIF.exe`, then `%APPDATA%\aGoldenGIF` and, if you want, your files in `Documents\aGoldenGIF`. Tools you got with *Get it* are in `%LOCALAPPDATA%\aGolden tools` (other aGolden apps use them too: delete it only if none needs them). If you turned on *Start with Windows*, turn it off first.
 
 **Linux:** Close it and delete `aGoldenGIF.AppImage`, then `~/.config/aGoldenGIF` and, if you want, `~/.local/share/aGolden tools`.
 
