@@ -1,0 +1,1301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>aGoldenGIF</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  .cols{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:12px;align-items:start}
+  @media (max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}}
+  .stageWrap{background:var(--well,#0d0f12);border:1px solid var(--line);border-radius:14px;padding:10px;display:flex;justify-content:center;align-items:center;min-height:200px}
+  .stage{position:relative;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;background:#000}
+  .stage video{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .stage .wait{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--dim);font-size:14px;text-align:center;padding:20px}
+  .crop{position:absolute;box-shadow:0 0 0 9999px rgba(0,0,0,.55);outline:2px solid var(--gold);cursor:move}
+  .crop::before,.crop::after{content:"";position:absolute;inset:33.33% 0;border-top:1px dashed rgba(227,179,65,.45);border-bottom:1px dashed rgba(227,179,65,.45);pointer-events:none}
+  .crop::after{inset:0 33.33%;border:0;border-left:1px dashed rgba(227,179,65,.45);border-right:1px dashed rgba(227,179,65,.45)}
+  .crop .h{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;background:var(--gold);border:2px solid #14161a;border-radius:50%;z-index:2}
+  .crop .h[data-h=n],.crop .h[data-h=s]{left:50%}.crop .h[data-h=e],.crop .h[data-h=w]{top:50%}
+  .crop .h[data-h=n],.crop .h[data-h=nw],.crop .h[data-h=ne]{top:0}.crop .h[data-h=s],.crop .h[data-h=sw],.crop .h[data-h=se]{top:100%}
+  .crop .h[data-h=w],.crop .h[data-h=nw],.crop .h[data-h=sw]{left:0}.crop .h[data-h=e],.crop .h[data-h=ne],.crop .h[data-h=se]{left:100%}
+  .crop .h[data-h=n],.crop .h[data-h=nw],.crop .h[data-h=ne]{margin-top:-3px}.crop .h[data-h=s],.crop .h[data-h=sw],.crop .h[data-h=se]{margin-top:-19px}
+  .crop .h[data-h=w],.crop .h[data-h=nw],.crop .h[data-h=sw]{margin-left:-3px}.crop .h[data-h=e],.crop .h[data-h=ne],.crop .h[data-h=se]{margin-left:-19px}
+  .crop .h[data-h=n],.crop .h[data-h=s]{cursor:ns-resize}.crop .h[data-h=e],.crop .h[data-h=w]{cursor:ew-resize}
+  .crop .h[data-h=nw],.crop .h[data-h=se]{cursor:nwse-resize}.crop .h[data-h=ne],.crop .h[data-h=sw]{cursor:nesw-resize}
+  .crop .lbl{position:absolute;left:4px;top:4px;font-size:11.5px;background:rgba(20,22,26,.8);color:var(--gold);padding:1px 6px;border-radius:6px;pointer-events:none}
+  .ctrl{display:flex;align-items:center;gap:6px;margin-top:10px;flex-wrap:wrap}
+  .ctrl button{padding:8px 11px;min-width:42px}
+  .ctrl .time{font-variant-numeric:tabular-nums;color:var(--dim);font-size:14px;margin-left:auto}
+  .tl{position:relative;height:46px;margin:14px 12px 4px;touch-action:none;cursor:pointer}
+  .tl .track{position:absolute;left:0;right:0;top:18px;height:10px;background:var(--well,#12141a);border-radius:5px;border:1px solid var(--line)}
+  .tl .sel{position:absolute;top:18px;height:10px;background:rgba(227,179,65,.45);border-top:1px solid var(--gold);border-bottom:1px solid var(--gold)}
+  .tl .hd{position:absolute;top:8px;width:16px;height:30px;margin-left:-8px;background:var(--gold);border-radius:5px;cursor:ew-resize;z-index:2;box-shadow:0 1px 4px rgba(0,0,0,.5)}
+  .tl .hd::after{content:"";position:absolute;left:7px;top:8px;width:2px;height:14px;background:var(--bg,#14161a);border-radius:1px}
+  .tl .ph{position:absolute;top:2px;bottom:2px;width:2px;margin-left:-1px;background:#fff;pointer-events:none;z-index:1}
+  .tl .tk{position:absolute;top:0;font-size:10.5px;color:var(--dim);transform:translateX(-50%);pointer-events:none}
+  .trim{display:grid;grid-template-columns:auto 1fr auto 1fr;gap:6px 8px;align-items:center;font-size:14px}
+  .trim input{padding:8px 10px}
+  .set{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;font-size:14px}
+  .set>span:first-child{flex:0 0 96px;color:var(--dim)}
+  .set>select,.set>input,.set>.seg{flex:1}
+  .set output{flex:0 0 40px;text-align:right}
+  .seg.sm button{padding:7px 6px;font-size:13.5px}
+  .est{font-size:13px;color:var(--dim);margin-top:10px}
+  .est.warn{color:var(--bad)}
+  .res{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+  .res .pv{background:var(--well,#0d0f12) repeating-conic-gradient(var(--well,#1a1d22) 0 25%,#0d0f12 0 50%) 0 0/20px 20px;border-radius:10px;display:flex;justify-content:center;align-items:center;min-height:120px;overflow:hidden}
+  .res .pv img,.res .pv video{max-width:100%;max-height:420px;display:block}
+  .res .t{font-weight:600;margin-top:8px;word-break:break-word}
+  .res .s{font-size:13px;color:var(--dim);margin-top:2px}
+  .res.error .s{color:var(--bad)}
+  .res.done .s{color:var(--good)}
+  .srcrow{display:flex;gap:8px;flex-wrap:wrap}
+  .srcrow .drop{flex:1 1 220px;padding:14px}
+  .srcrow .linkbox{flex:2 1 300px;display:flex;flex-direction:column;gap:8px}
+  kbd{font:12px ui-monospace,monospace;background:var(--card2);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+
+/* the tab bar under the top row, Settings last: the same in every aGolden app */
+.tabs{display:flex;gap:6px;margin:0 0 12px}
+.tabs button{flex:1;background:var(--card,#1e2127);color:var(--dim,#9aa1ad);border:1px solid var(--line,#2c3038);border-radius:8px;font:inherit;font-weight:600;padding:10px 6px;cursor:pointer}
+.tabs button.on{background:var(--gold,#e3b341);color:var(--gold-ink,#1b1503);border-color:var(--gold,#e3b341)}
+body.ag-set #tab-set ~ *:not(script):not(style):not(dialog):not([data-agkeep]):not(.agts-toast):not(.agname):not(#agname):not(#upd):not(.ptr):not(#toast):not(.toast){display:none!important}
+#tab-set[hidden]{display:none!important}
+#tab-set #textsize-slot .agts{margin:14px auto 6px}
+body:has(#main[hidden]) #agSrv{display:none}
+/* switches in Settings look the same in every aGolden app (a plain tick box is drawn as the same gold switch) */
+#tab-set input[type=checkbox]:not(.tg input){appearance:none;-webkit-appearance:none;width:44px;height:26px;border-radius:999px;background:var(--line,#2c3038);border:0;position:relative;flex:none;cursor:pointer;transition:background .15s;margin:0 8px 0 0;vertical-align:middle;padding:0}
+#tab-set input[type=checkbox]:not(.tg input)::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:var(--dim,#9aa1ad);transition:transform .15s,background .15s}
+#tab-set input[type=checkbox]:not(.tg input):checked{background:rgba(227,179,65,.35)}
+#tab-set input[type=checkbox]:not(.tg input):checked::after{transform:translateX(18px);background:var(--gold,#e3b341)}
+#tab-set label:has(> input[type=checkbox]){display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+</style>
+<script>/* AMOLED: on a phone the dark background becomes pure black (those pixels switch off) */if(/Android/i.test(navigator.userAgent))document.documentElement.classList.add("amoled")</script><style>html.amoled{--bg:#000;--card:#0c0d10;--card2:#15171b}html.amoled,html.amoled body{background-color:#000}</style>
+<!-- aGolden UI standard: the same settings rows, section headings, inner-screen Back and Display card in every aGolden app. Same block in every app. -->
+<style id="ag-std">
+.sec{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold,#e3b341);margin:16px 2px 6px}
+.card>.sec:first-child{margin-top:0}
+h2{color:var(--gold,#e3b341)}
+.ag-row{display:flex;align-items:center;gap:12px;padding:10px 0;flex-wrap:wrap}
+.ag-row .ag-t{flex:1;min-width:180px;font-size:15px}
+.ag-row .ag-t small{display:block;color:var(--dim,#9aa1ad);font-size:12.5px;margin-top:2px}
+/* on/off rows written as <label class="toggle"><input type=checkbox> text <span class="dim">detail</span></label> look like the rows above: text on the left, switch on the right */
+label.toggle{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:center!important;column-gap:12px!important;gap:0 12px!important;margin:0!important;padding:10px 0!important;border-bottom:1px solid var(--line,#2c3038);font-size:15px;color:var(--text,#eceef2);cursor:pointer}
+label.toggle:last-child{border-bottom:0}
+label.toggle>input[type=checkbox]{grid-column:2!important;grid-row:1/span 4!important;-webkit-appearance:none!important;appearance:none!important;width:46px!important;height:26px!important;border-radius:999px;background:#2c3038;position:relative;margin:0!important;cursor:pointer;transition:background .15s;flex:0 0 auto;accent-color:auto}
+label.toggle>input[type=checkbox]::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#9aa1ad;transition:transform .15s,background .15s}
+label.toggle>input[type=checkbox]:checked{background:rgba(227,179,65,.35)}
+label.toggle>input[type=checkbox]:checked::after{transform:translateX(20px)!important;background:var(--gold,#e3b341)}
+label.toggle>input[type=checkbox]:disabled{opacity:.45;cursor:default}
+label.toggle>.dim,label.toggle>small{grid-column:1;display:block;font-size:12.5px;color:var(--dim,#9aa1ad);margin-top:2px}
+/* an inner screen: "← Back" on the left, its name beside it */
+.subhead{display:flex;align-items:center;gap:10px;margin:0 0 12px;min-width:0}
+.subhead>b,.subhead>.t{flex:1;min-width:0;font-size:17px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* the Display card in Settings */
+#textsize-slot .agts{margin:0!important;padding:6px 10px}
+#textsize-slot .agts>span:first-child{display:none}
+#textsize-slot .agts{background:transparent!important;border-color:var(--line,#2c3038)!important}
+#textsize-slot .agts .v{color:var(--text,var(--fg,#eceef2))!important}
+/* Themes: Settings → Display → Theme (Dark, Light, AMOLED). The same variables in every aGolden app. */
+html[data-agtheme=light]:not(.ag-own){color-scheme:light;--bg:#f3f4f6;--card:#ffffff;--card2:#eceef2;--line:#d3d8df;--text:#1b1f25;--fg:#1b1f25;--dim:#5b6370;--muted:#5b6370;--gold:#8c6400;--gold2:#a87a0e;--gold-ink:#ffffff;--ink:#ffffff;--bad:#c22b2b;--good:#1a7f37;--ok:#1a7f37;--warn:#8a5a00;--surface:#ffffff;--panel:#ffffff;--panel2:#eceef2;--well:#f7f8fa}
+html[data-agtheme=dark]:not(.ag-own),html[data-agtheme=amoled]:not(.ag-own){color-scheme:dark}
+html[data-agtheme=amoled]:not(.ag-own){--bg:#000;--card:#0c0d10;--card2:#15171b;--line:#24282f;--surface:#0c0d10;--panel:#0c0d10;--panel2:#15171b;--well:#000}
+html[data-agtheme],html[data-agtheme] body{background-color:var(--bg)}
+html[data-agtheme=light] body{color:var(--text,var(--fg))}
+html[data-agtheme=light]:not(.ag-own) input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=file]),html[data-agtheme=light]:not(.ag-own) select,html[data-agtheme=light]:not(.ag-own) textarea{background-color:#fff!important;color:#1b1f25!important;border-color:#c9ced6!important}
+html[data-agtheme=light] label.toggle>input[type=checkbox]{background:#c9ced6}
+html[data-agtheme=light] label.toggle>input[type=checkbox]::after{background:#fff;box-shadow:0 1px 2px #0003}
+html[data-agtheme=light] label.toggle>input[type=checkbox]:checked{background:rgba(140,100,0,.35)}
+html[data-agtheme=light] ::-webkit-scrollbar-thumb{background:#c3c8cf}
+.agth{display:inline-flex;border:1px solid var(--line,#2c3038);border-radius:8px;overflow:hidden;flex:0 0 auto}
+.agth>button{background:transparent!important;color:var(--text,var(--fg,#eceef2))!important;border:0!important;border-radius:0!important;margin:0!important;padding:7px 13px!important;font:inherit;font-size:14px!important;font-weight:600;cursor:pointer;min-width:0;width:auto!important;box-shadow:none!important}
+.agth>button+button{border-left:1px solid var(--line,#2c3038)!important}
+.agth>button.on{background:var(--gold,var(--accent,#e3b341))!important;color:var(--gold-ink,var(--ink,var(--on-accent,#1b1503)))!important}
+</style>
+<script id="ag-std-js">
+/* Back, the same in every aGolden app (the phone's Back button, the Esc key): close the inner screen that's open,
+ * otherwise go to the first tab, otherwise leave the app (the phone does that when this answers false). */
+(function () {
+  function seen(e) { return !!(e && e.offsetParent !== null && !e.disabled); }
+  function backBtn() { var b = document.querySelectorAll("[data-back]"); for (var i = b.length - 1; i >= 0; i--) if (seen(b[i])) return b[i]; return null; }
+  window.agBack = function () {
+    var own = [window.__agBack, window.__agcBack, window.__agmBack];
+    for (var i = 0; i < own.length; i++) if (typeof own[i] === "function") { try { if (own[i]()) return true; } catch (e) {} }
+    var b = backBtn(); if (b) { b.click(); return true; }
+    var tabs = [].filter.call(document.querySelectorAll("#tabs>button, #agTabs>button, .tabs>button, nav.tabs>button, #tabs>[data-tab]"), seen);
+    if (tabs.length > 1) {
+      var on = tabs.filter(function (t) { return t.classList.contains("on") || t.classList.contains("active") || t.getAttribute("aria-selected") === "true"; })[0];
+      if (on && on !== tabs[0]) { tabs[0].click(); return true; }
+    }
+    return false;
+  };
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape" || e.defaultPrevented) return;
+    var t = e.target; if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable) && t.value) return;
+    var b = backBtn(); if (b) { e.preventDefault(); b.click(); }
+  });
+})();
+/* Theme: Dark, Light or AMOLED (pure black, for phone screens). Phones start on AMOLED, PCs on Dark. */
+(function () {
+  var KEY = "agolden-theme", NAMES = { dark: "Dark", light: "Light", amoled: "AMOLED" };
+  var phone = /Android/i.test(navigator.userAgent);
+  function get() { var t = ""; try { t = localStorage.getItem(KEY) || ""; } catch (e) {} return NAMES[t] ? t : (window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"); }
+  function apply(t) {
+    var h = document.documentElement;
+    h.setAttribute("data-agtheme", t);
+    h.classList.toggle("amoled", t === "amoled");
+    if (h.classList.contains("ag-own")) h.setAttribute("data-theme", t === "light" ? "light" : "dark");
+    var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute("content", t === "light" ? "#f3f4f6" : t === "amoled" ? "#000000" : "#14161a");
+    var b = document.querySelectorAll(".agth>button"); for (var i = 0; i < b.length; i++) b[i].classList.toggle("on", b[i].getAttribute("data-t") === t);
+    bars(t);
+  }
+  /* on Android the phone's status and navigation bars take the page's background, with dark or light icons to match */
+  function bars(t) {
+    if (!window.agAndroid || !agAndroid.theme) return;
+    var go = function () { try { agAndroid.theme(t + "|" + getComputedStyle(document.body).backgroundColor); } catch (e) {} };
+    if (document.body) setTimeout(go, 0); else document.addEventListener("DOMContentLoaded", go);
+  }
+  window.agTheme = { get: get, set: function (t) { if (!NAMES[t]) return; try { localStorage.setItem(KEY, t); } catch (e) {} apply(t); } };
+  apply(get());
+  function picker() {
+    var g = document.createElement("div"); g.className = "agth"; g.setAttribute("role", "group"); g.setAttribute("aria-label", "Theme");
+    ["dark", "light", "amoled"].forEach(function (t) {
+      var b = document.createElement("button"); b.type = "button"; b.textContent = NAMES[t]; b.setAttribute("data-t", t);
+      if (t === get()) b.className = "on";
+      b.onclick = function () { agTheme.set(t); }; g.appendChild(b);
+    });
+    return g;
+  }
+  /* the Theme row goes right under the Text size row of the Settings page (built now or later by the app) */
+  function mount() {
+    if (document.getElementById("ag-theme")) return;
+    var own = document.getElementById("theme-slot");
+    if (own) { var w = picker(); w.id = "ag-theme"; own.appendChild(w); return; }
+    var slot = document.getElementById("textsize-slot"); if (!slot || !slot.parentNode) return;
+    var row = slot.parentNode; if (!row.classList.contains("ag-row") && !row.classList.contains("setrow")) return;
+    var r = document.createElement(row.tagName); r.className = row.className; r.id = "ag-theme";
+    if (row.classList.contains("ag-row")) { var t = document.createElement("div"); t.className = "ag-t"; t.innerHTML = "Theme<small>AMOLED is pure black: on a phone screen those pixels switch off.</small>"; r.appendChild(t); }
+    else { var s = document.createElement("span"); s.textContent = /^fr/i.test(document.documentElement.lang || "") ? "Thème" : "Theme"; r.appendChild(s); }
+    r.appendChild(picker()); row.parentNode.insertBefore(r, row.nextSibling);
+  }
+  function watch() { mount(); try { new MutationObserver(mount).observe(document.body, { childList: true, subtree: true }); } catch (e) {} }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", watch); else watch();
+})();
+</script>
+</head>
+<body class="wide">
+<div id="upd"></div>
+<h1><span>a<b>Golden</b>GIF</span><span class="who" id="who"></span></h1>
+<div class="tabs" id="agTabs"><button type="button" data-t="main" class="on">Make</button><button type="button" data-t="set">Settings</button></div>
+<section id="tab-set" hidden>
+<div id="agLocal">
+  <div class="card" style="margin-bottom:10px"><div class="sec" style="margin-top:0">Links</div>
+    <label class="toggle"><input type="checkbox" id="sLinks"> Make GIFs from links: a box where you paste a video's link (YouTube, Reddit, X, TikTok…), and yt-dlp downloads that video on this computer. Some sites' terms don't allow downloading: use it only where you may.</label>
+  </div>
+  <div class="card" style="margin-bottom:10px"><div class="sec" style="margin-top:0">Claude</div>
+    <label class="toggle"><input type="checkbox" id="sAi"> ✨ Claude: "Say it" (your words set the GIF's settings) and "Caption ideas" (Claude looks at the frame on screen and suggests captions).</label>
+    <input type="password" id="aiKey" placeholder="Your Claude API key (sk-ant-…)" autocomplete="off" spellcheck="false" style="width:100%;box-sizing:border-box;margin:8px 0 0">
+    <div class="kv dim" style="margin-top:6px">Needs your own Claude API key: it's kept on this device and sent only to Anthropic (you pay Anthropic, per request). Say it sends your words, the video's size, the clip's length and the current settings; Caption ideas sends one small picture of the frame on screen. Never the video.</div>
+  </div>
+  <div class="card" style="margin-bottom:10px"><div class="sec" style="margin-top:0">Tools</div>
+    <div class="kv dim" style="margin-bottom:8px">Everything is made on this computer with these free tools; nothing is uploaded.</div>
+    <div id="toolList"></div>
+    <div class="acts"><button class="ghost small" id="toolAgain" type="button">Check again</button></div>
+  </div>
+</div>
+  <div class="card" id="saveCard" hidden style="margin-bottom:10px"><div class="sec" style="margin-top:0">Saving</div><div id="agFolderSpot" style="display:contents"></div></div>
+  <div class="card" id="winCard" hidden style="margin-bottom:10px"><div class="sec" style="margin-top:0">Window</div></div>
+  <div class="card"><div class="sec">Display</div><div class="ag-row"><div class="ag-t">Text size<small>Click the percentage to go back to 100%. On a PC, Ctrl + mouse wheel also changes it.</small></div><div id="textsize-slot"></div></div></div>
+</section>
+<script>/* the tab bar: the app itself, and its Settings (the same place in every aGolden app) */(function(){var b=document.getElementById("agTabs").children,s=document.getElementById("tab-set");function go(t){var on=t==="set";s.hidden=!on;document.body.classList.toggle("ag-set",on);for(var i=0;i<b.length;i++)b[i].classList.toggle("on",b[i].getAttribute("data-t")===t);if(on)window.scrollTo(0,0);}for(var i=0;i<b.length;i++)(function(x){x.onclick=function(){go(x.getAttribute("data-t"));};})(b[i]);window.agTab=go;})();</script>
+
+<div id="main" hidden>
+  <div class="card">
+    <div class="srcrow">
+      <div class="drop" id="drop" tabindex="0"><div style="font-size:24px">🎞️</div><div><b>Pick a video or GIF</b></div><div class="hint" style="margin:2px 0 0">or drop one here · MP4, MOV, MKV, WebM, GIF, WebP, APNG…</div></div>
+      <div class="linkbox">
+        <div class="row"><input type="url" id="link" placeholder="…or paste a video link (YouTube, Reddit, X, TikTok…)" autocomplete="off" autocapitalize="off" spellcheck="false"><button id="grab" type="button">Grab</button></div>
+        <details class="opts"><summary>Only part of the video · quality</summary>
+          <div class="row" style="margin-top:6px"><span class="dim" style="font-size:14px">From</span><input type="text" id="gFrom" placeholder="0:00" style="flex:1"><span class="dim" style="font-size:14px">to</span><input type="text" id="gTo" placeholder="end" style="flex:1"></div>
+          <div class="row" style="margin-top:6px"><span class="dim" style="font-size:14px">Up to</span><select id="gRes" style="flex:1"><option value="720">720p</option><option value="1080" selected>1080p</option><option value="1440">1440p</option><option value="2160">4K</option></select></div>
+          <div class="hint">For long videos, grabbing just the part you want is much faster.</div>
+        </details>
+      </div>
+    </div>
+    <input type="file" id="pick" accept="video/*,image/gif,image/webp,image/apng,image/png,.gif,.webp,.apng,.mkv,.mov,.avi,.wmv,.flv,.ts,.m4v,.3gp" hidden>
+    <div class="msg" id="srcMsg"></div>
+    <div class="bar" id="srcBar" hidden><i></i></div>
+  </div>
+
+  <div id="editor" hidden style="margin-top:12px">
+    <div class="cols">
+      <div>
+        <div class="stageWrap" id="stageWrap">
+          <div class="stage" id="stage">
+            <video id="vid" playsinline muted preload="auto"></video>
+            <div class="wait" id="vidWait">Getting the preview ready…</div>
+            <div class="crop" id="crop" hidden><span class="lbl" id="cropLbl"></span>
+              <i class="h" data-h="nw"></i><i class="h" data-h="n"></i><i class="h" data-h="ne"></i><i class="h" data-h="e"></i><i class="h" data-h="se"></i><i class="h" data-h="s"></i><i class="h" data-h="sw"></i><i class="h" data-h="w"></i>
+            </div>
+          </div>
+        </div>
+        <div class="ctrl">
+          <button class="ghost" id="bStart" type="button" title="Go to the start of the clip (Home)">⏮</button>
+          <button class="ghost" id="bPrev" type="button" title="One frame back (←)">◀︎|</button>
+          <button id="bPlay" type="button" title="Play / pause (Space)">▶︎</button>
+          <button class="ghost" id="bNext" type="button" title="One frame forward (→)">|▶︎</button>
+          <button class="ghost" id="bMute" type="button" title="Sound on/off">🔇</button>
+          <span class="time" id="time">0:00.00</span>
+        </div>
+        <div class="tl" id="tl"><div class="track"></div><div class="sel" id="tlSel"></div><div class="hd" id="hA" title="Start"></div><div class="hd" id="hB" title="End"></div><div class="ph" id="tlPh"></div></div>
+        <div class="card" style="margin-top:8px">
+          <div class="trim">
+            <span class="dim">Start</span><input type="text" id="tStart"><span class="dim">End</span><input type="text" id="tEnd">
+          </div>
+          <div class="msg" id="loopMsg" style="margin-top:6px"></div>
+          <div class="acts"><button class="ghost small" id="setA" type="button">Start here <kbd>I</kbd></button><button class="ghost small" id="setB" type="button">End here <kbd>O</kbd></button><button class="ghost small" id="tAll" type="button">Whole video</button><button class="ghost small" id="findLoop" type="button" title="Finds where the selected part repeats and sets Start and End there, for a GIF that loops with no jump">🔁 Find the loop</button><span class="dim" id="clipLen" style="font-size:14px;align-self:center;margin-left:auto"></span></div>
+          <div class="set" style="margin-top:12px"><span>Crop</span>
+            <div class="seg sm" id="aspect"><button data-a="free" type="button">Free</button><button data-a="1" type="button">1:1</button><button data-a="1.3333" type="button">4:3</button><button data-a="1.7778" type="button">16:9</button><button data-a="0.5625" type="button">9:16</button><button data-a="0.8" type="button">4:5</button></div>
+          </div>
+          <div class="acts"><button class="ghost small" id="cropOn" type="button">Crop</button><button class="ghost small" id="cropReset" type="button">No crop</button></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="row" style="margin:0 0 10px"><input type="text" id="aiWant" placeholder="✨ Say it: &quot;smooth GIF under 10 MB for Discord&quot;, &quot;boomerang, small&quot;…" style="flex:1"><button class="small" id="aiGo" type="button">✨ Set it up</button></div>
+        <div class="msg" id="aiMsg" hidden style="margin:-4px 0 8px"></div>
+        <div class="set" style="margin-top:0"><span>Make a</span><div class="seg" id="fmt"><button data-v="gif" type="button">GIF</button><button data-v="webp" type="button">WebP</button><button data-v="mp4" type="button">MP4</button><button data-v="apng" type="button">APNG</button></div></div>
+        <div class="set"><span>Frame rate</span><select id="fps"></select></div>
+        <div class="set"><span>Width</span><select id="width"></select></div>
+        <div class="set" id="customW" hidden><span></span><input type="number" id="widthC" min="16" max="7680" placeholder="pixels"></div>
+        <div class="set"><span>Speed</span><select id="speed"><option value="0.25">0.25× (slow motion)</option><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1× (normal)</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option><option value="3">3×</option><option value="4">4×</option></select></div>
+        <div class="set"><span>Playback</span><div class="seg sm" id="mode"><button data-v="normal" type="button">Normal</button><button data-v="reverse" type="button">Reverse</button><button data-v="boomerang" type="button">Boomerang</button></div></div>
+        <div class="set"><span>Quality</span><input type="range" id="quality" min="30" max="100"><output id="qualityV"></output></div>
+        <div class="set" id="lossyRow"><span>Smaller file</span><input type="range" id="lossy" min="30" max="100"><output id="lossyV"></output></div>
+        <div class="hint" id="lossyHint" style="margin-top:2px">Right = lossless. Left = smaller files with a little grain.</div>
+        <div class="set"><span>Fit under</span><select id="maxMB"><option value="">No size limit</option><option value="8">8 MB</option><option value="10">10 MB (Discord)</option><option value="25">25 MB</option><option value="50">50 MB (Discord Nitro Basic)</option><option value="custom">Other…</option></select></div>
+        <div class="set" id="customMB" hidden><span></span><input type="number" id="maxMBC" min="0.2" step="0.1" placeholder="MB"></div>
+        <div class="set"><span>Caption</span><input type="text" id="caption" placeholder="Text on the GIF (optional)" maxlength="200"></div>
+        <div class="acts" style="margin-top:2px"><button class="ghost small" id="capAi" type="button" title="Claude looks at the frame on screen and suggests captions">✨ Caption ideas</button></div>
+        <div class="chips" id="capIdeas" hidden style="margin:4px 0"></div>
+        <div class="set" id="capRow" hidden><span></span><div class="seg sm" id="capPos"><button data-v="top" type="button">Top</button><button data-v="bottom" type="button">Bottom</button></div><div class="seg sm" id="capSize"><button data-v="s" type="button">S</button><button data-v="m" type="button">M</button><button data-v="l" type="button">L</button></div></div>
+        <div class="set" id="capTimeRow" hidden><span>Shown</span><input type="text" id="capFrom" inputmode="decimal" placeholder="from (s)" style="width:84px;flex:none" autocomplete="off"><input type="text" id="capTo" inputmode="decimal" placeholder="to (s)" style="width:84px;flex:none" autocomplete="off"><span class="dim" style="font-size:12.5px">empty = the whole clip</span></div>
+        <label class="toggle"><input type="checkbox" id="loop"> Loop forever</label>
+        <div class="set" id="seamRow"><span>Smooth the seam</span><select id="seam"><option value="0">Off</option><option value="0.15">Light (0.15 s fade)</option><option value="0.3">Medium (0.3 s fade)</option><option value="0.6">Strong (0.6 s fade)</option><option value="1">Very strong (1 s fade)</option></select></div>
+        <div class="hint" id="seamHint" style="margin-top:2px">The end fades into the start, so the loop has no visible jump. Normal playback only; the clip gets that much shorter.</div>
+        <label class="toggle"><input type="checkbox" id="flip"> Mirror (flip left-right)</label>
+        <label class="toggle" id="soundRow"><input type="checkbox" id="sound"> Keep the sound (MP4)</label>
+        <div class="set"><span>File name</span><input type="text" id="name"></div>
+        <div class="est" id="est"></div>
+        <button class="go" id="make" type="button">Make GIF</button>
+        <div class="msg" id="makeMsg"></div>
+        <div class="bar" id="makeBar" hidden><i></i></div>
+      </div>
+    </div>
+  </div>
+
+  <h2 id="resHead" hidden><span class="grow">Made</span><button class="link" id="openFolder" type="button" hidden>Open the save folder</button></h2>
+  <div id="results"></div>
+
+  <h2 id="srvHead">Keys</h2>
+  <p class="hint" id="srvHint">Everything is made on this computer; nothing is uploaded. Desktop keys: <kbd>Space</kbd> play/pause, <kbd>←</kbd><kbd>→</kbd> one frame, <kbd>I</kbd>/<kbd>O</kbd> start/end.</p>
+</div>
+
+<script>window.APPCFG = { name: "aGoldenGIF", key: "agoldengif", local: true };</script>
+<script src="common.js"></script>
+<script src="local.js"></script>
+<script>
+"use strict";
+const vid = $("vid");
+const MIME = { gif: "image/gif", webp: "image/webp", mp4: "video/mp4", png: "image/apng" };
+const P = Object.assign({ format: "gif", fps: 50, width: "", speed: "1", mode: "normal", quality: 90, lossy: 100, maxMB: "", capPos: "bottom", capSize: "m", loop: false, flip: false, sound: false, aspect: "free" }, store.get("prefs", {}));
+const savePrefs = () => store.set("prefs", P);
+// Made on this computer (desktop/gif-engine.js through web/local.js); nothing is uploaded and there's no sign-in.
+const LOCAL = !!window.LOCAL;
+if (NATIVE.kind === "e") { $("winCard").hidden = false; $("saveCard").hidden = false; }      // Settings → Window (tray, start) and Saving (the folder)
+
+/* ================================================================ source */
+let src = null;          // {file, url, localUrl, uploadId, jobId, info, ctrl, ready}
+let srcSeq = 0;
+const clip = { a: 0, b: 0 };
+let crop = null;         // {x,y,w,h} as parts of the frame (0..1); null = whole frame
+let cropShown = false;
+let wantMake = false;
+
+function setSrcMsg(t, bad, pct) {
+  $("srcMsg").className = "msg" + (bad ? " bad" : ""); $("srcMsg").textContent = t || "";
+  const bar = $("srcBar");
+  bar.hidden = pct == null; if (pct != null) { bar.className = "bar" + (pct < 0 ? " busy" : ""); bar.firstChild.style.width = Math.max(0, pct) + "%"; }
+}
+function resetSource() {
+  if (src) { if (src.ctrl) src.ctrl.abort(); if (src.localUrl) URL.revokeObjectURL(src.localUrl); if (src.jobId) api("/jobs/" + src.jobId, { method: "DELETE" }).catch(() => {}); }
+  src = null; wantMake = false; crop = null; cropShown = false;
+  vid.removeAttribute("src"); vid.load();
+}
+const isAnim = (f) => /\.(gif|webp|apng|png)$/i.test(f.name) || /^image\//.test(f.type);
+function useFile(file) {
+  if (!file) return;
+  resetSource();
+  const my = ++srcSeq;
+  src = { file, ctrl: new AbortController() };
+  $("editor").hidden = false; $("vidWait").hidden = false; $("vidWait").textContent = "Getting the preview ready…";
+  $("name").value = file.name.replace(/\.[^.]+$/, "");
+  if (!isAnim(file)) { src.localUrl = URL.createObjectURL(file); setVideo(src.localUrl, true); }
+  (async () => {
+    try {
+      setSrcMsg("Opening it…", false, -1);
+      src.uploadId = await uploadFile(file, (p) => { if (my === srcSeq) setSrcMsg("Opening it… " + Math.floor(p) + "%", false, p); }, src.ctrl.signal);
+      if (my !== srcSeq) return;
+      const j = (await api("/jobs", { body: { type: "source", upload: src.uploadId } })).job;
+      src.jobId = j.id;
+      const done = await waitJob(j.id, (x) => { if (my === srcSeq) setSrcMsg(x.status === "queued" ? "Waiting for its turn…" : (x.msg || "Reading it…") + (x.pct ? " " + x.pct + "%" : ""), false, x.pct || -1); }, src.ctrl.signal);
+      if (my !== srcSeq) return;
+      await sourceReady(done);
+    } catch (e) {
+      if (e.name === "AbortError" || my !== srcSeq) return;
+      setSrcMsg(e.message, true); alog("source " + file.name + " (" + fmtSize(file.size) + ") failed: " + e.message, true);
+    }
+  })();
+}
+async function useLink(url) {
+  url = (url || "").trim();
+  if (!/^https?:\/\/\S+$/i.test(url)) { setSrcMsg("Paste a full link (starting with https://).", true); return; }
+  resetSource();
+  const my = ++srcSeq;
+  src = { url, ctrl: new AbortController() };
+  $("editor").hidden = false; $("vidWait").hidden = false; $("vidWait").textContent = "Grabbing the video…";
+  const t = (s) => { s = String(s || "").trim(); if (!s || /^end$/i.test(s)) return ""; const p = s.split(":").map(Number); return p.some(isNaN) ? "" : p.reduce((a, b) => a * 60 + b, 0); };
+  try {
+    setSrcMsg("Grabbing it…", false, -1);
+    const j = (await api("/jobs", { body: { type: "source", url, from: t($("gFrom").value), to: t($("gTo").value), res: +$("gRes").value } })).job;
+    src.jobId = j.id;
+    const done = await waitJob(j.id, (x) => { if (my === srcSeq) setSrcMsg(x.status === "queued" ? "Waiting for its turn…" : (x.msg || "Grabbing…") + (x.pct ? " " + x.pct + "%" : ""), false, x.pct || -1); }, src.ctrl.signal);
+    if (my !== srcSeq) return;
+    $("name").value = (done.result && done.result.name) || "clip";
+    await sourceReady(done);
+  } catch (e) {
+    if (e.name === "AbortError" || my !== srcSeq) return;
+    setSrcMsg(e.message, true); $("vidWait").textContent = "Nothing to show."; alog("grab " + url + " failed: " + e.message, true);
+  }
+}
+/** The video was closed in the meantime: open it again quietly, keeping the edits. */
+const GONE = /Load the video again/i;
+async function resendSource(msgEl) {
+  const say = (t) => { if (msgEl) { msgEl.className = "msg"; msgEl.textContent = t; } };
+  let body;
+  if (src.file) {
+    say("Opening the video again…");
+    src.uploadId = await uploadFile(src.file, (p) => say("Opening the video again… " + Math.floor(p) + "%"), src.ctrl.signal);
+    body = { type: "source", upload: src.uploadId };
+  } else if (src.url) {
+    say("Grabbing the video again…");
+    const t = (x) => { x = String(x || "").trim(); if (!x || /^end$/i.test(x)) return ""; const q = x.split(":").map(Number); return q.some(isNaN) ? "" : q.reduce((a, b) => a * 60 + b, 0); };
+    body = { type: "source", url: src.url, from: t($("gFrom").value), to: t($("gTo").value), res: +$("gRes").value };
+  } else throw new ApiError("Load the video again first.", 400);
+  const j = (await api("/jobs", { body })).job;
+  src.jobId = j.id;
+  const done = await waitJob(j.id, (x) => say("Getting the video ready again…" + (x.pct ? " " + x.pct + "%" : "")), src.ctrl.signal);
+  src.info = done.result;
+}
+/** Runs a request that needs the open video; if it was closed, opens it again and retries once. */
+async function withSource(fn, msgEl) {
+  try { return await fn(); }
+  catch (e) { if (!GONE.test(e.message || "")) throw e; await resendSource(msgEl); return await fn(); }
+}
+async function sourceReady(job) {
+  src.info = job.result; src.ready = true;
+  const i = src.info;
+  setSrcMsg(`${i.width}×${i.height} · ${Math.round(i.fps * 100) / 100} fps · ${fmtTime(i.duration)}${i.audio ? " · has sound" : ""}${i.animated ? " · animation" : ""}`);
+  // A copy made here when this device can't play the original (animations, unusual video types), or for links
+  if (!src.localUrl || i.preview || vid.error || !vid.videoWidth) setVideo(await fileLink(src.jobId, true), false);
+  buildFps(); buildWidths(); setDefaultsFromInfo(); estimate();
+  $("make").disabled = false;
+  if (wantMake) { wantMake = false; make(); }
+}
+function setVideo(url, local) {
+  const keep = vid.currentTime || 0;
+  vid.src = url;
+  vid.onloadedmetadata = () => {
+    $("vidWait").hidden = true;
+    layoutStage();
+    if (keep) vid.currentTime = keep;
+    if (!src.info) { clip.a = 0; clip.b = vid.duration || 0; if (clip.b > 15) clip.b = 5; drawTl(); }
+    buildFps(); buildWidths(); estimate();
+    vid.play().catch(() => {});
+  };
+  vid.onerror = () => { if (local) { $("vidWait").hidden = false; $("vidWait").textContent = "This device can't play that file. Making a copy it can play…"; } else { $("vidWait").hidden = false; $("vidWait").textContent = "Couldn't play the preview."; } };
+}
+function setDefaultsFromInfo() {
+  const d = src.info.duration;
+  if (!(clip.b > clip.a) || clip.b > d) { clip.a = 0; clip.b = d > 15 ? Math.min(d, 5) : d; }
+  drawTl();
+}
+
+/* ================================================================ stage + crop */
+function vidDims() { return src && src.info ? { w: src.info.width, h: src.info.height } : { w: vid.videoWidth || 16, h: vid.videoHeight || 9 }; }
+function layoutStage() {
+  const d = vidDims(); const wrap = $("stageWrap");
+  const W = wrap.clientWidth - 20, H = Math.min(innerHeight * (innerWidth < 900 ? 0.48 : 0.62), 720);
+  const s = Math.min(W / d.w, H / d.h);
+  const st = $("stage"); st.style.width = Math.round(d.w * s) + "px"; st.style.height = Math.round(d.h * s) + "px";
+  drawCrop();
+}
+addEventListener("resize", layoutStage);
+function aspectRatio() { return P.aspect === "free" ? 0 : +P.aspect; }
+function fitAspect(c) {
+  const r = aspectRatio(); if (!r) return c;
+  const d = vidDims(); const k = r * d.h / d.w;   // width/height in parts of the frame
+  let w = c.w, h = w / k; if (h > 1) { h = 1; w = h * k; } if (w > 1) { w = 1; h = w / k; }
+  const cx = c.x + c.w / 2, cy = c.y + c.h / 2;
+  return clampCrop({ x: cx - w / 2, y: cy - h / 2, w, h });
+}
+function clampCrop(c) {
+  c.w = Math.min(1, Math.max(0.03, c.w)); c.h = Math.min(1, Math.max(0.03, c.h));
+  c.x = Math.min(1 - c.w, Math.max(0, c.x)); c.y = Math.min(1 - c.h, Math.max(0, c.y));
+  return c;
+}
+function drawCrop() {
+  const box = $("crop");
+  box.hidden = !cropShown;
+  if (!cropShown) return;
+  const c = crop || { x: 0, y: 0, w: 1, h: 1 };
+  Object.assign(box.style, { left: c.x * 100 + "%", top: c.y * 100 + "%", width: c.w * 100 + "%", height: c.h * 100 + "%" });
+  const d = vidDims(); $("cropLbl").textContent = Math.round(c.w * d.w) + "×" + Math.round(c.h * d.h);
+}
+function showCrop() {
+  cropShown = true;
+  if (!crop) crop = aspectRatio() ? fitAspect({ x: 0.1, y: 0.1, w: 0.8, h: 0.8 }) : { x: 0.1, y: 0.1, w: 0.8, h: 0.8 };
+  drawCrop(); estimate();
+}
+(function cropDrag() {
+  const box = $("crop"), st = $("stage");
+  let drag = null;
+  box.addEventListener("pointerdown", (e) => {
+    e.preventDefault(); e.stopPropagation();
+    box.setPointerCapture(e.pointerId);
+    drag = { h: e.target.dataset.h || "move", x0: e.clientX, y0: e.clientY, c: Object.assign({}, crop), W: st.clientWidth, H: st.clientHeight };
+  });
+  box.addEventListener("pointermove", (e) => {
+    if (!drag) return;
+    const dx = (e.clientX - drag.x0) / drag.W, dy = (e.clientY - drag.y0) / drag.H, o = drag.c, h = drag.h;
+    let c = Object.assign({}, o);
+    if (h === "move") { c.x = o.x + dx; c.y = o.y + dy; crop = clampCrop(c); drawCrop(); return; }
+    let L = o.x, T = o.y, R = o.x + o.w, B = o.y + o.h;
+    if (h.includes("w")) L = Math.min(R - 0.03, Math.max(0, o.x + dx));
+    if (h.includes("e")) R = Math.max(L + 0.03, Math.min(1, R + dx));
+    if (h.includes("n")) T = Math.min(B - 0.03, Math.max(0, o.y + dy));
+    if (h.includes("s")) B = Math.max(T + 0.03, Math.min(1, B + dy));
+    const r = aspectRatio();
+    if (r) {
+      const d = vidDims(), k = r * d.h / d.w;
+      let w = R - L, hh = B - T;
+      if (h === "n" || h === "s") w = hh * k; else if (h === "e" || h === "w") hh = w / k; else { if (w / hh > k) w = hh * k; else hh = w / k; }
+      // keep the side opposite the handle in place
+      if (h.includes("w")) L = R - w; else if (!h.includes("e")) L = o.x + o.w / 2 - w / 2; R = L + w;
+      if (h.includes("n")) T = B - hh; else if (!h.includes("s")) T = o.y + o.h / 2 - hh / 2; B = T + hh;
+      if (L < 0 || T < 0 || R > 1 || B > 1) return;
+    }
+    crop = clampCrop({ x: L, y: T, w: R - L, h: B - T }); drawCrop();
+  });
+  const end = () => { if (drag) { drag = null; estimate(); } };
+  box.addEventListener("pointerup", end); box.addEventListener("pointercancel", end);
+  // drawing a new box on the picture
+  st.addEventListener("pointerdown", (e) => {
+    if (e.target !== st && e.target !== vid) return;
+    if (!cropShown) { togglePlay(); return; }
+    e.preventDefault();
+    const r = st.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    crop = { x, y, w: 0.03, h: 0.03 }; drawCrop();
+    st.setPointerCapture(e.pointerId);
+    const mv = (ev) => {
+      const x2 = Math.min(1, Math.max(0, (ev.clientX - r.left) / r.width)), y2 = Math.min(1, Math.max(0, (ev.clientY - r.top) / r.height));
+      let c = { x: Math.min(x, x2), y: Math.min(y, y2), w: Math.abs(x2 - x), h: Math.abs(y2 - y) };
+      const ar = aspectRatio();
+      if (ar) { const d = vidDims(), k = ar * d.h / d.w; if (c.w / Math.max(c.h, 1e-6) > k) c.h = c.w / k; else c.w = c.h * k; if (x2 < x) c.x = x - c.w; if (y2 < y) c.y = y - c.h; }
+      crop = clampCrop(c); drawCrop();
+    };
+    const up = () => { st.removeEventListener("pointermove", mv); st.removeEventListener("pointerup", up); if (crop.w < 0.04 && crop.h < 0.04) crop = { x: 0.1, y: 0.1, w: 0.8, h: 0.8 }; drawCrop(); estimate(); };
+    st.addEventListener("pointermove", mv); st.addEventListener("pointerup", up);
+  });
+})();
+
+/* ================================================================ playback + trim */
+const srcFps = () => (src && src.info && src.info.fps) || 30;
+function togglePlay() { if (!vid.src) return; if (vid.paused) { if (vid.currentTime < clip.a || vid.currentTime >= clip.b - 0.02) vid.currentTime = clip.a; vid.play().catch(() => {}); } else vid.pause(); }
+function step(n) { vid.pause(); vid.currentTime = Math.max(0, Math.min(vid.duration || 0, vid.currentTime + n / srcFps())); }
+vid.addEventListener("play", () => ($("bPlay").textContent = "❚❚"));
+vid.addEventListener("pause", () => ($("bPlay").textContent = "▶︎"));
+(function tick() {
+  if (vid.src && !vid.paused && clip.b > clip.a && (vid.currentTime >= clip.b || vid.currentTime < clip.a - 0.1)) vid.currentTime = clip.a;
+  const d = dur();
+  $("time").textContent = fmtTime(vid.currentTime) + " / " + fmtTime(d);
+  if (d) $("tlPh").style.left = (vid.currentTime / d) * 100 + "%";
+  requestAnimationFrame(tick);
+})();
+function dur() { return (src && src.info && src.info.duration) || vid.duration || 0; }
+function drawTl() {
+  const d = dur(); if (!d) return;
+  clip.a = Math.max(0, Math.min(clip.a, d)); clip.b = Math.max(clip.a + 0.02, Math.min(clip.b, d));
+  $("hA").style.left = (clip.a / d) * 100 + "%"; $("hB").style.left = (clip.b / d) * 100 + "%";
+  $("tlSel").style.left = (clip.a / d) * 100 + "%"; $("tlSel").style.width = ((clip.b - clip.a) / d) * 100 + "%";
+  if (document.activeElement !== $("tStart")) $("tStart").value = fmtTime(clip.a);
+  if (document.activeElement !== $("tEnd")) $("tEnd").value = fmtTime(clip.b);
+  $("clipLen").textContent = "Clip: " + (clip.b - clip.a).toFixed(2) + " s";
+  const tl = $("tl"); tl.querySelectorAll(".tk").forEach((x) => x.remove());
+  const stepS = [1, 2, 5, 10, 15, 30, 60, 120, 300, 600, 1800].find((s) => d / s <= 8) || 3600;
+  for (let t = 0; t <= d + 1e-6; t += stepS) { const k = el("span", "tk", fmtTime(t).replace(/\.\d+$/, "")); k.style.left = (t / d) * 100 + "%"; tl.append(k); }
+}
+(function tlDrag() {
+  const tl = $("tl");
+  const at = (e) => { const r = tl.getBoundingClientRect(); return Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * dur(); };
+  let which = null;
+  tl.addEventListener("pointerdown", (e) => {
+    if (!dur()) return;
+    e.preventDefault(); tl.setPointerCapture(e.pointerId);
+    which = e.target.id === "hA" ? "a" : e.target.id === "hB" ? "b" : "seek";
+    if (which === "seek") { vid.pause(); vid.currentTime = at(e); }
+  });
+  tl.addEventListener("pointermove", (e) => {
+    if (!which) return;
+    const t = at(e);
+    if (which === "a") { clip.a = Math.min(t, clip.b - 0.05); vid.currentTime = clip.a; }
+    else if (which === "b") { clip.b = Math.max(t, clip.a + 0.05); vid.currentTime = clip.b; }
+    else vid.currentTime = t;
+    if (which !== "seek") { vid.pause(); drawTl(); estimate(); }
+  });
+  const end = () => { which = null; };
+  tl.addEventListener("pointerup", end); tl.addEventListener("pointercancel", end);
+})();
+const parseT = (s) => { const p = String(s).trim().split(":").map(Number); return p.some(isNaN) ? NaN : p.reduce((a, b) => a * 60 + b, 0); };
+$("tStart").onchange = () => { const t = parseT($("tStart").value); if (!isNaN(t)) { clip.a = Math.min(t, clip.b - 0.05); vid.currentTime = clip.a; } drawTl(); estimate(); };
+$("tEnd").onchange = () => { const t = parseT($("tEnd").value); if (!isNaN(t)) clip.b = Math.max(t, clip.a + 0.05); drawTl(); estimate(); };
+$("setA").onclick = () => { clip.a = Math.min(vid.currentTime, clip.b - 0.05); drawTl(); estimate(); };
+$("setB").onclick = () => { clip.b = Math.max(vid.currentTime, clip.a + 0.05); drawTl(); estimate(); };
+$("tAll").onclick = () => { clip.a = 0; clip.b = dur(); drawTl(); estimate(); };
+$("bPlay").onclick = togglePlay;
+$("bPrev").onclick = () => step(-1);
+$("bNext").onclick = () => step(1);
+$("bStart").onclick = () => { vid.pause(); vid.currentTime = clip.a; };
+$("bMute").onclick = () => { vid.muted = !vid.muted; $("bMute").textContent = vid.muted ? "🔇" : "🔊"; };
+document.addEventListener("keydown", (e) => {
+  if ($("editor").hidden || /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) return;
+  if (e.key === " ") { e.preventDefault(); togglePlay(); }
+  else if (e.key === "ArrowLeft") { e.preventDefault(); step(e.shiftKey ? -10 : -1); }
+  else if (e.key === "ArrowRight") { e.preventDefault(); step(e.shiftKey ? 10 : 1); }
+  else if (e.key === "i" || e.key === "I") $("setA").click();
+  else if (e.key === "o" || e.key === "O") $("setB").click();
+  else if (e.key === "Home") $("bStart").click();
+});
+
+/* ================================================================ settings */
+function seg(id, key, after) {
+  const box = $(id);
+  const draw = () => box.querySelectorAll("button").forEach((b) => b.classList.toggle("on", (b.dataset.v || b.dataset.a) === String(P[key])));
+  box.onclick = (e) => { const b = e.target.closest("button"); if (!b) return; P[key] = b.dataset.v || b.dataset.a; savePrefs(); draw(); if (after) after(); estimate(); };
+  draw();
+}
+function buildFps() {
+  const sel = $("fps"), f = P.format;
+  const list = f === "gif" ? [[50, "50 (smoothest a GIF can be)"], [33.33, "33"], [25, "25"], [20, "20"], [16.67, "17"], [12.5, "12.5"], [10, "10"]]
+    : [[60, "60"], [50, "50"], [30, "30"], [25, "25"], [24, "24"], [20, "20"], [15, "15"], [10, "10"]];
+  sel.innerHTML = "";
+  const sf = srcFps();
+  for (const [v, l] of list) { const o = el("option", null, l + (v > sf * P.speed + 0.5 ? " (more than the video has)" : "")); o.value = v; sel.append(o); }
+  const want = +P.fps; const best = list.reduce((a, b) => (Math.abs(b[0] - want) < Math.abs(a[0] - want) ? b : a));
+  sel.value = best[0];
+}
+function buildWidths() {
+  const sel = $("width"), d = vidDims(), cw = Math.round((crop && cropShown ? crop.w : 1) * d.w);
+  const prev = P.width; sel.innerHTML = "";
+  const o0 = el("option", null, "Full size (" + cw + " px)"); o0.value = ""; sel.append(o0);
+  for (const w of [1280, 1080, 960, 800, 720, 640, 540, 480, 400, 360, 320, 240, 160]) if (w < cw) { const o = el("option", null, w + " px"); o.value = w; sel.append(o); }
+  const oc = el("option", null, "Other…"); oc.value = "custom"; sel.append(oc);
+  sel.value = [...sel.options].some((o) => o.value === String(prev)) ? String(prev) : prev && prev !== "custom" ? "custom" : "";
+  if (sel.value === "custom" && prev !== "custom") $("widthC").value = prev;
+  $("customW").hidden = sel.value !== "custom";
+}
+function formatChanged() {
+  const f = P.format;
+  $("make").textContent = "Make " + { gif: "GIF", webp: "WebP", mp4: "MP4", apng: "APNG" }[f];
+  $("soundRow").hidden = f !== "mp4"; $("lossyRow").hidden = f === "apng" || f === "mp4"; $("lossyHint").hidden = f !== "gif";
+  buildFps();
+}
+function outWidth() { const v = $("width").value; return v === "custom" ? +$("widthC").value || 0 : +v || 0; }
+function estimate() {
+  if (!$("width").options.length) return;
+  const d = vidDims(), c = crop && cropShown ? crop : { w: 1, h: 1 };
+  let w = Math.round(c.w * d.w), h = Math.round(c.h * d.h);
+  const ow = outWidth(); if (ow && ow < w) { h = Math.round((h * ow) / w); w = ow; }
+  const len = Math.max(0, clip.b - clip.a), sp = +$("speed").value, fps = +$("fps").value;
+  const seam = P.mode === "normal" ? Math.min(+$("seam").value || 0, Math.max(0, (len - 0.1) / 2)) : 0;
+  const outLen = ((len - seam) / sp) * (P.mode === "boomerang" ? 2 : 1);
+  const frames = Math.ceil(outLen * fps);
+  const e = $("est");
+  e.className = "est" + (P.format === "gif" && frames > 2800 ? " warn" : "");
+  e.textContent = `${w}×${h} · ${outLen.toFixed(2)} s · ${frames} frames` + (P.format === "gif" && frames > 2800 ? " · too many for a GIF (2800 at most): shorten it or lower the frame rate" : P.format === "gif" && w * h * frames > 150e6 ? " · big: expect a large file" : "");
+}
+function initSettings() {
+  seg("fmt", "format", formatChanged);
+  seg("mode", "mode");
+  seg("aspect", "aspect", () => { if (cropShown && crop) { crop = fitAspect(crop); drawCrop(); } else if (P.aspect !== "free") showCrop(); buildWidths(); });
+  seg("capPos", "capPos"); seg("capSize", "capSize");
+  $("quality").value = P.quality; $("qualityV").textContent = P.quality;
+  $("quality").oninput = () => { P.quality = +$("quality").value; $("qualityV").textContent = P.quality; savePrefs(); };
+  $("lossy").value = P.lossy; $("lossyV").textContent = P.lossy >= 100 ? "off" : P.lossy;
+  $("lossy").oninput = () => { P.lossy = +$("lossy").value; $("lossyV").textContent = P.lossy >= 100 ? "off" : P.lossy; savePrefs(); };
+  $("speed").value = P.speed; $("speed").onchange = () => { P.speed = $("speed").value; savePrefs(); buildFps(); estimate(); };
+  $("fps").onchange = () => { P.fps = +$("fps").value; savePrefs(); estimate(); };
+  $("width").onchange = () => { P.width = $("width").value; $("customW").hidden = P.width !== "custom"; savePrefs(); estimate(); };
+  $("widthC").oninput = () => { P.width = $("widthC").value; savePrefs(); estimate(); };
+  $("maxMB").value = ["", "8", "10", "25", "50"].includes(String(P.maxMB)) ? String(P.maxMB) : "custom";
+  if ($("maxMB").value === "custom") { $("customMB").hidden = false; $("maxMBC").value = P.maxMB; }
+  $("maxMB").onchange = () => { $("customMB").hidden = $("maxMB").value !== "custom"; P.maxMB = $("maxMB").value === "custom" ? $("maxMBC").value : $("maxMB").value; savePrefs(); };
+  $("maxMBC").oninput = () => { P.maxMB = $("maxMBC").value; savePrefs(); };
+  $("caption").oninput = () => { $("capRow").hidden = !$("caption").value.trim(); $("capTimeRow").hidden = $("capRow").hidden; };
+  $("seam").value = String(P.seam || 0); $("seam").onchange = () => { P.seam = +$("seam").value; savePrefs(); estimate(); };
+  $("findLoop").onclick = findLoop;
+  for (const k of ["loop", "flip", "sound"]) { $(k).checked = !!P[k]; $(k).onchange = () => { P[k] = $(k).checked; savePrefs(); }; }
+  $("cropOn").onclick = () => { showCrop(); buildWidths(); };
+  $("cropReset").onclick = () => { crop = null; cropShown = false; P.aspect = "free"; savePrefs(); $("aspect").querySelectorAll("button").forEach((b) => b.classList.toggle("on", b.dataset.a === "free")); drawCrop(); buildWidths(); estimate(); };
+  formatChanged();
+  if (P.aspect !== "free") { /* shown once a video is in */ }
+}
+
+/* ================================================================ ✨ Claude (with your own Claude API key, only when Settings → Claude is on) */
+const aiKey = () => String(store.get("ai-key", "") || "").trim();
+async function claudeOwnKey(req) {
+  if (!aiKey()) throw new Error("Add your Claude API key first: Settings → Claude.");
+  const f = await fetch("https://api.anthropic.com/v1/messages", { method: "POST", headers: { "content-type": "application/json", "x-api-key": aiKey(), "anthropic-version": "2023-06-01", "anthropic-dangerous-direct-browser-access": "true" }, body: JSON.stringify(req) }).catch(() => null);
+  if (!f) throw new Error("Couldn't reach Claude. Check the internet connection.");
+  const j = await f.json().catch(() => null);
+  if (f.status !== 200) throw new Error(f.status === 401 ? "That Claude API key isn't accepted. Check it in Settings → Claude." : f.status === 429 || f.status === 529 ? "Claude is busy right now. Try again in a minute." : (j && j.error && j.error.message) || "Claude answered " + f.status + ".");
+  return j;
+}
+const AI_DEFAULT = false;
+const aiOn = () => !!store.get("ai-on", AI_DEFAULT);
+function aiShow() { const on = aiOn(); $("aiWant").parentNode.style.display = on ? "" : "none"; $("capAi").parentNode.style.display = on ? "" : "none"; if (!on) { $("aiMsg").hidden = true; $("capIdeas").hidden = true; } }
+async function claudeAsk(req) {
+  const j = await claudeOwnKey(req);
+  const t = ((j.content || []).find((c) => c.type === "tool_use") || {}).input; if (!t) throw new Error("Claude's answer couldn't be read."); return t;
+}
+const aiErr = (e) => { const m = e.body && e.body.error && (e.body.error.message || e.body.error); return typeof m === "string" ? m : e.message; };
+// Say it: your words become the settings (format, frame rate, width, speed, playback, quality, size limit, loop)
+async function aiSetUp() {
+  const want = $("aiWant").value.trim(), msg = (t) => { $("aiMsg").hidden = !t; $("aiMsg").textContent = t; };
+  if (!want) { msg("Type what you want first."); $("aiWant").focus(); return; }
+  msg("✨ Claude is setting it up…"); $("aiGo").disabled = true;
+  try {
+    const d = typeof vidDims === "function" ? vidDims() : { w: 0, h: 0 };
+    const props = { format: { type: "string", enum: ["gif", "webp", "mp4", "apng"] }, fps: { type: "number", description: "GIF: 50, 33.33, 25, 20, 16.67, 12.5 or 10; others: 60, 50, 30, 25, 24, 20, 15, 10" },
+      width: { type: "string", description: "Empty for full size, or a width in pixels: 1280, 1080, 960, 800, 720, 640, 540, 480, 400, 360, 320, 240, 160" },
+      speed: { type: "string", enum: ["0.25", "0.5", "0.75", "1", "1.25", "1.5", "2"] }, mode: { type: "string", enum: ["normal", "reverse", "boomerang"] },
+      quality: { type: "integer", description: "30 to 100" }, max_mb: { type: "string", description: "Empty for no limit, else a number of MB (Discord: 10)" },
+      loop: { type: "boolean" }, mirror: { type: "boolean" }, keep_sound: { type: "boolean", description: "MP4 only" }, explain: { type: "string", description: "One short sentence on what you set" } };
+    const a = await claudeAsk({ model: "claude-haiku-5-5", max_tokens: 600, tools: [{ name: "setup", description: "The settings.", input_schema: { type: "object", properties: props, required: ["explain"] } }], tool_choice: { type: "tool", name: "setup" },
+      messages: [{ role: "user", content: "A GIF maker. The person says: \"" + want.slice(0, 400) + "\". The video is " + d.w + "x" + d.h + ", the clip is " + Math.max(0, clip.b - clip.a).toFixed(1) + " s. Current settings: " + JSON.stringify({ format: P.format, fps: P.fps, width: P.width, speed: P.speed, mode: P.mode, quality: P.quality, maxMB: P.maxMB, loop: P.loop }) + ". Set what they asked for; leave out what they didn't mention." }] });
+    if (a.format) P.format = a.format; if (a.fps) P.fps = +a.fps; if (a.width !== undefined) P.width = String(a.width); if (a.speed) P.speed = a.speed; if (a.mode) P.mode = a.mode;
+    if (a.quality) P.quality = Math.max(30, Math.min(100, +a.quality)); if (a.max_mb !== undefined) P.maxMB = String(a.max_mb); if (a.loop !== undefined) P.loop = !!a.loop; if (a.mirror !== undefined) P.flip = !!a.mirror; if (a.keep_sound !== undefined) P.sound = !!a.keep_sound;
+    savePrefs(); initSettings(); if (typeof buildWidths === "function" && $("width").options.length) buildWidths(); estimate();
+    msg("✨ " + (a.explain || "Set."));
+  } catch (e) { msg("Claude couldn't set it up: " + aiErr(e)); }
+  finally { $("aiGo").disabled = false; }
+}
+$("aiGo").onclick = aiSetUp; $("aiWant").onkeydown = (e) => { if (e.key === "Enter") aiSetUp(); };
+// Caption ideas: Claude looks at the frame on screen and suggests captions; tap one to use it
+$("capAi").onclick = async () => {
+  const box = $("capIdeas"), b = $("capAi");
+  let data = ""; try { const v = vid, k = Math.min(1, 640 / Math.max(v.videoWidth, v.videoHeight)), c = document.createElement("canvas"); c.width = Math.round(v.videoWidth * k); c.height = Math.round(v.videoHeight * k); c.getContext("2d").drawImage(v, 0, 0, c.width, c.height); data = c.toDataURL("image/jpeg", 0.8).split(",")[1]; } catch (e) {}
+  if (!data) { box.hidden = false; box.textContent = "Open a video first."; return; }
+  b.disabled = true; box.hidden = false; box.textContent = "✨ Claude is thinking…";
+  try {
+    const a = await claudeAsk({ model: "claude-haiku-5-5", max_tokens: 400, tools: [{ name: "captions", description: "The captions.", input_schema: { type: "object", properties: { captions: { type: "array", items: { type: "string" } } }, required: ["captions"] } }], tool_choice: { type: "tool", name: "captions" },
+      messages: [{ role: "user", content: [{ type: "image", source: { type: "base64", media_type: "image/jpeg", data } }, { type: "text", text: "This frame is from a clip being turned into a reaction GIF." + ($("caption").value.trim() ? " Their caption so far: \"" + $("caption").value.trim() + "\"." : "") + " Suggest 5 short, funny captions (under 50 characters each) in the style of reaction GIFs and memes, in English." }] }] });
+    box.textContent = "";
+    for (const t of (a.captions || []).slice(0, 6)) { const c = el("button", null, t); c.type = "button"; c.onclick = () => { $("caption").value = t; $("caption").oninput(); }; box.append(c); }
+    if (!box.children.length) box.textContent = "Claude had no ideas this time.";
+  } catch (e) { box.textContent = "Claude couldn't help: " + aiErr(e); }
+  finally { b.disabled = false; }
+};
+
+/* ================================================================ find the loop */
+async function findLoop() {
+  const m = $("loopMsg");
+  if (!src || !src.ready) { m.className = "msg"; m.textContent = "Wait until the video is open."; return; }
+  const btn = $("findLoop"); btn.disabled = true; m.className = "msg"; m.textContent = "Looking for the loop…";
+  try {
+    const j = (await withSource(() => api("/jobs", { body: { type: "loop", source: src.jobId, start: +clip.a.toFixed(3), end: +clip.b.toFixed(3) } }), m)).job;
+    const done = await waitJob(j.id, (x) => { m.textContent = (x.msg || "Looking for the loop…") + (x.pct ? " " + x.pct + "%" : ""); });
+    api("/jobs/" + j.id, { method: "DELETE" }).catch(() => {});
+    const res = done.result || {};
+    if (res.none || res.start == null) { m.className = "msg bad"; m.textContent = "No repeating part found in the selection. Select a longer part, or use Smooth the seam."; return; }
+    clip.a = res.start; clip.b = res.end; vid.currentTime = clip.a; drawTl();
+    const pct = res.match;
+    let note;
+    if (pct >= 93) { note = "seamless"; $("seam").value = "0"; }
+    else if (pct >= 75) { note = "almost seamless; Smooth the seam (light) is now on to hide the last bit"; $("seam").value = "0.15"; }
+    else { note = "not a clean loop; Smooth the seam (medium) is now on"; $("seam").value = "0.3"; }
+    P.seam = +$("seam").value; savePrefs();
+    if (P.mode !== "normal") { P.mode = "normal"; savePrefs(); $("mode").querySelectorAll("button").forEach((b) => b.classList.toggle("on", b.dataset.v === "normal")); }
+    if (!$("loop").checked) { $("loop").checked = true; P.loop = true; savePrefs(); }
+    m.className = "msg good"; m.textContent = `🔁 Loop found: ${fmtTime(res.start)} → ${fmtTime(res.end)} (${(res.end - res.start).toFixed(2)} s) · ${pct}% match, ${note}.`;
+    estimate();
+  } catch (e) {
+    if (e.name !== "AbortError") { m.className = "msg bad"; m.textContent = "Couldn't look for a loop: " + e.message; alog("find loop failed: " + e.message, true); }
+  } finally { btn.disabled = false; }
+}
+
+/* ================================================================ make */
+async function make() {
+  if (!src) return;
+  if (!src.ready) { wantMake = true; $("makeMsg").className = "msg"; $("makeMsg").textContent = "Will start as soon as the video is open…"; return; }
+  const d = src.info;
+  const c = crop && cropShown ? crop : null;
+  const body = {
+    type: "encode", source: src.jobId, start: +clip.a.toFixed(3), end: +clip.b.toFixed(3), format: P.format, fps: +$("fps").value, speed: +$("speed").value,
+    mode: P.mode, width: outWidth() || 0, quality: P.quality, lossy: P.format === "gif" || P.format === "webp" ? P.lossy : 100, loop: $("loop").checked, flip: $("flip").checked,
+    sound: $("sound").checked, seam: P.mode === "normal" ? +$("seam").value || 0 : 0, maxMB: +P.maxMB || 0, caption: $("caption").value, captionFrom: parseFloat(String($("capFrom").value).replace(",", ".")) || 0, captionTo: parseFloat(String($("capTo").value).replace(",", ".")) || 0, captionPos: P.capPos, captionSize: P.capSize, name: $("name").value.trim() || "clip",
+    crop: c ? { x: Math.round(c.x * d.width), y: Math.round(c.y * d.height), w: Math.round(c.w * d.width), h: Math.round(c.h * d.height) } : null,
+  };
+  const r = addResult(body);
+  $("make").disabled = true; setTimeout(() => ($("make").disabled = false), 800);
+  try {
+    const j = (await withSource(() => { body.source = src.jobId; return api("/jobs", { body }); }, $("makeMsg"))).job;
+    $("makeMsg").textContent = "";
+    r.jobId = j.id;
+    const done = await waitJob(j.id, (x) => { r.status = "working"; r.msg = x.status === "queued" ? "Waiting for its turn…" : (x.msg || "Encoding…"); r.pct = x.pct; drawResult(r); });
+    r.job = done; r.status = "ready"; drawResult(r);
+    r.preview = await fileLink(done.id, true); drawResult(r);
+  } catch (e) {
+    if (e.name === "AbortError") return;
+    r.status = "error"; r.msg = e.message; drawResult(r);
+    alog("make " + JSON.stringify(Object.assign({}, body, { caption: body.caption ? "…" : "" })) + " failed: " + e.message, true);
+  }
+}
+const results = [];
+function addResult(body) {
+  const r = { body, status: "working", msg: "Starting…", pct: 0, node: el("div", "res") };
+  results.unshift(r); $("results").prepend(r.node); $("resHead").hidden = false;
+  drawResult(r); r.node.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  return r;
+}
+const BIG_PREVIEW = 40 * 1048576;          // bigger GIFs/WebPs aren't shown until asked (a 140 MB GIF can run the page out of memory)
+function drawResult(r) {
+  const n = r.node, b = r.body, j = r.job;
+  n.className = "res" + (r.status === "error" ? " error" : r.status === "saved" ? " done" : "");
+  const ext = b.format === "apng" ? "png" : b.format;
+  // the picture is made once and kept: redrawing it on every progress tick made the card flicker and reload
+  if (r.preview && !r.pvNode) {
+    const pv = el("div", "pv");
+    const show = () => {
+      pv.innerHTML = "";
+      if (b.format === "mp4") { const v = el("video"); v.src = r.preview; v.autoplay = true; v.loop = true; v.muted = true; v.playsInline = true; v.controls = true; pv.append(v); }
+      else { const im = el("img"); im.src = r.preview; im.alt = ""; im.decoding = "async"; pv.append(im); }
+    };
+    if (b.format !== "mp4" && j && j.size > BIG_PREVIEW) {
+      const btn = el("button", "ghost small", "Show the preview (" + fmtSize(j.size) + ")"); btn.onclick = show; pv.append(btn);
+    } else show();
+    r.pvNode = pv;
+  }
+  [...n.children].forEach((c) => { if (c !== r.pvNode) c.remove(); });
+  if (r.pvNode && !r.pvNode.parentNode) n.prepend(r.pvNode);
+  n.append(el("div", "t", (j ? j.name : b.name + "." + ext)));
+  let s = "";
+  if (r.status === "working") s = r.msg + (r.pct ? " " + r.pct + "%" : "");
+  else if (r.status === "error") s = r.msg;
+  else if (j) {
+    const res = j.result || {};
+    s = fmtSize(j.size) + " · " + (res.width ? res.width + " px wide · " : "") + b.fps + " fps · " + (b.end - b.start).toFixed(2) + " s" + (b.maxMB && res.fitted === false ? " · couldn't get under " + b.maxMB + " MB" : "");
+    if (r.status === "saved") s += " · saved" + (r.saved.path ? " in " + r.saved.path.replace(/[\\/][^\\/]*$/, "") : r.saved.uri ? " in Download/aGoldenGIF" : "");
+  }
+  n.append(el("div", "s", s));
+  if (r.status === "working") { const bar = el("div", "bar" + (r.pct ? "" : " busy")); const i = el("i"); i.style.width = (r.pct || 0) + "%"; bar.append(i); n.append(bar); }
+  const acts = el("div", "acts");
+  if (r.status === "ready" || r.status === "saved") {
+    if (r.status === "ready") { const sv = el("button", "small", "Save"); sv.onclick = () => saveResult(r); acts.append(sv); }
+    if (r.status === "saved" && !r.saved.browser) {
+      if (NATIVE.kind === "a") { const sh = el("button", "small", "Share"); sh.onclick = () => NATIVE.share(r.saved, MIME[ext]); acts.append(sh); }
+      const o = el("button", NATIVE.kind === "a" ? "ghost small" : "small", "Open"); o.onclick = () => NATIVE.open(r.saved, MIME[ext]); acts.append(o);
+      if (NATIVE.kind === "e") { const f = el("button", "ghost small", "Show in folder"); f.onclick = () => NATIVE.show(r.saved); acts.append(f); }
+    }
+  }
+  if (r.status === "working" && r.jobId) { const c = el("button", "ghost small", "Cancel"); c.onclick = () => { api("/jobs/" + r.jobId + "/cancel", { method: "POST" }).catch(() => {}); r.status = "error"; r.msg = "Cancelled."; drawResult(r); }; acts.append(c); }
+  if (r.status !== "working") { const x = el("button", "ghost small", "Remove"); x.onclick = () => { if (r.jobId && r.status !== "saved") api("/jobs/" + r.jobId, { method: "DELETE" }).catch(() => {}); n.remove(); results.splice(results.indexOf(r), 1); $("resHead").hidden = !results.length; }; acts.append(x); }
+  if (acts.children.length) n.append(acts);
+}
+async function saveResult(r) {
+  r.status = "working"; r.msg = "Saving…"; r.pct = 0; drawResult(r);
+  try {
+    const ext = r.body.format === "apng" ? "png" : r.body.format;
+    const s = await NATIVE.save(await fileLink(r.job.id), r.job.name, MIME[ext], (p) => { r.pct = p; drawResult(r); });
+    if (!s || !s.ok) throw new Error((s && s.error) || "Couldn't save it.");
+    r.saved = s; r.status = "saved"; drawResult(r);
+  } catch (e) { r.status = "ready"; drawResult(r); r.node.querySelector(".s").textContent = "Couldn't save: " + e.message; r.node.classList.add("error"); alog("save failed: " + e.message, true); }
+}
+
+/* ================================================================ wiring */
+$("drop").onclick = () => $("pick").click();
+$("drop").onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") $("pick").click(); };
+$("pick").onchange = () => { useFile($("pick").files[0]); $("pick").value = ""; };
+["dragenter", "dragover"].forEach((t) => $("drop").addEventListener(t, () => $("drop").classList.add("over")));
+["dragleave", "drop"].forEach((t) => $("drop").addEventListener(t, () => $("drop").classList.remove("over")));
+document.addEventListener("drop", (e) => {
+  const f = e.dataTransfer && e.dataTransfer.files[0];
+  if (f) useFile(f); else { const t = e.dataTransfer && (e.dataTransfer.getData("text/uri-list") || e.dataTransfer.getData("text/plain")); if (t && /^https?:\/\//.test(t.trim())) { $("link").value = t.trim(); useLink(t); } }
+});
+document.addEventListener("paste", (e) => {
+  if (document.activeElement === $("link")) return;
+  const f = e.clipboardData && e.clipboardData.files[0]; if (f) { useFile(f); return; }
+  const t = e.clipboardData && e.clipboardData.getData("text"); if (t && linksOn() && /^https?:\/\/\S+$/.test(t.trim()) && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { $("link").value = t.trim(); useLink(t); }
+});
+const LINKS_DEFAULT = false;
+const linksOn = () => !!store.get("links-on", LINKS_DEFAULT);
+function linksShow() { const on = linksOn(); document.querySelector(".linkbox").style.display = on ? "" : "none"; if (LOCAL) window.native.gifLinks(on); }
+$("grab").onclick = () => useLink($("link").value);
+$("link").onkeydown = (e) => { if (e.key === "Enter") useLink($("link").value); };
+$("make").onclick = make;
+$("openFolder").hidden = NATIVE.kind !== "e"; $("openFolder").onclick = () => NATIVE.folder();
+initSettings();
+{
+  $("sAi").checked = aiOn(); $("sAi").onchange = () => { store.set("ai-on", $("sAi").checked); aiShow(); };
+  $("aiKey").value = aiKey(); $("aiKey").onchange = () => store.set("ai-key", $("aiKey").value.trim());
+  $("sLinks").checked = linksOn(); $("sLinks").onchange = () => { store.set("links-on", $("sLinks").checked); linksShow(); loadTools(); };
+  $("toolAgain").onclick = loadTools;
+}
+aiShow(); linksShow();
+/* ---- Settings → Tools (this computer) */
+async function loadTools() { try { drawTools(await window.native.tools()); } catch (e) { $("toolList").textContent = e.message; } }
+function drawTools(list) {
+  const box = $("toolList"); box.innerHTML = "";
+  const t0 = {}; for (const t of list || []) t0[t.key] = t;
+  if (!t0.ffmpeg || !t0.ffmpeg.path) { $("srcMsg").className = "msg bad"; $("srcMsg").textContent = "Needs ffmpeg: Settings → Tools" + (/Windows/.test(navigator.userAgent) ? " → Get it" : "") + " (or Choose a file… if it's already on this computer)."; }
+  else if (/^Needs ffmpeg/.test($("srcMsg").textContent)) $("srcMsg").textContent = "";
+  for (const t of list || []) {
+    if (t.links && !linksOn()) continue;          // yt-dlp only matters with Make GIFs from links on
+    const row = el("div", "tool"); row.style.cssText = "padding:8px 0;border-bottom:1px solid var(--line)";
+    const head = el("div"); head.append(el("b", null, t.name), document.createTextNode(" · " + t.for));
+    const where = { chosen: "Your choice: ", own: "Got with Get it: ", installed: "Found: ", path: "Found (PATH): " }[t.how] || "Found: ";
+    const st = el("div", "kv dim", t.path ? where + t.path : "Not found on this computer."); st.style.marginTop = "2px";
+    row.append(head, st);
+    if (!t.path && t.looked && t.looked.length) { const lk = el("div", "kv dim", "Looked in: " + t.looked.join(" · ")); lk.style.cssText = "font-size:12px;margin-top:2px;overflow-wrap:anywhere"; row.append(lk); }
+    const acts = el("div", "acts"); acts.style.marginTop = "6px";
+    if (t.get && (!t.path || (t.own && t.key === "ytdlp"))) { const g = el("button", "small", t.path ? "Get the newest" : "Get it"); g.type = "button"; g.onclick = () => getTool(t, g, st); acts.append(g); }
+    if (!t.path && t.apt) { const c = el("code", null, t.apt); c.style.cssText = "user-select:all;font-size:12.5px"; const s = el("div", "kv dim", "Install it with: "); s.append(c); row.append(s); }
+    // a copy already on this computer, anywhere: remembered on this device only
+    { const ch = el("button", "ghost small", t.path ? "Use another file…" : "Choose a file…"); ch.type = "button";
+      ch.onclick = async () => { const r = await window.native.toolChoose(t.key); if (r && r.ok) loadTools(); else if (r && r.error) { st.textContent = r.error; } }; acts.append(ch); }
+    if (t.chosen) { const fg = el("button", "ghost small", "Forget my choice"); fg.type = "button"; fg.onclick = async () => { await window.native.toolForget(t.key); loadTools(); }; acts.append(fg); }
+    if (!t.path) { const w = el("button", "ghost small", "Its website"); w.type = "button"; w.onclick = () => window.native.toolSite(t.key); acts.append(w); }
+    if (acts.children.length) row.append(acts);
+    box.append(row);
+  }
+}
+async function getTool(t, btn, st) {
+  btn.disabled = true; const was = st.textContent; st.textContent = "Finding its newest official download…";
+  const i = await window.native.toolInfo(t.get);
+  if (!i || !i.ok) { st.textContent = "Couldn't find its download: " + ((i && i.error) || "no answer") + " Its website has it."; btn.disabled = false; return; }
+  const what = i.kind === "installer" ? "Then its own installer opens: install it, and press Check again." : "It goes into the aGolden tools folder (shared by every aGolden app on this computer) (nothing is installed in the system).";
+  if (!(await askYesNo(t.name + " " + i.version + ": this downloads " + i.file + " (" + (i.size ? fmtSize(i.size) : "size unknown") + ") from " + i.host + ", into Downloads/" + (i.folder || "aGoldenGIF tools") + ". It's checked against the SHA-256 GitHub gives for it. " + what, "Download it", "Not now"))) { st.textContent = was; btn.disabled = false; return; }
+  const off = window.native.onToolProgress((k, pct, msg) => { if (k === t.get) st.textContent = msg + (pct ? " " + pct + "%" : ""); });
+  try {
+    const r = await window.native.toolGet(t.get);
+    if (!r || !r.ok) { st.textContent = "It didn't work: " + ((r && r.error) || "no answer"); return; }
+    st.textContent = r.done ? "Ready." : "Its installer is open: install it, then press Check again.";
+    if (r.done) loadTools();
+    alog("tool " + t.get + ": " + (r.done ? "ready" : "installer opened"));
+  } finally { off(); btn.disabled = false; }
+}
+function askYesNo(text, yes, no) {
+  return new Promise((done) => {
+    const d = el("dialog"); d.style.cssText = "background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:14px;padding:18px;max-width:460px";
+    d.append(el("div", null, text)); const row = el("div", "acts"); row.style.cssText = "display:flex;gap:8px;justify-content:flex-end;margin-top:14px";
+    const mk = (l, cls, v) => { const b = el("button", cls, l); b.type = "button"; b.onclick = () => { d.close(); d.remove(); done(v); }; row.append(b); };
+    mk(no, "ghost small", false); mk(yes, "small", true); d.addEventListener("cancel", () => { d.remove(); done(false); });
+    d.append(row); document.body.append(d); d.showModal();
+  });
+}
+boot(async () => {
+  $("main").hidden = false; $("who").textContent = S.user;
+  await loadTools();
+}, () => { $("main").hidden = true; $("who").textContent = ""; });
+</script>
+<!-- aGolden text size: Ctrl + / Ctrl - / Ctrl 0, Ctrl + mouse wheel, and the A− A+ buttons. Same block in every aGolden app. -->
+<style>
+.agts{display:flex;align-items:center;justify-content:center;gap:10px;margin:18px auto 14px;padding:8px 12px;font:600 13px/1.2 system-ui,sans-serif;color:#b9ad95;width:max-content;max-width:100%;border:1px solid rgba(227,179,65,.22);border-radius:999px;background:rgba(227,179,65,.06)}
+.agts button{all:unset;cursor:pointer;min-width:34px;height:30px;padding:0 8px;border-radius:999px;text-align:center;font-weight:800;color:#17120b;background:linear-gradient(#f6cd70,#d49a3e)}
+.agts button:active{transform:scale(.95)}.agts .v{min-width:44px;text-align:center;color:#f3ecdc}
+.agts-toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:2147483647;padding:8px 16px;border-radius:999px;background:#17120bee;color:#f6cd70;border:1px solid #96702e;font:700 14px system-ui,sans-serif;pointer-events:none;opacity:0;transition:opacity .2s}
+</style>
+<script>
+(function () {
+  var KEY = "agolden-textsize", STEPS = [0.75, 0.85, 0.9, 1, 1.1, 1.25, 1.4, 1.6, 1.8], z = 1, toastT = 0;
+  try { z = parseFloat(localStorage.getItem(KEY)) || 1; } catch (e) {}
+  function idx() { var b = 0; for (var i = 0; i < STEPS.length; i++) if (Math.abs(STEPS[i] - z) < Math.abs(STEPS[b] - z)) b = i; return b; }
+  function apply(say) {
+    document.documentElement.style.zoom = z;
+    try { localStorage.setItem(KEY, z); } catch (e) {}
+    var v = document.querySelectorAll(".agts .v");
+    for (var i = 0; i < v.length; i++) v[i].textContent = Math.round(z * 100) + "%";
+    if (say && document.body) {
+      var t = document.querySelector(".agts-toast");
+      if (!t) { t = document.createElement("div"); t.className = "agts-toast"; document.body.appendChild(t); }
+      t.textContent = "Text size " + Math.round(z * 100) + "%"; t.style.opacity = 1;
+      clearTimeout(toastT); toastT = setTimeout(function () { t.style.opacity = 0; }, 1200);
+    }
+  }
+  function step(d) { z = d === 0 ? 1 : STEPS[Math.max(0, Math.min(STEPS.length - 1, idx() + d))]; apply(true); }
+  window.agTextSize = { bigger: function () { step(1); }, smaller: function () { step(-1); }, reset: function () { step(0); },
+    key: function (k) { if (k === "+" || k === "=") step(1); else if (k === "-" || k === "_") step(-1); else if (k === "0") step(0); } };
+  document.addEventListener("keydown", function (e) {
+    if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
+    var k = e.key, c = e.code;
+    if (k === "+" || k === "=" || c === "NumpadAdd") { e.preventDefault(); step(1); }
+    else if (k === "-" || k === "_" || c === "NumpadSubtract") { e.preventDefault(); step(-1); }
+    else if (k === "0" || c === "Numpad0") { e.preventDefault(); step(0); }
+  }, true);
+  var wheelAt = 0;
+  window.addEventListener("wheel", function (e) {
+    if (!e.ctrlKey) return;
+    e.preventDefault();
+    var now = Date.now(); if (now - wheelAt < 90) return; wheelAt = now;
+    step(e.deltaY < 0 ? 1 : -1);
+  }, { passive: false, capture: true });
+  function bar() {
+    if (document.querySelector(".agts")) return;
+    var d = document.createElement("div"); d.className = "agts";
+    d.innerHTML = '<span>Text size</span><button type="button" aria-label="Smaller text">A−</button><span class="v"></span><button type="button" aria-label="Bigger text">A+</button>';
+    var b = d.querySelectorAll("button");
+    b[0].onclick = function () { step(-1); }; b[1].onclick = function () { step(1); };
+    d.querySelector(".v").onclick = function () { step(0); }; d.querySelector(".v").title = "Back to 100%";
+    var slot = document.getElementById("textsize-slot") || document.getElementById("settings") || document.body;
+    slot.appendChild(d);
+    apply(false);
+    /* agClearBottom: a bar fixed to the bottom of the window (the tabs on a phone) must never sit over the last things on
+       the page, this row included: the page gets room below it as tall as that bar, at every window size. */
+    var clearT = 0;
+    function clearBottom() {
+      clearT = 0; var H = window.innerHeight, W = window.innerWidth, need = 0, L = document.querySelectorAll("body > *, nav, footer, [class*=nav], [class*=tabbar], [class*=bottom]"), i, e, r, cs;
+      for (i = 0; i < L.length; i++) { e = L[i]; if (d.contains(e) || e.contains(d)) continue; cs = getComputedStyle(e);
+        if (cs.position !== "fixed" && cs.position !== "sticky") continue; if (cs.display === "none" || cs.visibility === "hidden") continue;
+        r = e.getBoundingClientRect(); if (r.height < 20 || r.height > H / 2 || r.width < W / 2 || r.bottom < H - 4 || r.top < H / 2) continue;
+        need = Math.max(need, r.height); }
+      var z = 1, x; for (x = d.parentNode; x && x.nodeType === 1; x = x.parentNode) z *= parseFloat(getComputedStyle(x).zoom) || 1;
+      var want = need ? Math.ceil(need / z + 12) + "px" : "";
+      if (d.style.marginBottom !== want) d.style.marginBottom = want;
+    }
+    var later = function () { if (!clearT) clearT = setTimeout(clearBottom, 120); };
+    clearBottom(); window.addEventListener("resize", later); setTimeout(clearBottom, 1500);
+    new MutationObserver(later).observe(document.documentElement, { attributes: true, attributeFilter: ["style", "class"] });
+  }
+  apply(false);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bar); else bar();
+})();
+</script>
+
+<!-- aGolden name bar: the app's name, version and platform in the top-left corner of the window. Same block in every aGolden app. -->
+<script data-agname="aGoldenGIF">
+(function () {
+  var NAME = document.currentScript.getAttribute("data-agname"), ICON = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAALU0lEQVR42sVaa4xdVRX+1t7n3HtnptPHtEwpKUg1JdghUGxLWqooJoBPDOg1JhoTNCYKqcjjD6/cDCAQCQEMNCglJpBowiRKoiWVBKSUWgu2tdAOktCA0jLTTmem87qPc87eyx/ntfe+507rD+VMztx7Xvusx7fW+vbaF+iw1WoQ1SokPuatWoWs1SA6XadODw0NQQEAv/+NxXv+OD7w4cnGeZFW/v9D6JInwxV95aOb1y84TJe/NOHKNJ8CVANoEND/2Pb5i3YenLjp0AezXx852TpnrqVJawZR/hgVjJAfsnGUf2dXAjbPMZgBIQjdZYEVfeXRgfN7tl850Pvk2hv3HKgBYjC+nTspIADo39697raX9o3X/v7udO/xyQCKNQikCWAQ5Q+RPYCtELVL2iZwcoqNO5jBADGzECTQv8THutULG1/asPT+7/58/wOJjJkSlGO+Ju6791791K0XP/z73WO37zl8CiVPROUSSQLIFJzIFZqK8Ui27HAPY2EtRdjWilshq1aovQ0XLsL1n1v2xJbHDm25/pvfkkNDQxoAyxRfW7fu1M/dfektz796YvD1Q5PR4h6fpIRkBlmm7Wxy6zoZgpIlNMCU249dBVMl4k/yJImKL/m9Y3U1U9cb7/neJ9UDv35lZ60GsXMnmLgGQYPg/c989tOPDx1984XdJyoLuz1SzJSFPuU6kGN1Vw8qsjy1ociCjuuN3BPxF82AFMRTc6G+dtMydeO152+6fMuu/VyrCTncDzE8DH3hyt57t+8d39QMlJKCpAkPSuQl91yqByXX43/I/ijZkz9k1zG/QajdnQyQFKQnZ5Tft9DreXn/2B8On9UvxNAQFB+pLhr+d/3a0cmAS74Q7AhqW9c4SAVItCAnPnLpcsGyMYgy5bPxixKEcc73SI5NhRj+1+xX9I7r+oeGhpQAgF3bRy76aKJ1jlKaiPKiQW6mSYPVUajNogQIitOFQPydjGtkJOK2xEBU/O7kUGvNxyeDvpcOHlubpk2MjjfPrTc0iEi1CYvcOm0OMGMjETi719nJhQg5Y5jKuVnNvEeQnm0ojI6HKwHAA4BQRSXFnAtHdmZxUGO7m+wbxTxlgCjOOsycPcvJ+TSirQqVYJmM9CqSIA9Y+5kHCkuyE0xku6MtZdIZFrgiq1tGyyDW7oUi/iDaUrhr/Q5BVRQHMLCeDi5cg1CHTFaUNNxUXUDdvI7kqKjsutY0sGoZqJMR0ipFaUGjPPE7ULEKYYqwAurpFZZ4w4o2xMmwImVCi1QOM5VybvG0GCF7Jo43nelDICSFjAjEgE5LsUF6iqizV2QpSoMnCTpKhAxClR1nMEgs5/kEz5NGtWUEoU6NC88XsZjMCEMVC88WgcspBDM8T0AQxV5izmRytfDOhJ9r1ggCjXP7F6BSlm0wEQSMTwWYnGmhu+LFWYYEVvZ3w5OESDPGJhpQOtZmxVk9KPmijZJqAKxj5U9MNNBoaQjhwpE6KGBox2TjVmvGnTesxXVfXAWldBuzJCLUGxHu37Yfuw4cR7ks0dsl8eQdl+OsJRVMTDVxQ20XTk414XuEX/xsA1aftxjNVmSJwwA0M7rLHn7y4G68tn8Uvd0lKGZHpjPwQFxNCXONCBsGluL7X1uNuUYE4Qt4UiSIjzelGcv7FmDLdwbwt7fHwDH5gi8JnhTwpYCUubd8KeALQiiBsifjIE2sq1mju8uDJ+20yh1mYaeBEIOZ0dvtoxVECCMFpRiTMy2LTWpmjJysY2KqiXJZohmoJEg1tNLQmrP5mCAB1gylNFgxRqfqCKPcq0oxKmWJRjOCSDWbZ/M6TZQ55e1JCtOaUSlJHPjnSdz+6F6QENBxakksSNCaoTjHKXNsgJQo5ymYwaxBDNz/9D4cPjIFIQXCSMcw0owg0uiqSGhn0uNOH84oiM1paKQ0phsRfCnBiQs0c8Z/fI+yuW2cOzn7zLJMcqzBqPgSXRUJIgEpCDP1EEGkM4Z7us1rl5GSLGLXHk5yXvpJAoAmSEHo7pIgij3QCFQOPzBYc6aoAUxozdCscccP1iJS8T0lX+DWx97EvnfG0V3xoLVRzDj33hkVsqJYMPUkEFqRwqpzevD4bZehUvbw4egcbn7kDYQcYzoVPt7zvM/JeKwZvT1+gnVGuSzheyIretZ7KYf2aWLAZoWW2xMqGL+PoZnhSYG+3jIqZYGZWT+uymxMDVMlDH6QeYUZ0zMtRDpWsOQTglBlWWc+7HesxJxSE0NdTqGjAUlAb5cHz4tT44IuiTCKIKWHUOm8lrDhL+bMmmwcA8B9zxzEOx9MQQiBSDFm6yEqJZnEiW3E02Yhzt5sN6FS+ttohvjUyl5su2tTpq3vCQAEpXXaY8hgozVDaw3NDK3zeIrPx/vYqSZGJpooex4UMyTZ8waXA3ZUoKhjlk7Qp+cCeDIuQiWfsLK/2wrIINDoKpXQbCnUmwogijMT8vzPhvAAQyC+Hhc9Ac8jyCRhmTjnDs2x9vmA+WB6n2ZUygJvHTmF3/35A2itEbQU5uphttfrEZTSGDlZx9MvvIcgjFNgpGLyF0YKQaAynCsFBKFGECoEYYRQcU7s2Iwfp5NnEr6OXAh5ljAJkgDjwWcP47kd76Pii4xOg3LXTs4EmJgO0V0W0MyYa0b46SP7YjKnGNNzIWTimTufOghfxveNnWqhJOPz7vvZBURBa9IzodCWflI6IgRKAjg61rBorTlL8iShqyyTShxD5ehYPUsInhQZtj8aayCNUd8TIEF2o8vuzjnN03kKGcPtVbLVESj70m5GIZ/cICm85iSw5Mu2Bi6A5DxnGc8Wnu2s40CHncG89hihRPDUZRyHIhk9P2Oik3ov+05GB4JdYxiVHe2VngDoIsubiEgUkkVZKH5IJ0qYMGEwk830chZnd54cgax07EIDdsBawhv/27zUkQuZRcOYSMe4Z1hRa7w4m3rGtS6bE7NTJbXbZueOfXcrDtJ7M3sx5oMQDPpLWTuckhixoJEhi60mVZGlLExTgcEcpdglkm282FCg5MmQBFkPpQIb0yWjBUI2JFIvWV5xWiQd1gA6LXgwFysEBoQAPElRpsCKvvLRBRUBzSw5MSUb1nWtjgTf7CpiCM5GRtIdFClcqWHTWY7wcR0RPRWJ/iWVY1kl3vyFJYfOXlI6LogSkts+EKO9TLBF0tJJuc3h2DjWbVBhe2wjQxVBCWAmAi1f4k9d85nuAwAgqtWqpEu2Tw6s6vnT2X0lCkKlyU1xOSW1BXPyd3rRVMgSKGGj2mC55tCw7muPjyDSetnCEgY+0btDXvXK8Wq1KsXza9YwGLjy0r5frl/d22qGLIjA6VzUdblrsdSy7FgwV9gWKG8EOIJbFMb2iI5ZKtdbCusvWBhtXtP3qGbg+TVrWNDgoK7VINb96PW3rrls6eDGCxeLydlASWEgm9uFS2dV2nWAASVztztvNpQ485yhpBEUUhBPzITR+gsWyavXLX3oilte31urQdDgoJYAsHMnUK1W5UPb/vLa7d9etWx6Tm88MtKAIFK+oGSpi5z1AbMT3b4I2LbGUbjqwsayk/kspec5UKxmG0qsv2CRrF6x/Dc/fvTgrcPDw2Lr1mEuXjQl8LN3rL3nxb3jd7357nT5xKkAzGAhoN3GHtFpfrdwunXiAp7EWTcQggi0bFEJ61cvVF/duPTBHz588J5IMdnEx11EScjkG7+6YsOrB8Zufvv9uS+PTgR9sw0VN6jmabf/11vhqj1DCEJPReLsvvLkxecv2LH5koVPbL5pz18dPtD5xx61GsTgYEJNdl/V//Ke6UtGJoJzwwh+ntX/V5uA7yFc3lc5dtW6JQfpyhdHXZnOaKvVIKr4+H9uA0DM93Ob/wBTqr42Ab8yRAAAAABJRU5ErkJggg==", ver = "";
+  var UA = navigator.userAgent, PLAT = /Android/i.test(UA) ? "Android" : /Electron|Neutralino/i.test(UA) || window.NL_OS ? (/Linux/.test(UA) ? "Linux" : "Windows") : "Web";
+  function place(d) {                       // into the window's corner, whatever column the page itself is laid out in
+    // the row is as wide as the window; the app's text size (page zoom) is undone here, or it runs off the right edge
+    var z = 1, e; for (e = d.parentNode; e && e.nodeType === 1; e = e.parentNode) z *= parseFloat(getComputedStyle(e).zoom) || 1;
+    d.style.width = Math.max(200, window.innerWidth / z - 20) + "px";
+    d.style.marginLeft = "0"; d.style.marginTop = "0";
+    var r = d.getBoundingClientRect(), top = r.top + (window.scrollY || 0);
+    // how far one pixel of margin moves it on screen: not 1 when the text size isn't 100% (the row then slid off to the left)
+    d.style.marginLeft = "-100px"; var k = (r.left - d.getBoundingClientRect().left) / 100; if (!(k > 0.2 && k < 5)) k = 1;
+    d.style.marginLeft = ((10 - r.left) / k) + "px"; d.style.marginTop = ((8 - top) / k) + "px";
+  }
+  /* the same top row in every app: name and version on the left; Settings and Check for updates on the right.
+     The app's own copies are moved here, and what's left of the box they sat in (an empty card, a repeat of the
+     name) is hidden. */
+  /* "Check for updates" says what it's doing, in every app: "Checking for updates…", then "✓ Up to date" (or "Couldn't
+     check") for a couple of seconds, then it fades back. It reads the app's own answer (its update line or pop-up);
+     when an update is available the app's own button takes over. Apps whose update code does this itself are left alone. */
+  function updFeedback(b) {
+    if (b.getAttribute("data-agfb")) return; b.setAttribute("data-agfb", "1");
+    b.addEventListener("click", function () {
+      if (typeof window.updBtnFlash === "function") return;
+      var label = b.textContent.replace(/\s+/g, " ").trim(); if (!/^check for updates$|^(rechercher|vérifier) les mises à jour$/i.test(label)) return;
+      var fr = /^(rechercher|vérifier)/i.test(label), busyTxt = fr ? "Recherche en cours…" : "Checking for updates…", done = false;
+      setTimeout(function () { if (b.textContent.trim() === label) b.textContent = busyTxt; }, 0);
+      var where = "[id*=upd],[id*=Upd],[id*=toast],[class*=toast],[id*=msg],[id*=Msg],[id*=status],[id*=Status],#verbar,[class*=upd]";
+      var mo = new MutationObserver(function (ms) {
+        if (done) return; var txt = "";
+        if (/^(update to v|mettre à jour vers)/i.test(b.textContent.replace(/\s+/g, " ").trim())) return finish("avail");      // the app renamed this button: an update was found
+        for (var i = 0; i < ms.length; i++) {
+          var n = ms[i].target, e = n.nodeType === 1 ? n : n.parentNode;
+          if (!e || b.contains(e) || !e.closest || !e.closest(where)) continue;
+          txt += " " + (n.nodeType === 3 ? n.textContent : e.textContent);
+        }
+        var res = /couldn'?t|failed|error|offline|no connection|impossible|échec/i.test(txt) ? "err" : /available|update to v|new version|disponible|is out\b|est sortie/i.test(txt) ? "avail" : /latest|up to date|no update|à jour|dernière/i.test(txt) ? "ok" : "";
+        if (res) finish(res);
+      });
+      function finish(res) {
+        done = true; mo.disconnect();
+        if (res === "avail") {
+          if (b.textContent.trim() === busyTxt) b.textContent = label;
+          // "Install right away when I press Check for updates" (the Updates card's switch): this check was started by you
+          if (window.agUpdNow && window.agUpdNow() && window.agUpdInstall) window.agUpdInstall();
+          return;
+        }
+        b.textContent = res === "ok" ? (fr ? "✓ À jour" : "✓ Up to date") : (fr ? "Vérification impossible" : "Couldn't check");
+        b.style.transition = "opacity .35s";
+        setTimeout(function () { b.style.opacity = "0"; setTimeout(function () { b.textContent = label; b.style.opacity = ""; }, 350); }, 2500);
+      }
+      mo.observe(document.body, { subtree: true, childList: true, characterData: true });
+      setTimeout(function () { if (!done) { done = true; mo.disconnect(); if (b.textContent.trim() === busyTxt) b.textContent = label; } }, 30000);
+    }, true);
+  }
+  function topRow(d) {
+    var right = d.querySelector(".agr"); if (!right) return;
+    var L = document.querySelectorAll("button"), i, b, t, moved = false;
+    for (i = 0; i < L.length; i++) {
+      b = L[i]; if (d.contains(b) || b.getAttribute("data-agtop")) continue;
+      t = b.textContent.replace(/\s+/g, " ").trim();
+      var isUpd = /^check for updates$/i.test(t) || /^(rechercher|vérifier) les mises à jour$/i.test(t), isSet = /^⚙\s*(settings|paramètres|réglages)$/i.test(t);
+      if (!isUpd && !isSet) continue;
+      if (b.closest("#editor,#vEdit,dialog,.modal,[role=dialog],#ag-upd")) continue;      // (the Updates card in Settings keeps its own buttons)
+      var from = b.parentNode; b.setAttribute("data-agtop", "1");
+      b.style.cssText += ";margin:0;font:600 13px/1.2 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;padding:7px 12px;border-radius:9px;background:transparent;color:inherit;border:1px solid rgba(128,128,128,.45);cursor:pointer;width:auto;min-width:0;box-shadow:none";
+      // a page that redraws makes a new button: the old copy up here goes
+      var old = right.querySelectorAll("button[data-agkind=" + (isUpd ? "u" : "s") + "]"); for (var o = 0; o < old.length; o++) if (!document.body.contains(old[o]) || old[o] !== b) old[o].remove();
+      b.setAttribute("data-agkind", isUpd ? "u" : "s");
+      if (isSet) right.insertBefore(b, right.firstChild); else right.appendChild(b);
+      if (isUpd) updFeedback(b);
+      if (isUpd) {                                   // its status line goes with it
+        var st = document.getElementById("updMsg") || document.getElementById("updStatus") || (from && from.querySelector && from.querySelector("span[id]:not(#verbar)"));
+        if (st && !d.contains(st) && !st.querySelector("button,input")) { st.style.cssText += ";font:600 12px/1.3 system-ui,sans-serif;opacity:.75;color:inherit;max-width:42vw"; right.insertBefore(st, b); }
+      }
+      if (from) leftovers.push(from);
+      moved = true;
+    }
+    fold();
+    return moved;
+  }
+  var leftovers = [];
+  /* A control the app means to show: nothing between it and the box hides it (what this bar folded away doesn't count). */
+  function off(e) { return !e.hasAttribute("data-aghid") && (e.hidden || getComputedStyle(e).display === "none"); }
+  function wants(box) {
+    var C = box.querySelectorAll("button,input:not([type=hidden]),select,textarea,img,svg,canvas,video,a[href]"), c, e, ok;
+    for (c = 0; c < C.length; c++) { ok = true; for (e = C[c]; e && e !== box; e = e.parentNode) if (off(e)) { ok = false; break; } if (ok) return true; }
+    return false;
+  }
+  function shownText(box) {                  // the words the box would show, leaving out what is hidden inside it
+    var w = document.createTreeWalker(box, NodeFilter.SHOW_TEXT), n, e, out = "", ok;
+    while ((n = w.nextNode())) { ok = true; for (e = n.parentNode; e && e !== box; e = e.parentNode) if (off(e) || e.hasAttribute("data-agver")) { ok = false; break; } if (ok) out += " " + n.textContent; }
+    return out.replace(/\s+/g, " ").trim();
+  }
+  /* The boxes the moved buttons left: folded away while nothing in them is left to see (an empty card, a repeat of the
+     name and version), and brought back as soon as the app shows something in them again (an Update button, a message). */
+  function fold() {
+    for (var q = 0; q < leftovers.length; q++) {
+      for (var k = 0, e = leftovers[q]; e && e !== document.body && k < 3; k++, e = e.parentNode) {
+        var mine = e.hasAttribute("data-aghid");
+        if (!mine && off(e)) break;                       // the app hid it itself
+        var txt = shownText(e), empty = !wants(e) && (!txt || new RegExp("^" + NAME + "( web| \\d[\\d.]*| \\?)?( ·.*)?$", "i").test(txt) || /^version \?/i.test(txt));
+        if (empty) { if (!mine) { e.setAttribute("data-aghid", e.style.display || ""); e.style.display = "none"; } }
+        else { if (mine) { e.style.display = e.getAttribute("data-aghid"); e.removeAttribute("data-aghid"); } break; }
+      }
+    }
+  }
+  function scan(d) {
+    var L = document.querySelectorAll("h1"), i, e, m, t;
+    for (i = 0; i < L.length; i++) { e = L[i];    // the page's own copy of the name, when it is nothing but the name
+      var ctl = "button,input,select,a,label", k, c;
+      if (e.textContent.replace(/\s+/g, "") === NAME && !e.querySelector(ctl)) { e.style.display = "none"; continue; }
+      for (k = 0; k < e.children.length; k++) { c = e.children[k];     // a title row that also holds buttons: only the name goes
+        if (c.textContent.replace(/\s+/g, "") === NAME && !c.matches(ctl)) { c.style.display = "none"; e.style.justifyContent = "flex-end"; } } }
+    // the version, from wherever the app already shows it; that copy is then taken away so it isn't shown twice
+    var re = new RegExp("^" + NAME + "\\s+v?(\\d+(?:\\.\\d+)+)\\s*(?:·\\s*)?(.*)$"), rest, par;
+    L = document.querySelectorAll("span,small,div,p,b,footer");
+    for (i = 0; i < L.length; i++) { e = L[i]; if (e.children.length || d.contains(e)) continue; t = e.textContent.trim(); if (!t || t.length > 160) continue;
+      m = re.exec(t); rest = m ? m[2] : "";
+      if (!m && /^(foot|verTop|ver|version)$/.test(e.id)) { m = /^v(?:ersion)?\s*(\d+(?:\.\d+)+)$/i.exec(t); rest = ""; }
+      if (!m) continue;
+      ver = m[1].replace(/\.0$/, "");
+      if (rest) { e.textContent = rest.charAt(0).toUpperCase() + rest.slice(1); if (e.style.display === "none") { e.style.display = ""; if (e.parentNode && e.parentNode.style) e.parentNode.style.display = ""; } }
+      else { e.style.display = "none"; e.setAttribute("data-agver", "1"); par = e.parentNode; if (par && par !== document.body && par.children.length === 1 && !par.textContent.replace(e.textContent, "").trim()) { par.style.display = "none"; par.setAttribute("data-agverp", "1"); } } }
+    var V = document.querySelectorAll("[data-agver]");
+    for (i = 0; i < V.length; i++) { e = V[i]; t = e.textContent.trim();
+      if (!t || re.test(t) || /^v(?:ersion)?\s*\d+(?:\.\d+)+$/i.test(t)) continue;
+      e.style.display = ""; e.removeAttribute("data-agver"); par = e.parentNode;
+      if (par && par.hasAttribute && par.hasAttribute("data-agverp")) { par.style.display = ""; par.removeAttribute("data-agverp"); } }
+    if (ver) { d.querySelector(".agv").textContent = "v" + ver; d.querySelector(".agv").style.display = ""; }
+  }
+  function bar() {
+    if (!document.body || document.getElementById("agname")) return;
+    var d = document.createElement("div"); d.id = "agname";
+    d.style.cssText = "display:flex;align-items:center;flex-wrap:wrap;gap:8px;box-sizing:border-box;padding-right:10px;padding:0 0 10px;font:800 18px/1.2 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;letter-spacing:.1px;color:#f3ecdc;position:relative;z-index:2";
+    var m = /^(a)(Golden)(.*)$/.exec(NAME) || ["", NAME, "", ""];
+    d.innerHTML = '<img alt="" width="24" height="24" style="border-radius:6px;display:block"><span>' + m[1] + '<span style="color:#e3b341">' + m[2] + '</span>' + m[3] + '</span>' +
+      '<span class="agv" style="display:none;font-size:12px;font-weight:700;color:#e3b341;border:1px solid rgba(227,179,65,.45);border-radius:999px;padding:2px 8px"></span>' +
+      '<span style="font-size:12px;font-weight:600;color:inherit;opacity:.7">' + PLAT + '</span>' +
+      '<span class="agr" style="margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap"></span>';
+    d.firstChild.src = ICON;
+    if (getComputedStyle(document.body).backgroundColor.replace(/[^\d,]/g, "").split(",").slice(0, 3).reduce(function (a, b) { return a + +b; }, 0) > 450) d.style.color = "#17120b";   // a light page
+    document.body.insertBefore(d, document.body.firstChild);
+    place(d); scan(d); topRow(d);
+    window.addEventListener("resize", function () { place(d); });
+    new MutationObserver(function () { place(d); }).observe(document.documentElement, { attributes: true, attributeFilter: ["style", "class"] });   // text size changed
+    var t = 0;
+    new MutationObserver(function (ms) { if (t) return;
+      for (var i = 0, any = false; i < ms.length && !any; i++) any = ms[i].type !== "attributes" || !(d.contains(ms[i].target) || ms[i].target.hasAttribute("data-aghid") || ms[i].target.hasAttribute("data-agver") || ms[i].target.hasAttribute("data-agverp"));
+      if (!any) return; t = setTimeout(function () { t = 0; scan(d); topRow(d); if (document.body.firstChild !== d) document.body.insertBefore(d, document.body.firstChild); place(d); }, 150); })
+      .observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["hidden", "style", "class"] });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bar); else bar();
+})();
+</script>
+<!-- aGolden "Where files are saved" card (Android): your own folder for saved files, the ones already saved moved along.
+     Shows only inside the Android app (window.AGSaveDir); on Windows the same row comes with the tray switches. -->
+<script id="ag-savedir">
+(function () {
+  if (!window.AGSaveDir) return;
+  var S = {};
+  try { S = JSON.parse(AGSaveDir.get() || "{}"); } catch (e) {}
+  function card() {
+    var c = document.createElement("div"); c.className = "card"; c.id = "ag-savedir-card";
+    c.innerHTML = '<div class="sec" style="margin-top:0">Where files are saved</div><div class="ag-row" style="padding-top:2px"><div class="ag-t"><span id="ag-sd-p" style="word-break:break-all"></span><small>Pick any folder on the phone or the SD card. When you change it, you\'re asked whether the files already saved move too.</small></div></div>' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="ghost small" id="ag-sd-c" style="flex:1 1 140px;margin:0">Change…</button><button type="button" class="ghost small" id="ag-sd-r" style="flex:1 1 140px;margin:0">Use the default</button></div>' +
+      '<div id="ag-sd-m" style="margin-top:8px;font-size:13px;opacity:.85;min-height:1em"></div>';
+    c.querySelector("#ag-sd-c").onclick = function () { AGSaveDir.pick(); };
+    c.querySelector("#ag-sd-r").onclick = function () { AGSaveDir.reset(); };
+    return c;
+  }
+  function paint() {
+    var c = document.getElementById("ag-savedir-card"); if (!c) return;
+    c.querySelector("#ag-sd-p").textContent = S.dir || "";
+    c.querySelector("#ag-sd-r").hidden = !S.custom;
+    if (S.msg) c.querySelector("#ag-sd-m").textContent = S.msg;
+  }
+  window.agSaveDirChanged = function (j) { try { S = JSON.parse(j); } catch (e) {} paint(); };
+  function place() {
+    var u = document.getElementById("ag-upd"); if (!u || !u.parentNode) return;       // just above the Updates card
+    var c = document.getElementById("ag-savedir-card") || card();
+    if (c.nextElementSibling !== u) { u.parentNode.insertBefore(c, u); paint(); }
+  }
+  function go() { place(); var t = 0; new MutationObserver(function () { if (t) return; t = setTimeout(function () { t = 0; place(); }, 200); }).observe(document.body, { childList: true, subtree: true }); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
+})();
+</script>
+<!-- aGolden Updates card: "Check for updates" and "Force update" always at the bottom of Settings, and the switch
+     "Install right away when I press Check for updates". Same block in every aGolden app. -->
+<script id="ag-updcard">
+(function () {
+  /* "Install right away when I press Check for updates": on = a check you start yourself (the button, or pulling down)
+     that finds a new version installs it at once; off = it only says what it found and waits for Update.
+     A check the app makes by itself never installs anything because of this switch. Kept on this device only. */
+  var NOW_DEFAULT = false;
+  var NOW_KEY = "ag-upd-now";
+  function nowOn() { try { var v = localStorage.getItem(NOW_KEY); return v === null ? NOW_DEFAULT : v === "1"; } catch (e) { return NOW_DEFAULT; } }
+  function nowSet(on) { try { localStorage.setItem(NOW_KEY, on ? "1" : "0"); } catch (e) {} }
+  window.agUpdNow = nowOn;
+  var APP = (document.querySelector("script[data-agname]") || { getAttribute: function () { return document.title; } }).getAttribute("data-agname") || document.title || "";
+  var FR = /^fr/i.test(document.documentElement.lang || "");
+  var T = FR ? { now: "Installer tout de suite quand j'appuie sur Rechercher les mises à jour", nowWhy: "Activé : une nouvelle version trouvée par votre recherche s'installe aussitôt. Désactivé : l'app dit seulement ce qu'elle a trouvé et attend que vous appuyiez sur Mettre à jour.", h: "Mises à jour", chk: "Rechercher les mises à jour", force: "Forcer la mise à jour", sure: "Toucher encore pour réinstaller", why: "Forcer réinstalle la toute dernière version, même si c'est déjà celle-ci (utile quand une mise à jour est restée bloquée).", busy: "Un instant…", top: "La réponse s'affiche en haut de la fenêtre.", fail: "Ça n'a pas marché : " }
+                 : { now: "Install right away when I press Check for updates", nowWhy: "On: a new version found by a check you start yourself installs at once. Off: the app only says what it found and waits for you to press Update.", h: "Updates", chk: "Check for updates", force: "Force update", sure: "Tap again to reinstall it", why: "Force update downloads the newest version and installs it again, even when it's the one you have (handy when an update got stuck).", busy: "One moment…", top: "The answer shows at the top of the window.", fail: "That didn't work: " };
+  function has(n) { try { return typeof window[n] !== "undefined" || eval("typeof " + n + " !== 'undefined'"); } catch (e) { return false; } }
+  function g(n) { try { return eval(n); } catch (e) { return undefined; } }       // the app's own top-level names (let/const included)
+  function note(r) { return r && typeof r === "object" ? (r.note || r.message || (r.ok === false ? T.fail + (r.error || "") : "")) : typeof r === "string" ? r : ""; }
+  function topButton() {
+    var L = document.querySelectorAll("button"), i, t;
+    for (i = 0; i < L.length; i++) { if (L[i].closest("#ag-upd")) continue; t = L[i].textContent.replace(/\s+/g, " ").trim(); if (/^check for updates$|^(rechercher|vérifier) les mises à jour$|^update to v/i.test(t)) return L[i]; }
+    return null;
+  }
+  /* each app's own way to check and to install */
+  async function check() {
+    var own = window.agUpdates;
+    if (own && own.check) return note(await own.check());
+    if (has("checkUpdates") && has("NATIVE") && has("updUI")) { await g("checkUpdates")(true); return g("updUI").txt ? g("updUI").txt.textContent : ""; }
+    if (window.AGoldenApp && AGoldenApp.checkForUpdates) { AGoldenApp.checkForUpdates(); return T.busy; }
+    if (window.ffDesktopUpdate) { await ffDesktopUpdate.check(true); return ""; }
+    var b = topButton(); if (b) { b.click(); return T.top; }
+    if (window.ptrAction) { await window.ptrAction(); return ""; }
+    if (window.native && native.checkUpdate) { var r = await native.checkUpdate(); return r && r.ok ? (r.available ? "Version " + r.latest + (FR ? " est disponible." : " is available.") : (FR ? "Vous avez la dernière version (" : "You have the newest version (") + r.current + ").") : T.fail + ((r && r.error) || ""); }
+    return T.fail + "no update check in this copy.";
+  }
+  async function force() {
+    var own = window.agUpdates;
+    if (own && own.force) return note(await own.force());
+    if (has("installUpdate") && has("NATIVE") && has("updUI")) {
+      var N = g("NATIVE"), U = g("updUI");
+      if (!N.kind) return FR ? "Les mises à jour passent par l'app Windows ou Android." : "Updates come through the Windows or Android app.";
+      var r = (await N.checkUpdate()) || { ok: false };
+      if (!r.ok) return T.fail + (r.error === "no-token" ? "update checks aren't set up in this build." : "couldn't reach GitHub.");
+      U.latest = r.latest; U.info = r.info || null; U.current = r.current; U.availNow = true;
+      await g("installUpdate")(); return U.txt ? U.txt.textContent : "";
+    }
+    if (window.AGoldenApp && AGoldenApp.forceUpdate) { AGoldenApp.forceUpdate(); return T.busy; }
+    if (window.ffDesktopUpdate && ffDesktopUpdate.force) { await ffDesktopUpdate.force(); return ""; }
+    if (window.native && native.checkUpdate && native.installUpdate) {
+      var c = await native.checkUpdate(); if (!c || !c.ok) return T.fail + ((c && c.error) || "couldn't reach GitHub.");
+      var x = await native.installUpdate(); return x && x.ok ? (FR ? "Installation… l'app se rouvre d'elle-même." : "Installing… the app reopens by itself.") : T.fail + ((x && x.error) || "");
+    }
+    return T.fail + "this copy can't install updates.";
+  }
+  /* "Install right away": installs what a check you started found (the newest version, like Force update without asking
+     twice). window.agUpdInstall is what the shared top row calls after its own button finds an update. */
+  var installing = false;
+  window.agUpdInstall = async function () { if (installing) return ""; installing = true; try { return await force(); } finally { installing = false; } };
+  function hookCommon() {        // apps with the shared update code: its check, when you start it, is followed by the install
+    if (!has("checkUpdates") || !has("installUpdate") || !has("updUI") || window.checkUpdates && window.checkUpdates.agNow) return;
+    var orig = window.checkUpdates; if (typeof orig !== "function") return;
+    var w = async function (manual) { var r = await orig.apply(this, arguments); var U = g("updUI"); if (manual && nowOn() && U && U.availNow && !U.busy) await g("installUpdate")(); return r; };
+    w.agNow = true; try { window.checkUpdates = w; } catch (e) {}
+  }
+  /* where Settings is: the page around the Text size row, or the usual names */
+  function settingsRoot() {
+    var s = document.getElementById("textsize-slot"), e;
+    if (s && s.closest) { e = s.closest("section,[id^=tab-],[id^=page-],[id^=view-],[id$=Settings],[id$=settings],[id=settings],[id=set],.page,.view,.tabpage"); if (e && e !== document.body) return e; }
+    var ids = ["tab-set", "tab-settings", "settings", "page-settings", "view-settings", "viewSettings", "set", "setPage", "pane-settings", "sec-settings"];
+    for (var i = 0; i < ids.length; i++) { e = document.getElementById(ids[i]); if (e) return e; }
+    e = document.querySelector("[data-page=settings],[data-view=settings],[data-tab-page=settings],[data-pane=app],[data-pane=settings],[data-pane=set]"); if (e) return e;
+    if (s) { e = s.closest(".card"); if (e && e.parentNode && e.parentNode !== document.body) return e.parentNode; }      // Settings drawn by the app's own code (the box around its cards)
+    return null;
+  }
+  function card() {
+    var c = document.createElement("div"); c.className = "card"; c.id = "ag-upd";
+    if (!document.getElementById("agu-css")) { var st = document.createElement("style"); st.id = "agu-css"; st.textContent = "#ag-upd .agu-sw{display:flex!important;flex-direction:row!important;align-items:center!important;gap:12px!important;padding:2px 0 10px!important;margin:0!important;border:0!important;cursor:pointer;text-align:left}#ag-upd .agu-t{flex:1 1 auto!important;min-width:0;font-size:15px}#ag-upd .agu-t small{display:block;font-weight:400;opacity:.7;font-size:12.5px;margin-top:2px}#ag-upd .agu-tg{position:relative!important;display:block!important;width:46px!important;height:26px!important;flex:0 0 auto!important;margin:0!important}#ag-upd .agu-tg input{position:absolute!important;left:0!important;top:0!important;width:100%!important;height:100%!important;margin:0!important;padding:0!important;opacity:0!important;cursor:pointer;z-index:1}#ag-upd .agu-tg i{position:absolute;left:0;top:0;right:0;bottom:0;border-radius:999px;background:var(--line,#2c3038);transition:background .15s;pointer-events:none}#ag-upd .agu-tg i::after{content:\"\";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:var(--dim,#9aa1ad);transition:transform .15s,background .15s}#ag-upd .agu-tg input:checked+i{background:rgba(227,179,65,.35)}#ag-upd .agu-tg input:checked+i::after{transform:translateX(20px);background:var(--gold,#e3b341)}#ag-upd .agu-tg input:focus-visible+i{outline:2px solid var(--gold,#e3b341);outline-offset:2px}"; document.head.appendChild(st); }   // the switch: the same toggle as the app's other switches, on the right
+    c.innerHTML = '<div class="sec" style="margin-top:0">' + T.h + '</div>' +
+      '<label class="agu-sw"><span class="agu-t">' + T.now + '<small>' + T.nowWhy + '</small></span><span class="agu-tg"><input type="checkbox" id="ag-upd-now"><i></i></span></label>' +
+      '<div class="ag-row" style="padding-top:2px"><div class="ag-t"><span id="ag-upd-v"></span><small>' + T.why + '</small></div></div>' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="ghost small" id="ag-upd-c" style="flex:1 1 180px;margin:0">' + T.chk + '</button><button type="button" class="ghost small" id="ag-upd-f" style="flex:1 1 180px;margin:0">' + T.force + '</button></div>' +
+      '<label class="agu-sw" style="margin-top:8px!important;padding:8px 0 0!important"><span class="agu-t">Check for updates when the app opens<small>Off: it only checks when you ' + (/Android/i.test(navigator.userAgent) ? 'pull down' : 'press Check for updates') + '. A check asks GitHub for the newest version.</small></span><span class="agu-tg"><input type="checkbox" id="ag-upd-auto"><i></i></span></label>' +
+      '<div id="ag-upd-m" style="margin-top:8px;font-size:13px;opacity:.85;min-height:1em"></div>';
+    var m = c.querySelector("#ag-upd-m"), bc = c.querySelector("#ag-upd-c"), bf = c.querySelector("#ag-upd-f"), armed = 0;
+    function say(t) { m.textContent = t || ""; }
+    var au = c.querySelector("#ag-upd-auto"); try { au.checked = localStorage.getItem("ag-autocheck") === "1"; } catch (e) {}
+    au.onchange = function () { try { localStorage.setItem("ag-autocheck", au.checked ? "1" : "0"); } catch (e) {} };
+    var nw = c.querySelector("#ag-upd-now"); nw.checked = nowOn(); nw.onchange = function () { nowSet(nw.checked); };
+    bc.onclick = async function () {
+      bc.disabled = true; say(T.busy);
+      try {
+        var t = await check(); say(t);
+        var found = /available|disponible|update to v/i.test(t || "") || [].some.call(document.querySelectorAll("button"), function (x) { return /^(update to v|mettre à jour vers)/i.test(x.textContent.replace(/\s+/g, " ").trim()); });
+        if (nowOn() && !has("updUI") && found) say(await window.agUpdInstall());
+      } catch (e) { say(T.fail + (e && e.message || e)); }
+      bc.disabled = false;
+    };
+    bf.onclick = async function () {
+      if (!armed) { armed = setTimeout(function () { armed = 0; bf.textContent = T.force; }, 4000); bf.textContent = T.sure; return; }
+      clearTimeout(armed); armed = 0; bf.textContent = T.force; bf.disabled = true; say(T.busy);
+      try { say(await force()); } catch (e) { say(T.fail + (e && e.message || e)); } bf.disabled = false;
+    };
+    return c;
+  }
+  function version() { var v = document.querySelector("#agname .agv"); return v && v.textContent ? (FR ? "Version installée : " : "You have ") + v.textContent : ""; }
+  var busyFix = 0;
+  function place() {
+    var root = settingsRoot(); if (!root) return;
+    var c = document.getElementById("ag-upd");
+    if (!c) c = card();
+    var v = c.querySelector("#ag-upd-v"); if (v) v.textContent = version();
+    if (c.parentNode !== root || root.lastElementChild !== c) { busyFix++; root.appendChild(c); }      // always the last thing in Settings
+  }
+  function go() { hookCommon(); place(); var t = 0; new MutationObserver(function () { if (t) return; t = setTimeout(function () { t = 0; place(); }, 200); }).observe(document.body, { childList: true, subtree: true }); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
+})();
+</script>
+</body>
+</html>
