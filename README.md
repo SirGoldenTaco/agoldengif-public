@@ -21,6 +21,12 @@ Makes smooth, small GIFs from your videos, on your own computer. For Windows and
 - **Nothing is switched on at first.** Every switch in Settings, and every on/off option for the GIF (Loop forever,
   Mirror, Keep the sound), starts off.
 
+## Thanks to
+
+- **B.K** ([@blankedblaze-a11y](https://github.com/blankedblaze-a11y)): testing and ideas.
+- **ryuuko-kryoto** ([@ryuuko-kryoto](https://github.com/ryuuko-kryoto)): testing and ideas.
+- **licorecoil** ([@licorecoil](https://github.com/licorecoil)): testing and ideas.
+
 ## Preview
 
 <table>
