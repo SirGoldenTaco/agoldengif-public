@@ -20,6 +20,7 @@
     "appId": "ca.sirgoldentaco.agoldengif.public",
     "productName": "aGoldenGIF",
     "files": [
+      "self.js",
       "single.js",
       "main.js",
       "preload.js",
