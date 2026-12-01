@@ -11,7 +11,7 @@ Makes smooth, small GIFs from your videos, on your own computer. For Windows and
   animated WebP, MP4 (with or without sound) or APNG. Options: frame rate, width, speed (0.25×–4×), normal, reverse or
   boomerang, quality, a "smaller file" slider, **fit under N MB** (it shrinks it until it fits, e.g. 10 MB for Discord),
   a caption, mirror, **Loop forever** (off at first: turn it on for a GIF that repeats), smoothing the seam of a loop.
-- **Save** puts it in Documents/aGoldenGIF (or the folder you choose in Settings → Saving).
+- **Save** puts it in C:\Users\<you>\aGolden\aGoldenGIF\Files (or the folder you choose in Settings → Saving).
 - **Make GIFs from links** (optional, off: Settings → Links): a box where you paste a video's link (YouTube, Reddit, X,
   TikTok…), optionally only a part of it; **yt-dlp** downloads that video on your computer. Some sites' terms don't
   allow downloading: use it only where you may.
@@ -54,7 +54,7 @@ file from its own GitHub releases: ffmpeg from [BtbN's FFmpeg builds](https://gi
 [gifski](https://github.com/ImageOptim/gifski), [yt-dlp](https://github.com/yt-dlp/yt-dlp) and
 [ImageMagick](https://github.com/ImageMagick/ImageMagick). The file is checked against the SHA-256 GitHub gives for it
 before anything else, then put in the shared aGolden tools folder (ImageMagick: its own installer opens). The downloads go into
-the .downloads folder inside the shared aGolden tools folder (emptied after each one). yt-dlp, once you got it this way, also has **Get the newest** (sites change, and
+a .downloads folder inside the shared aGolden tools folder (emptied after each one). yt-dlp, once you got it this way, also has **Get the newest** (sites change, and
 yt-dlp follows). On Linux, ffmpeg and ImageMagick are installed with the command the list shows (for example
 `sudo apt install ffmpeg`). Every tool also has an **Its website** button.
 
@@ -86,12 +86,16 @@ made into GIFs on your computer and never leave it.
 - **Check for updates:** asks this repository's Releases page for the newest version.
 - **Its website:** opens the tool's website in your browser, only when you click it.
 
+## Where your files go
+
+Your GIFs go in your own Windows account's folder, `C:\Users\<you>\aGolden\aGoldenGIF\Files` (Linux: `~/aGolden/aGoldenGIF/Files`), made when the first one is saved. Only your account can open it, so each account on a shared PC has its own. A folder an earlier version used that still holds files keeps being used (nothing moves by itself). **Settings → Saving → Change…** picks another folder; **Use the default** goes back. When you change it, the app asks whether to move what's already saved: nothing moves from a folder you picked (only from its own Files folder); anything else in that folder stays, and if there's nothing of its own, nothing is asked. Settings → **This app's folder** → **Open** shows where the app itself is.
+
 ## What it writes on your computer
 
-The GIFs you save, in Documents/aGoldenGIF (or your chosen folder); while you work, a temporary folder of its own
+The GIFs you save, in C:\Users\<you>\aGolden\aGoldenGIF\Files (Linux: ~/aGolden/aGoldenGIF/Files; or your chosen folder); while you work, a temporary folder of its own
 (previews, frames, the GIF being made), deleted when the app closes; in the app's own settings folder: its settings
 your Claude API key (only if you add one), the tools you get with Get it, and where the tools you chose with Choose a file… are; tool downloads in
-the .downloads folder inside the shared aGolden tools folder (emptied after each one).
+a .downloads folder inside the shared aGolden tools folder (emptied after each one).
 
 ## Licences
 
@@ -127,7 +131,7 @@ next to it in the app's folder when its download has one.
 
 **By hand:**
 
-**Windows:** Close it (also from the tray) and delete `aGoldenGIF.exe`, then `%APPDATA%\aGoldenGIF` and, if you want, your files in `Documents\aGoldenGIF`. Tools you got with *Get it* are in `%LOCALAPPDATA%\aGolden tools` (other aGolden apps use them too: delete it only if none needs them). If you turned on *Start with Windows*, turn it off first.
+**Windows:** Close it (also from the tray) and delete `aGoldenGIF.exe`, then `%APPDATA%\aGoldenGIF` and, if you want, your files in `C:\Users\<you>\aGolden\aGoldenGIF\Files`. Tools you got with *Get it* are in `%LOCALAPPDATA%\aGolden tools` (other aGolden apps use them too: delete it only if none needs them). If you turned on *Start with Windows*, turn it off first.
 
 **Linux:** Close it and delete `aGoldenGIF.AppImage`, then `~/.config/aGoldenGIF` and, if you want, `~/.local/share/aGolden tools`.
 
