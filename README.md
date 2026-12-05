@@ -18,6 +18,7 @@ Makes smooth, small GIFs from your videos, on your own computer. For Windows and
 - **✨ Claude** (optional, off: Settings → Claude, with your own Claude API key): **Say it** ("smooth GIF under 10 MB for
   Discord") sets the options for you; **Caption ideas** suggests captions for the frame on screen. You pay Anthropic for
   it, per request.
+- **AI stays out of sight until you want it.** Settings → **Show AI features** starts off: until you turn it on, nothing about AI shows anywhere in the app, every AI setting is off, and nothing is ever sent to an AI.
 - **Nothing is switched on at first.** Every switch in Settings, and every on/off option for the GIF (Loop forever,
   Mirror, Keep the sound), starts off.
 
@@ -111,9 +112,9 @@ made into GIFs on your computer and never leave it.
 
 **Settings → Saving → Change…** picks another folder; **Use the default** goes back. When you change it, the app asks whether to move what's already saved: nothing moves from a folder you picked (only from its own Files folder); anything else in that folder stays, and if there's nothing of its own, nothing is asked. Settings → **This app's folder** → **Open** shows where the app itself is.
 
-**A note from aGoldenHub (Windows).** Only if you use [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public) and click this app there while it is already open, and Windows won't let the Hub bring the window up itself (the app sits in the tray, for example): the Hub writes `C:\Users\<you>\aGolden\aGoldenGIF\Settings\raise.txt`, holding a time stamp and nothing else. The app looks for that file about twice a second, deletes it and brings its window to the front. If the app hasn't taken it after about a second, the Hub deletes it itself; the app also deletes a leftover one when it starts. Nothing is read from the note and nothing goes online.
-
 ## What it writes on your computer
+
+While the app runs, it looks about twice a second for two small note files in its own `Settings` folder: `quit.txt`, left by [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public) before it updates, uninstalls or closes the app, or by a second copy of this app when you choose its **Force close** (the open copy then quits the normal way), and `raise.txt`, left by aGoldenHub when you click the app there while it is already open (it comes to the front). The app deletes the note and reads nothing from it; it also deletes a leftover one when it starts. Nothing goes online.
 
 The GIFs you save, in C:\Users\<you>\aGolden\aGoldenGIF\Files (Linux: ~/aGolden/aGoldenGIF/Files; or your chosen folder); while you work, a temporary folder of its own
 (previews, frames, the GIF being made), deleted when the app closes; in its `Settings` folder: its settings
