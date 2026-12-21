@@ -1,4 +1,4 @@
-<!-- source-sha256: 38fd0cc7293b5d43c03a35c154da6eda6010a14b6beb987ad0166d98037db426 -->
+<!-- source-sha256: 76f7b69b333a5bad24e33a64f0a8af7760d5b687903fc0f8f9b864989d3edb48 -->
 > 本页面为机器翻译，可能存在错误。以英文页面为准：[README.md](README.md)
 
 # aGoldenGIF
@@ -26,7 +26,7 @@
 
 ## 特别感谢
 
-- **Leyley** ([@blankedblaze-a11y](https://github.com/blankedblaze-a11y)): 人类大脑，测试与创意
+- **Leyley** ([@ThatGirlLeyley](https://github.com/ThatGirlLeyley)): 人类大脑，测试与创意
 - **ryuuko-kryoto** ([@ryuuko-kryoto](https://github.com/ryuuko-kryoto)): 人类大脑，测试与创意
 - **licorecoil** ([@licorecoil](https://github.com/licorecoil)): 人类大脑，测试与创意
 - **paranoid.K** ([@ParanoidKryoTo](https://github.com/ParanoidKryoTo)): 人类大脑，测试与创意

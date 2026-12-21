@@ -1,4 +1,4 @@
-<!-- source-sha256: 38fd0cc7293b5d43c03a35c154da6eda6010a14b6beb987ad0166d98037db426 -->
+<!-- source-sha256: 76f7b69b333a5bad24e33a64f0a8af7760d5b687903fc0f8f9b864989d3edb48 -->
 > 本頁面為機器翻譯，可能有錯誤。以英文頁面為準：[README.md](README.md)
 
 # aGoldenGIF
@@ -25,7 +25,7 @@
 
 ## 特別感謝
 
-- **Leyley** ([@blankedblaze-a11y](https://github.com/blankedblaze-a11y)): 人工智慧、測試與構想
+- **Leyley** ([@ThatGirlLeyley](https://github.com/ThatGirlLeyley)): 人工智慧、測試與構想
 - **ryuuko-kryoto** ([@ryuuko-kryoto](https://github.com/ryuuko-kryoto)): 人工智慧、測試與構想
 - **licorecoil** ([@licorecoil](https://github.com/licorecoil)): 人工智慧、測試與構想
 - **paranoid.K** ([@ParanoidKryoTo](https://github.com/ParanoidKryoTo)): 人工智慧、測試與構想

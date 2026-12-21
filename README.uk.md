@@ -1,4 +1,4 @@
-<!-- source-sha256: 38fd0cc7293b5d43c03a35c154da6eda6010a14b6beb987ad0166d98037db426 -->
+<!-- source-sha256: 76f7b69b333a5bad24e33a64f0a8af7760d5b687903fc0f8f9b864989d3edb48 -->
 > Цю сторінку перекладено автоматично, вона може містити помилки. Основною є сторінка англійською: [README.md](README.md).
 
 # aGoldenGIF
@@ -25,7 +25,7 @@
 
 ## Спеціальна подяка
 
-- **Leyley** ([@blankedblaze-a11y](https://github.com/blankedblaze-a11y)): людський мозок, тестування та ідеї
+- **Leyley** ([@ThatGirlLeyley](https://github.com/ThatGirlLeyley)): людський мозок, тестування та ідеї
 - **ryuuko-kryoto** ([@ryuuko-kryoto](https://github.com/ryuuko-kryoto)): людський мозок, тестування та ідеї
 - **licorecoil** ([@licorecoil](https://github.com/licorecoil)): людський мозок, тестування та ідеї
 - **paranoid.K** ([@ParanoidKryoTo](https://github.com/ParanoidKryoTo)): людський мозок, тестування та ідеї

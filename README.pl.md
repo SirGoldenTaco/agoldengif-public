@@ -1,4 +1,4 @@
-<!-- source-sha256: 38fd0cc7293b5d43c03a35c154da6eda6010a14b6beb987ad0166d98037db426 -->
+<!-- source-sha256: 76f7b69b333a5bad24e33a64f0a8af7760d5b687903fc0f8f9b864989d3edb48 -->
 > Ta strona została przetłumaczona maszynowo i może zawierać błędy. Wersją odniesienia jest strona po angielsku: [README.md](README.md).
 
 # aGoldenGIF
@@ -25,7 +25,7 @@ Aplikacja otwiera się w języku urządzenia, jeśli go posiada, w przeciwnym ra
 
 ## Specjalne podziękowania
 
-- **Leyley** ([@blankedblaze-a11y](https://github.com/blankedblaze-a11y)): mózg, testowanie i pomysły
+- **Leyley** ([@ThatGirlLeyley](https://github.com/ThatGirlLeyley)): mózg, testowanie i pomysły
 - **ryuuko-kryoto** ([@ryuuko-kryoto](https://github.com/ryuuko-kryoto)): mózg, testowanie i pomysły
 - **licorecoil** ([@licorecoil](https://github.com/licorecoil)): mózg, testowanie i pomysły
 - **paranoid.K** ([@ParanoidKryoTo](https://github.com/ParanoidKryoTo)): mózg, testowanie i pomysły

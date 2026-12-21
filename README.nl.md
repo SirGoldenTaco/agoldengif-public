@@ -1,4 +1,4 @@
-<!-- source-sha256: 38fd0cc7293b5d43c03a35c154da6eda6010a14b6beb987ad0166d98037db426 -->
+<!-- source-sha256: 76f7b69b333a5bad24e33a64f0a8af7760d5b687903fc0f8f9b864989d3edb48 -->
 > Deze pagina is automatisch vertaald en kan fouten bevatten. De Engelse pagina is de referentie: [README.md](README.md).
 
 # aGoldenGIF
@@ -25,7 +25,7 @@ De app opent in de taal van je apparaat als deze beschikbaar is, anders in het E
 
 ## Speciale dank
 
-- **Leyley** ([@blankedblaze-a11y](https://github.com/blankedblaze-a11y)): hersenen, testen & ideeën
+- **Leyley** ([@ThatGirlLeyley](https://github.com/ThatGirlLeyley)): hersenen, testen & ideeën
 - **ryuuko-kryoto** ([@ryuuko-kryoto](https://github.com/ryuuko-kryoto)): hersenen, testen & ideeën
 - **licorecoil** ([@licorecoil](https://github.com/licorecoil)): hersenen, testen & ideeën
 - **paranoid.K** ([@ParanoidKryoTo](https://github.com/ParanoidKryoTo)): hersenen, testen & ideeën

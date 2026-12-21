@@ -1,4 +1,4 @@
-<!-- source-sha256: 38fd0cc7293b5d43c03a35c154da6eda6010a14b6beb987ad0166d98037db426 -->
+<!-- source-sha256: 76f7b69b333a5bad24e33a64f0a8af7760d5b687903fc0f8f9b864989d3edb48 -->
 > Questa pagina è stata tradotta automaticamente e può contenere errori. La pagina in inglese è il riferimento: [README.md](README.md).
 
 # aGoldenGIF
@@ -27,7 +27,7 @@ qualsiasi momento: un menu che puoi comprimere, con una casella di ricerca, ogni
 
 ## Ringraziamenti speciali
 
-- **Leyley** ([@blankedblaze-a11y](https://github.com/blankedblaze-a11y)): mente umana, test e idee
+- **Leyley** ([@ThatGirlLeyley](https://github.com/ThatGirlLeyley)): mente umana, test e idee
 - **ryuuko-kryoto** ([@ryuuko-kryoto](https://github.com/ryuuko-kryoto)): mente umana, test e idee
 - **licorecoil** ([@licorecoil](https://github.com/licorecoil)): mente umana, test e idee
 - **paranoid.K** ([@ParanoidKryoTo](https://github.com/ParanoidKryoTo)): mente umana, test e idee
