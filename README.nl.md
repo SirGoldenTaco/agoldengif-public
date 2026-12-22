@@ -1,153 +1,213 @@
-<!-- source-sha256: 76f7b69b333a5bad24e33a64f0a8af7760d5b687903fc0f8f9b864989d3edb48 -->
+<!-- source-sha256: ba98e80128a0aa6fd2384bde7c02dbdb1f52fecf51fcbe272cdf32a2203849a4 -->
 > Deze pagina is automatisch vertaald en kan fouten bevatten. De Engelse pagina is de referentie: [README.md](README.md).
 
 # aGoldenGIF
 
-Maakt vloeiende, kleine GIFs van je video's, op je eigen computer. Voor Windows en Linux.
+Maakt soepele, kleine GIF's van je video's, op je eigen computer. Voor Windows en Linux.
 
-- **Open** een video (MP4, MOV, MKV, WebM, AVI…) of een bestaande GIF, geanimeerde WebP of APNG (kies het, sleep het erin, of plak het), om het te knippen, bij te snijden, te versnellen, te vergroten of te verkleinen. Niets wordt ergens geüpload.
-- **Knip en bijsnijd:** de video speelt af met een knipbalk (sleep het begin en einde, stel ze in op het huidige frame, ga frame voor frame verder) en een bijsnijdkader (Vrij, 1:1, 4:3, 16:9, 9:16, 4:5). **🔁 Zoek de lus** zoekt naar waar het geselecteerde deel zich herhaalt, voor een GIF zonder sprong.
-- **Maak:** GIF (met **gifski** als het op je computer staat, de best uitziende GIFs, tot 50 fps; anders met ffmpeg), geanimeerde WebP, MP4 (met of zonder geluid) of APNG. Opties: framesnelheid, breedte, snelheid (0.25×–4×), normaal, omgekeerd of boomerang, kwaliteit, een "kleiner bestand"-schuifregelaar, **past onder N MB** (het verkleint het totdat het past, bijvoorbeeld 10 MB voor Discord), een bijschrift, spiegelen, **Eindeloos herhalen** (uitgeschakeld: zet het aan voor een GIF die zich herhaalt), de naad van een lus gladstrijken.
-- **Opslaan** plaatst het in C:\Users\<you>\aGolden\aGoldenGIF\Files (of de map die je kiest in Instellingen → Opslaan).
-- **Maak GIFs van links** (optioneel, uit: Instellingen → Links): een vak waar je een videolink plakt (YouTube, Reddit, X, TikTok…), eventueel slechts een deel ervan; **yt-dlp** downloadt die video op je computer. De voorwaarden van sommige sites staan het downloaden niet toe: gebruik het alleen waar je dat mag.
-- **✨ Claude** (optioneel, uit: Instellingen → Claude, met je eigen Claude API-sleutel): **Zeg het** ("vloeiende GIF onder 10 MB voor Discord") stelt de opties voor je in; **Bijschriftideeën** stelt bijschriften voor voor het frame op het scherm. Je betaalt Anthropic hiervoor, per verzoek.
-- **AI blijft uit het zicht totdat je het wilt.** Instellingen → **Toon AI-functies** staat standaard uit: totdat je het inschakelt, verschijnt er nergens in de app iets over AI, zijn alle AI-instellingen uitgeschakeld en wordt er nooit iets naar een AI gestuurd.
-- **Niets staat standaard aan.** Elke schakelaar in Instellingen, en elke aan/uit-optie voor de GIF (Eindeloos herhalen, Spiegelen, Houd het geluid), staat standaard uit.
+- **Open** een video (MP4, MOV, MKV, WebM, AVI…) of een bestaande GIF, geanimeerde WebP of APNG (kies hem, sleep hem erin, of plak
+  hem), om hem te bijsnijden, te croppen, te versnellen, te verkleinen of te comprimeren. Er wordt niets ergens geüpload.
+- **Bijsnijden en croppen:** de video speelt af met een bijsnijd-balk (sleep het begin en het eind, stel ze in op de huidige frame, stap frame
+  voor frame) en een crop-kader (Gratis, 1:1, 4:3, 16:9, 9:16, 4:5). **🔁 Zoek de lus** zoekt waar het geselecteerde deel
+  zich herhaalt, voor een GIF zonder sprong.
+- **Maak:** GIF (met **gifski** als die op je computer staat, de best uitziende GIFs, tot 50 fps; anders met ffmpeg),
+  geanimeerde WebP, MP4 (met of zonder geluid) of APNG. Opties: framerate, breedte, snelheid (0,25×–4×), normaal, omgekeerd of
+  boomerang, kwaliteit, een "kleiner bestand"-schuifregelaar, **fit under N MB** (het comprimeert het totdat het past, bijv. 10 MB voor Discord),
+  een onderschrift, spiegelen, **Eindeloos herhalen** (standaard uit: zet het aan voor een GIF die zich herhaalt), het naadloos maken van een lus,
+  en een **kleurlook** (zwart-wit, sepia, warm, koel, levendig, vervaagd; de video in de editor toont dit voordat je
+  de GIF maakt).
+- **Opslaan** plaatst het in C:\Users\<you>\aGolden\aGoldenGIF\Files (of de map die je kiest in Instellingen → Opslaan). Druk op de
+  voorbeeldweergave van een GIF die je hebt gemaakt om hem groter te zien.
+- **Op een breed computerscherm** (1200 breed of meer): zonder geopende video, één grote dropzone in het midden van het venster,
+  en wat je hebt gemaakt als een strip eronder. Met een geopende video, vult de video het venster: afspelen, frame voor frame, de
+  tijdlijn, bijsnijden, cropvorm en **GIF maken** zitten in een paneel eronder, en **Opties** opent alle andere instellingen in een
+  paneel erboven. Smalle vensters houden hun oorspronkelijke indeling.
+- **GIFs maken vanuit links** (optioneel, uit: Instellingen → Links, en Internet aan in Instellingen → AI/Internet): een vakje waar je
+  de link van een video plakt (YouTube, Reddit, X, TikTok…), optioneel alleen een deel ervan; **yt-dlp** downloadt die video op
+  je computer. De voorwaarden van sommige sites staan downloaden niet toe: gebruik het alleen waar je mag. Met Links uit, wordt een link die je
+  op het venster sleept niet gedownload: de app zegt Links zijn uit.
+- **✨ AI** (optioneel, uit: kies wie antwoordt in Instellingen → AI/Internet, wat begint op Uit, en zet daarna **✨ AI** aan
+  eronder): **Zeg het** ("vlotte GIF onder 10 MB voor Discord") stelt de opties voor je in; **Onderschriftideeën** suggereert onderschriften
+  voor de frame op het scherm. Wie antwoordt is jouw keuze: **Claude** (jouw eigen sleutel, `api.anthropic.com`), **OpenRouter** (jouw
+  eigen sleutel, `openrouter.ai`), **Andere dienst** (elk OpenAI-compatibel adres en sleutel dat je typt), alle drie alleen met
+  Internet aan, of **Op deze PC** (Ollama op `127.0.0.1:11434`: niets verlaat je computer). Meerdere kunnen worden aangevinkt: elke
+  ✨ vraagt dan welke antwoordt. Met een betaalde dienst betaal je die, per verzoek.
+- **Back-up (optioneel, uit):** het opslagsymbool naast Instellingen. Kopieën van de instellingen van deze app op de plekken die je kiest: een
+  map (OneDrive, Google Drive en Dropbox mappen werken ook), een USB-stick, of WebDAV / Nextcloud (een adres dat je typt).
+  Je sleutels gaan in een kopie alleen als je die vergrendelt met een wachtwoord (AES-256-GCM).
+- **Instellingen → Logs:** de app houdt een korte lijst bij van zijn eigen fouten alleen op deze computer (`Settings\logs\errors.txt`,
+  maximaal 512 KB); er wordt niets verzonden. **Exporteer mijn logs** bewaart een kopie met je gebruikersnaam, de naam van deze computer, je
+  thuismap, e-mail en internetadressen en sleutels eruit gehaald, en toont deze voordat je hem opslaat.
+- **AI begint op Uit en Internet begint uit.** Totdat je een AI kiest in Instellingen → AI/Internet, verschijnt er geen ✨ knop
+  ergens in de app en wordt er nooit iets naar een AI verzonden. Terwijl Internet uit is, gaat niets in de app online behalve
+  updatecontroles (hun eigen schakelaars).
+- **Niets staat aan in het begin.** Elke schakelaar in Instellingen, en elke aan/uit-optie voor de GIF (Eindeloos herhalen,
+  Spiegelen, Geluid behouden), begint uit.
 
-## Languages
+## Talen
 
 [English](README.md) · [Français](README.fr.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Português (Brasil)](README.pt-BR.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 
-15 talen: Engels, Frans, Spaans, Duits, Portugees (Brazilië), Italiaans, Nederlands, Pools, Russisch,
-Oekraïens, Turks, Japans, Koreaans, Vereenvoudigd Chinees en Traditioneel Chinees. Alle talen behalve Engels zijn vertaald met een lokaal AI-model en vervolgens gecontroleerd: enkele regels kunnen in het Engels blijven staan of wat stijf klinken. Correcties zijn welkom (open een issue).
+15 talen: English, Français, Español, Deutsch, Português (Brasil), Italiano, Nederlands, Polski, Русский,
+Українська, Türkçe, 日本語, 한국어, 简体中文 and 繁體中文. Alle talen behalve English zijn vertaald met een lokaal AI-model en vervolgens
+gecontroleerd: enkele regels kunnen in English blijven of wat stijf overkomen. Correcties zijn welkom (open een issue).
 
-De app opent in de taal van je apparaat als deze beschikbaar is, anders in het Engels. **Instellingen → Taal** wijzigt dit op elk moment: een menu dat je kunt inklappen, met een zoekvak, waarbij elke taal in zijn eigen naam wordt weergegeven. Alle tekst bevindt zich in de app zelf (`web/lang/`): er wordt niets online vertaald en niets gedownload.
+De app opent in de taal van je apparaat als deze beschikbaar is, anders in het Engels. **Instellingen → Taal** wijzigt dit op elk moment: een menu dat je kunt vouwen, met een zoekvak, waarbij elke taal in de eigen naam is geschreven. Alle tekst zit in de app zelf (`web/lang/`): er wordt niets online vertaald en niets gedownload.
 
 ## Speciale dank
 
-- **Leyley** ([@ThatGirlLeyley](https://github.com/ThatGirlLeyley)): hersenen, testen & ideeën
-- **ryuuko-kryoto** ([@ryuuko-kryoto](https://github.com/ryuuko-kryoto)): hersenen, testen & ideeën
-- **licorecoil** ([@licorecoil](https://github.com/licorecoil)): hersenen, testen & ideeën
-- **paranoid.K** ([@ParanoidKryoTo](https://github.com/ParanoidKryoTo)): hersenen, testen & ideeën
+- **Leyley** ([@ThatGirlLeyley](https://github.com/ThatGirlLeyley)): menselijk brein, testen & ideeën
+- **ryuuko-kryoto** ([@ryuuko-kryoto](https://github.com/ryuuko-kryoto)): menselijk brein, testen & ideeën
+- **licorecoil** ([@licorecoil](https://github.com/licorecoil)): menselijk brein, testen & ideeën
+- **paranoid.K** ([@ParanoidKryoTo](https://github.com/ParanoidKryoTo)): menselijk brein, testen & ideeën
 
 ## Voorbeeld
 
 <table>
-<tr><td align="center" valign="top"><a href="docs/screenshots/gif-make-dark.png"><img src="docs/screenshots/gif-make-dark.png" width="420" alt="Make"></a><br><b>Make</b></td><td align="center" valign="top"><a href="docs/screenshots/gif-settings-dark.png"><img src="docs/screenshots/gif-settings-dark.png" width="420" alt="Instellingen (alles uit, verzonnen paden)"></a><br><b>Instellingen (alles uit, verzonnen paden)</b></td></tr>
+<tr><td align="center" valign="top"><a href="docs/screenshots/gif-make-dark.png"><img src="docs/screenshots/gif-make-dark.png" width="420" alt="Maak"></a><br><b>Maak</b></td><td align="center" valign="top"><a href="docs/screenshots/gif-settings-dark.png"><img src="docs/screenshots/gif-settings-dark.png" width="420" alt="Instellingen Alles uit"></a><br><b>Instellingen Alles uit</b></td></tr>
 </table>
 
-<sub>De screenshots zijn de eigen interface van de app, gemaakt met deze code (het kleine *Web* label naast de naam geeft de preview-modus aan waarin ze zijn gemaakt). De weergegeven paden zijn verzonnen (`C:\Users\You\…`).</sub>
+<sub>De schermafbeeldingen tonen de eigen interface van de app, gemaakt met deze code (het kleine *Web*-label naast de naam is de voorschouwmodus waarin ze zijn gemaakt). De weergegeven paden zijn verzonnen (`C:\Users\You\…`).</sub>
 
 ## Eerste start
 
-De eerste keer dat je het opent (en één keer na een update), doorloopt een korte **Start configuratie** elke instelling, één scherm per keer. Er verandert niets tenzij je het verandert; **Sla de start configuratie over** laat alles zoals het is, en Instellingen → Start configuratie → **Voer de start configuratie opnieuw uit** toont het opnieuw. **Vraag voor het afsluiten** (Instellingen, uit) zorgt ervoor dat de X en Afsluiten eerst om bevestiging vragen.
+De eerste keer dat je het opent (en een keer na een update), gaat een korte **Start setup** door alle instellingen, één scherm tegelijk. Er verandert niets tenzij jij iets wijzigt; **Start setup overslaan** laat alles zoals het is, en Instellingen → Start setup → **Start setup opnieuw uitvoeren** toont het opnieuw. **Vragen bij afsluiten** (Instellingen, uit) zorgt ervoor dat het X-icoon en Afsluiten eerst vragen.
+
+Op een computer zijn de stappen een pad bovenaan (klik op een stap om direct daar naartoe te gaan); elke stap is een paneel met **Wat je hebt gewijzigd** en **Ongedaan maken** bij elke wijziging, naast de instellingen als grote kaarten, met Vorige en Volgende altijd zichtbaar. Als je het halverwege sluit, opent het opnieuw bij dezelfde stap. Welkom kan **instellingen overnemen van een andere aGolden-app** op deze computer (diens thema, taal, aGoldenHub-balk en vensterschakelaars): standaard uit, alleen getoond als een andere aGolden-app ze heeft opgeslagen, en niets verlaat de computer.
 
 ## De hulpprogramma's
 
-GIFs worden gemaakt met gratis tools op je computer. **Settings → Tools** toont er elk, of hij gevonden is, en waarvoor hij dient:
+GIFs worden gemaakt met gratis tools op je computer. **Instellingen → Tools** toont elk van deze tools, of deze is gevonden, en waarvoor deze dient:
 
-- **ffmpeg** (vereist): leest de video en maakt WebP, MP4 en APNG (en GIFs als gifski er niet is).
-- **gifski** (optioneel): de GIFs die er het beste uitzien.
-- **yt-dlp** (alleen als "Make GIFs from links" aan staat).
+- **ffmpeg** (nodig): leest de video en maakt WebP, MP4 en APNG (en GIFs als gifski er niet is).
+- **gifski** (optioneel): de best uitziende GIFs.
+- **yt-dlp** (alleen met GIFs maken vanuit links aan).
 - **ImageMagick** (optioneel): alleen om geanimeerde WebP-bestanden te openen.
 
-Een tool die niet gevonden is, heeft een **Downloaden** knop (ffmpeg en ImageMagick: Windows; gifski en yt-dlp: Windows en Linux).
-Pas wanneer je erop drukt, en nadat je het bestand, de grootte en de bron hebt aangegeven, downloadt het het officiële
-bestand van de tool van zijn eigen GitHub releases: ffmpeg van [BtbN's FFmpeg builds](https://github.com/BtbN/FFmpeg-Builds),
+Een tool die niet is gevonden, heeft een **Downloaden** knop (ffmpeg en ImageMagick: Windows; gifski en yt-dlp: Windows en Linux;
+hiervoor moet Internet in Instellingen → AI/Internet aan staan). Alleen als je deze knop indrukt, en alleen nadat is aangegeven welk bestand, hoe groot het is en waar het vandaan komt, wordt het officiële
+bestand van die tool gedownload vanuit de eigen GitHub releases: ffmpeg van [BtbN's FFmpeg builds](https://github.com/BtbN/FFmpeg-Builds),
 [gifski](https://github.com/ImageOptim/gifski), [yt-dlp](https://github.com/yt-dlp/yt-dlp) en
-[ImageMagick](https://github.com/ImageMagick/ImageMagick). Het bestand wordt gecontroleerd aan de hand van de SHA-256 die GitHub ervoor geeft
-voordat er iets anders gebeurt, en vervolgens in de gedeelde aGolden tools map geplaatst (ImageMagick: zijn eigen installatieprogramma wordt geopend). De downloads gaan naar een
-.downloads map binnen de gedeelde aGolden tools map (geleegd na elke download). yt-dlp heeft, zodra je het op deze manier hebt gekregen, ook **Nieuwste versie ophalen** (sites veranderen, en
-yt-dlp volgt dat). Op Linux worden ffmpeg en ImageMagick geïnstalleerd met het commando dat in de lijst staat (bijvoorbeeld
-`sudo apt install ffmpeg`). Elke tool heeft ook een **Naar de website** knop.
+[ImageMagick](https://github.com/ImageMagick/ImageMagick). Het bestand wordt eerst gecontroleerd tegen de SHA-256 die GitHub hiervoor geeft,
+voordat er iets anders gebeurt, en daarna geplaatst in de gedeelde aGolden tools map (ImageMagick: de eigen installer wordt geopend). De downloads gaan naar
+een .downloads map binnen de gedeelde aGolden tools map (verleegd na elk bestand). yt-dlp heeft, zodra je deze op deze manier hebt, ook **Nieuwste versie downloaden** (sites veranderen, en
+yt-dlp houdt zich daar aan). Op Linux worden ffmpeg en ImageMagick geïnstalleerd met het commando dat de lijst toont (bijvoorbeeld
+`sudo apt install ffmpeg`). Elke tool heeft ook een **De website** knop.
 
-Tools die je met **Downloaden** krijgt, worden in één map bewaard, `%LOCALAPPDATA%\aGolden tools` (Linux: `~/.local/share/aGolden tools`). Andere aGolden apps gebruiken dezelfde map, dus een tool die je in één van hen hebt gekregen, wordt door de anderen gevonden: download het één keer. Er wordt eerst in deze map gekeken, dan in het bestand dat je hebt gekozen, de gebruikelijke installatiemappen en PATH.
+Tools die je met **Downloaden** krijgt, worden in één map bewaard, `%LOCALAPPDATA%\aGolden tools` (Linux: `~/.local/share/aGolden tools`). Andere aGolden apps gebruiken dezelfde map, dus een tool die je in één van deze apps hebt gedownload, wordt door de anderen gevonden: download hem maar één keer. Het bestand dat je met **Kies een bestand…** hebt gekozen, wordt eerst bekeken, dan die map, de gebruikelijke installatiemappen en PATH.
 
-Heb je een tool al ergens anders? De app vindt het ook in de gebruikelijke installatiemappen (nieuwste versie eerst), in de mappen van winget, Chocolatey en Scoop, en op je PATH. Of druk op **Bestand kiezen…** om naar je kopie te wijzen (alleen op dit apparaat onthouden; **Mijn keuze ongedaan maken** heft het op). Het kijkt nooit in de mappen van andere apps. Wanneer ffmpeg ontbreekt, laat de app dat meteen zien zodra hij opent.
+Heb je al een tool ergens anders? De app vindt deze ook in de gebruikelijke installatiemappen (nieuwste versie eerst), in de mappen van winget, Chocolatey en Scoop, en op je PATH. Of druk op **Kies een bestand…** om naar je kopie te wijzen (alleen op dit apparaat onthouden; **Mijn keuze vergeten** ongedaan maakt dit). Het kijkt nooit in de eigen mappen van andere apps. Als ffmpeg ontbreekt, zegt de app dit zodra deze wordt geopend.
+
+## Instellingen
+
+Elke schakelaar begint uit: GIF's maken uit links, ✨ AI, Minimaliseren en Sluiten naar het systeemvak, Start met Windows (Linux: Start wanneer ik inlog), Vragen voordat ik afsluit, Controleer op updates bij het openen van de app, Direct installeren wanneer ik op Controleer op updates druk, en Toon de aGoldenHub-balk onderaan de app. Het thema volgt de lichte of donkere instelling van je systeem totdat je er zelf een kiest. **Instellingen → AI/Internet:** **Internet** begint uit (terwijl het uit staat, gaat niets in de app online behalve updatecontroles, die hun eigen schakelaars hebben; GIF's maken uit links en Downloaden hebben het aan nodig) en **Wie antwoordt ✨** begint op **Uit** (geen ✨-knop ergens, niets wordt ooit naar een AI gestuurd). **Back-up** is uit. Logs worden alleen op deze computer bewaard.
+
+- **In een breed venster** is elke groep een kaart, in 2 of 3 kolommen, met één zoekbalk bovenaan (die ook nabije matches vindt), en Updates en het Gevaarzone-gedeelte onderaan. **Waar de app staat** toont de .exe (AppImage) met **Toon** en **Verplaatsen…** (Start met Windows en de snelkoppelingen volgen hiermee mee).
+- **Back-up (optioneel, uit):** het bewaaricon naast Instellingen. Een kopie van de app-instellingen (je sleutels alleen in een met een wachtwoord vergrendelde kopie) gaat naar de locaties die je kiest: **een map** (OneDrive-, Google Drive- of Dropbox-mappen werken ook), **een USB-stick** (gekopieerd wanneer deze is aangesloten) of **WebDAV / Nextcloud** (alleen terwijl Internet aan is), bij elke wijziging, eenmaal per dag of alleen wanneer je op de knop drukt. **Vergrendelen met een wachtwoord** versleutelt de kopie (AES-256-GCM, sleutel afgeleid van je wachtwoord met scrypt); **Vergelijken** toont wat een kopie zou wijzigen en **Terugzetten** herstelt deze. Kopieën worden bewaard in `C:\Users\<you>\aGolden\aGoldenGIF\Backups` (Linux `~/aGolden/aGoldenGIF/Backups`) en de locaties die je hebt gekozen.
+- **Logs:** de app houdt een korte lijst bij van zijn eigen fouten, alleen op deze computer (`Settings\logs\errors.txt`, maximaal 512 KB, één oudere bestand wordt bewaard; Reset leegt het). Er wordt niets verstuurd. **Mijn logs exporteren** bewaart een kopie waarbij eerst persoonlijke gegevens zijn verwijderd (je gebruikersnaam, de naam van deze computer, je thuismap, e-mail- en internetadressen, sleutels) en toont deze voordat je hem opslaat.
+- **Grote tekst:** tekstgrootte is de echte zoom van het venster; 150% en 200% tekst tellen als een smaller venster wanneer de lay-out wordt gekozen, de bovenste rij blijft één rij (Controleer op updates en Instellingen worden iconen indien nodig), en pop-ups blijven binnen het venster.
+- **Touchscreens:** veeg naar links of rechts om van tab te wisselen.
 
 ## Install
 
 Download het nieuwste bestand van [Releases](https://github.com/SirGoldenTaco/agoldengif-public/releases):
 
 - **Windows:** `aGoldenGIF.exe` (niets te installeren).
-- **Linux:** `aGoldenGIF.AppImage`: sta toe dat het als een programma wordt uitgevoerd (`chmod +x`), en start het vervolgens.
+- **Linux:** `aGoldenGIF.AppImage`: geef het toestemming om als programma te draaien (`chmod +x`), en start het daarna.
 
-De app controleert alleen op updates wanneer je erom vraagt (Instellingen → Controleer op updates), of elke keer dat je het opent als je dat inschakelt. Een nieuwe versie die het vindt wordt alleen geïnstalleerd wanneer je op Bijwerken drukt, tenzij je **Direct installeren wanneer ik op Controleer op updates druk** (Instellingen → Updates, standaard uitgeschakeld) inschakelt.
+De app controleert op updates alleen wanneer u dat vraagt (Instellingen → Check for updates), of elke keer dat deze opent als u dat inschakelt. Een nieuwe versie die deze vindt, wordt alleen geïnstalleerd wanneer u op Bijwerken drukt, tenzij u **Install right away when I press Check for updates** inschakelt (Instellingen → Updates, standaard uit).
 
-De .exe en de AppImage kunnen vanuit elke map worden uitgevoerd waar je ze plaatst, en je kunt ze op elk moment verplaatsen: de app bewaart alles in
-zijn eigen map (zie [Waar het dingen bewaart](#where-it-keeps-things)), nooit ernaast.
+Het .exe-bestand en de AppImage draaien vanuit elke map waarin u ze plaatst, en u kunt ze op elk moment verplaatsen: wat de app bewaart, staat in
+zijn eigen map (zie [Where it keeps things](#where-it-keeps-things)), nooit ernaast. **Instellingen → Where the app is →
+Move…** doet het voor u: het kopieert de app naar de map die u kiest, Start with Windows en uw snelkoppelingen volgen hem, het
+start opnieuw vanaf daar en het oude bestand wordt verwijderd.
 
-## Wat het via het internet verstuurt
+## Wat het via internet verstuurt
 
-Op zichzelf: niets. Er wordt niets van het internet geladen wanneer het opent (de spellingscontrole staat uit). Je video's worden
-op je computer omgezet in GIF's en verlaten deze nooit.
+Op zichzelf: niets. Er wordt niets van het internet geladen wanneer het opent (de spellingscontrole is uit). Je video's worden
+op je computer omgezet in GIF's en verlaten deze nooit. **Internet** (Instellingen → AI/Internet) start uit: terwijl het uit is,
+gaat niets in de app online, behalve updatecontroles (hun eigen schakelaars), en de tools die het start (yt-dlp, ffmpeg) worden
+offline gestart.
 
-- **GIF's maken van links** (alleen als je het inschakelt, en alleen wanneer je op Pakken drukt): yt-dlp downloadt die video van de
-  website, die je IP-adres ziet zoals bij elke download.
-- **✨ Claude** (alleen als je het inschakelt, je sleutel toevoegt en op Instellen of Ideeën voor bijschriften drukt): Het verstuurt je woorden,
-  de grootte van de video, de lengte van de clip en de huidige opties; Ideeën voor bijschriften stuurt één kleine afbeelding van het frame op
-  scherm. Deze gaan naar de API van Anthropic met jouw sleutel. Nooit de video.
-- **Downloaden / Nieuwste versie ophalen** (alleen wanneer je erop drukt en 'ja' zegt): vraagt de GitHub release pagina van dat hulpmiddel
-  (api.github.com) om de nieuwste versie, en downloadt dat ene bestand.
-- **Controleren op updates:** vraagt de Releases pagina van deze repository om de nieuwste versie.
-- **De website:** opent de website van het hulpmiddel in je browser, alleen wanneer je erop klikt.
-- **De aGoldenHub kaart en balk** (Instellingen → aGoldenHub): de kaart toont een van de andere publieke aGolden apps, met een link naar
-  [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public); **Toon de aGoldenHub balk onderin de app** (standaard uitgeschakeld) voegt een balk toe die erdoorheen gaat. Beide zijn
-  gewoon links: er wordt niets geladen of verstuurd totdat je op een klikt.
+- **Maak GIF's van links** (alleen als je het en Internet aanzet, en alleen wanneer je op Selecteren drukt): yt-dlp downloadt die
+  video van de site, die je IP-adres ziet zoals bij elke download.
+- **✨ AI** (alleen als je kiest wie antwoordt, ✨ AI aanzet, en op Set it up of Caption ideas drukt): Say stuurt je woorden,
+  de grootte van de video, de lengte van de clip en de huidige opties; Caption ideas stuurt één klein beeldje van het frame op
+  het scherm. Nooit de video. Ze gaan naar de AI die je hebt gekozen, met je sleutel: `api.anthropic.com` (Claude), `openrouter.ai`
+  (OpenRouter; gratis modellen worden uitgevoerd door aanbieders die wat je stuurt mogelijk bewaren, en de kaart zegt dat), het adres dat je
+  hebt ingetikt (Other service), alle drie alleen met Internet aan, of nergens buiten deze computer (On this PC, `127.0.0.1:11434`).
+  **Refresh** vraagt die service om zijn lijst met modellen.
+- **Backup to WebDAV / Nextcloud** (alleen als je die plek toevoegt, en alleen terwijl Internet aan is): de kopie van de instellingen gaat
+  naar het adres dat je hebt ingetikt, met de gebruikersnaam en app-wachtwoord die je hebt gegeven.
+- **Downloaden / Get the newest** (alleen met Internet aan, wanneer je erop drukt en ja zegt): vraagt de GitHub release-pagina van dat tool
+  (api.github.com) om de nieuwste versie, en downloadt daarna dat ene bestand.
+- **Check for updates:** vraagt de Releases-pagina van deze repository om de nieuwste versie.
+- **De website:** opent de website van het tool in je browser, alleen wanneer je erop klikt.
+- **De aGoldenHub-kaart en balk** (Instellingen → aGoldenHub): de kaart toont een van de andere openbare aGolden-apps, met een link naar
+  [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public); **Show the aGoldenHub bar at the bottom of the app** (uit in het begin) voegt een balk toe die door ze heen gaat. Beide zijn
+  gewone links: er wordt niets geladen of verzonden totdat je erop klikt.
 
-## Waar het dingen bewaart
+## Waar het zijn gegevens bewaart
 
 - **Windows:** alles wat de app bewaart, staat in één map van je eigen Windows-account, `C:\Users\<you>\aGolden\aGoldenGIF`:
-  `Settings` (de instellingen, waar de gekozen tools staan, je Claude API-sleutel als je die toevoegt), `Files` (je GIF's, tenzij je een andere map kiest in Instellingen → Opslaan) en, als de app een hulpprogramma nodig heeft, `bin` (gecontroleerd aan de hand van de
-  SHA-256 vóór elke start; er wordt niets uitgevoerd vanuit een tijdelijke map). Alleen je account kan het openen, dus elk account
-  op een gedeelde pc heeft zijn eigen.
+  `Settings` (de instellingen ervan, waar de tools die je hebt gekozen staan, je AI-sleutels als je er welke toevoegt, versleuteld, en `logs` met de eigen fouten), `Files` (je GIF's, tenzij je in Instellingen → Opslaan een andere map kiest), `Backups` (de kopieën van Backup op deze computer, zodra er één wordt gemaakt) en, als de app een hulpprogramma nodig heeft, `bin` (gecontroleerd op de SHA-256 vóór elke start; er wordt niets uitgevoerd vanuit een tijdelijke map). Alleen je account kan deze openen, dus elk account op een gedeelde PC heeft de zijne.
 - **Linux:** hetzelfde, in `~/aGolden/aGoldenGIF`.
-- **Het .exe (of AppImage) kan in elke map staan** en je kunt het op elk moment verplaatsen: er hangt niets af van waar het staat. Het verplaatst zichzelf nooit.
-- **Van een eerdere versie:** de instellingen worden hier één keer verplaatst vanuit `%APPDATA%\aGoldenGIF` (Linux `~/.config/aGoldenGIF`);
-  de oude map wordt pas verwijderd nadat de kopie is gecontroleerd. Een map met bestanden die een eerdere versie gebruikte en die nog bestanden bevat, blijft gebruikt worden (er wordt niets zelf verplaatst).
-- **Sleutels (je Claude API-sleutel) worden versleuteld bewaard:** op Windows met de eigen beveiliging van Windows voor je account (DPAPI), op Linux in de
-  systeem keyring (zonder keyring: alleen terwijl de app draait, dus je voert het de volgende keer opnieuw in).
-  Een sleutel die in een eerdere versie in platte tekst werd bewaard, wordt de eerste keer dat deze wordt gelezen versleuteld.
+- **De .exe (of AppImage) kan in elke map staan** en je kunt hem op elk moment verplaatsen: niets hangt af van de locatie. Hij verplaatst zichzelf nooit.
+- **Kom je van een eerdere versie:** de instellingen worden één keer hierheen verplaatst vanuit `%APPDATA%\aGoldenGIF` (Linux `~/.config/aGoldenGIF`);
+  de oude map wordt pas verwijderd nadat de kopie is gecontroleerd. Een bestandenmap die een eerdere versie gebruikte en die nog bestanden bevat, blijft in gebruik (niets wordt vanzelf verplaatst).
+- **Sneltoetsen en wachtwoorden (je AI-sleutels, en de WebDAV- en Backup-wachtwoorden) worden versleuteld bewaard:** op Windows met de eigen bescherming van Windows voor je account (DPAPI), op Linux in de systeemkeyring (zonder keyring: alleen terwijl de app draait, dus je voert het volgende keer opnieuw in).
+  Eén die een eerdere versie in platte tekst bewaarde, wordt versleuteld de eerste keer dat het wordt gelezen.
+- **AI begint op Uit en Internet begint uit.** Tot je in Instellingen → AI/Internet een AI kiest, wordt er nergens in de app een ✨-knop getoond en wordt er nooit iets naar een AI gestuurd.
 
-**Instellingen → Opslaan → Wijzigen…** kiest een andere map; **Standaard gebruiken** keert terug. Wanneer je het wijzigt, vraagt de app of je wilt verplaatsen wat er al is opgeslagen: er wordt niets verplaatst vanuit een map die je hebt gekozen (alleen vanuit de eigen Files-map); alles anders in die map blijft staan, en als er niets van zijn eigen is, wordt er niets gevraagd. Instellingen → **Map van deze app** → **Openen** laat zien waar de app zelf staat.
+**Instellingen → Opslaan → Wijzig…** kiest een andere map; **Gebruik de standaard** gaat terug. Als je het wijzigt, vraagt de app of wat al is opgeslagen moet worden verplaatst: niets wordt verplaatst vanuit een map die je hebt gekozen (alleen vanuit de eigen Files-map); alles anders in die map blijft staan, en als er niets van de app zelf is, wordt er niets gevraagd. Instellingen → **Map van deze app** → **Openen** opent de map waar alles wordt bewaard, en **Waar de app staat** toont de .exe (AppImage) zelf, met **Weergeven** en **Verplaatsen…**.
 
-## Wat er op je computer geschreven staat
+## Wat het op je computer schrijft
 
-Terwijl de app draait, zoekt hij ongeveer twee keer per seconde naar twee kleine notitiebestanden in zijn eigen `Settings` map: `quit.txt`, achtergelaten door [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public) voordat hij de app bijwerkt, deinstalleert of sluit, of door een tweede kopie van deze app wanneer je **Forceer sluiten** kiest (de geopende kopie sluit dan op de normale manier), en `raise.txt`, achtergelaten door aGoldenHub wanneer je daar op de app klikt terwijl deze al open is (hij komt naar voren). De app verwijdert de notitie en leest er niets uit; hij verwijdert ook een achtergebleven bestand bij het opstarten. Er gaat niets online.
+Terwijl de app draait, zoekt het ongeveer twee keer per seconde naar twee kleine notitiebestanden in de eigen `Instellingen`-map: `quit.txt`, achtergelaten door [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public) voordat het de app bijwerkt, deinstalleert of sluit, of door een tweede kopie van deze app wanneer je **Force close** kiest (de geopende kopie sluit dan op de normale manier), en `raise.txt`, achtergelaten door aGoldenHub wanneer je de app daar klikt terwijl deze al open is (die komt dan naar voren). De app verwijdert het notitiebestand en leest niets uit; het verwijdert ook een overgebleven bestand bij het opstarten. Er gaat niets online.
 
-De GIFs die je opslaat, in C:\Users\<you>\aGolden\aGoldenGIF\Files (Linux: ~/aGolden/aGoldenGIF/Files; of je gekozen map); tijdens het werken een tijdelijke map van zichzelf
-(voorbeelden, frames, de GIF die wordt gemaakt), verwijderd wanneer de app sluit; in zijn `Settings` map: zijn instellingen
-je Claude API sleutel (alleen als je er een toevoegt, versleuteld), en waar de tools die je koos met Kies een bestand… staan; tool downloads in
-een .downloads map binnen de gedeelde aGolden tools map (geleegd na elke download).
+De GIF's die je opslaat, in C:\Users\<you>\aGolden\aGoldenGIF\Files (Linux: ~/aGolden/aGoldenGIF/Files; of de map die je hebt gekozen); terwijl je werkt, een tijdelijke map van zichzelf
+(voorbeelden, frames, de GIF die wordt gemaakt), verwijderd wanneer de app sluit; in de eigen `Instellingen`-map: de instellingen,
+je AI-sleutels (alleen als je er enige toevoegt, versleuteld), de foutenlijst (`logs\errors.txt`), de keuzes van Backup (`backup.json`), het uiterlijk
+voor de startopstelling van andere aGolden-apps (`look.json`: thema, taal, aGoldenHub-balk en vensterschakelaars), en waar de tools
+die je hebt gekozen met Kies een bestand… zich bevinden; de kopieën van Backup in `Backups` en de locaties die je hebt gekozen (alleen wanneer Backup er een maakt); tooldownloads in
+een .downloads-map binnen de gedeelde aGolden-toolsmap (geleegd na elk bestand).
+
+De **instellingen overnemen van een andere aGolden-app** in de startopstelling leest alleen de `look.json`-bestanden van
+andere aGolden-apps in `C:\Users\<you>\aGolden` (Linux `~/aGolden`), op deze computer.
 
 ## Licenties
 
-De tools maken geen deel uit van de app: je haalt ze zelf op bij de oorspronkelijke makers, onder hun eigen licenties (ffmpeg:
-GPL in BtbN's builds; gifski: AGPL-3.0; yt-dlp: Unlicense; ImageMagick: de eigen licentie). Het licentiebestand van een tool wordt bewaard
-naast het betreffende tool in de app-map, indien de download er een bevat.
+De tools maken geen deel uit van de app: je verkrijgt ze zelf, van hun eigen makers, onder hun eigen licenties (ffmpeg:
+GPL in de builds van BtbN; gifski: AGPL-3.0; yt-dlp: Unlicense; ImageMagick: hun eigen licentie). Het licentiebestand van een tool wordt
+naast de tool bewaard in de map van de app als de download er een bevat.
 
-## Pop-ups en opdrachtvensters
+## Pop-ups en commando-vensters
 
-Elke vraag en bericht is de app's eigen pop-up, met een eigen uitstraling. Een opdrachtvenster verschijnt slechts in twee gevallen, en een pop-up in de app kondigt dit eerst aan, met wat het doet: tijdens een update (**Update naar v…**, **Geforceerde update**, of **Direct installeren wanneer ik op Controleer op updates druk**): de eigen opdrachtprompt van Windows wacht tot de app sluit, plaatst de nieuwe versie in plaats van de oude .exe, opent de app opnieuw en sluit zichzelf), en voor **Reset de app** / **Verwijderen** in de Gevaarzone (het voltooit de taak zodra de app is gesloten).
+Elke vraag en bericht is een eigen pop-up van de app, in de eigen stijl. Een commandoregister wordt alleen in twee gevallen getoond, en een pop-up in de app geeft dit eerst aan, met wat het doet: terwijl een update wordt geïnstalleerd (**Bijwerken naar v…**, **Forceren van update**, of **Direct installeren wanneer ik op Controleer op updates druk**: het eigen commandoregister van Windows wacht tot de app is gesloten, plaatst de nieuwe versie ter vervanging van de oude .exe, opent de app opnieuw en sluit zichzelf), en voor **App resetten** / **Verwijderen** in het Gevaarzone (het voltooit het werk nadat de app is gesloten).
 
-**Geforceerd sluiten** (aangeboden wanneer je een tweede exemplaar opent terwijl er al één open staat): als het open exemplaar als administrator draait en Windows weigert het te sluiten, geeft een pop-up dit aan en vraagt het eerst. Pas na **Ja** start de app één keer Windows PowerShell zonder venster, om Windows om beheerdersrechten te vragen (Windows toont zijn eigen vraag) en dat exemplaar te sluiten; er wordt niets anders uitgevoerd. **Nee** laat alles zoals het is.
+**Force close** (biedt zich aan wanneer u een tweede exemplaar opent terwijl er al één open is): als het open exemplaar als beheerder wordt uitgevoerd en Windows het sluiten weigert, verschijnt er een pop-up met die melding en vraagt het eerst om bevestiging. Pas na **Ja** start de app Windows PowerShell één keer, zonder venster, om Windows om beheerdersrechten te vragen (Windows toont hierbij zijn eigen vraag) en dat exemplaar te sluiten; er wordt niets anders uitgevoerd. **Nee** laat alles zoals het is.
 
-De vraag **Sluiten…?** (weergegeven wanneer **Vraag voor het sluiten** is ingeschakeld) heeft een vakje **Niet nogmaals vragen**: het aanvinken en drukken op **Sluiten** schakelt **Vraag voor het sluiten** uit, en Instellingen schakelt het weer in. Geen andere pop-up heeft zo'n vakje; de Gevaarzone en alles wat bestanden verplaatst of verwijdert vragen elke keer.
+Als het venster lang niet meer reageert (bij het maken van een grote GIF), wordt het nooit automatisch herladen: na een minuut verschijnt een pop-up met de vraag **Verder wachten** of **Herladen** (bij het herladen gaat de GIF die je aan het maken bent verloren).
+
+Als een update misgaat, toont het updatescherm wat er misging, met een code per stap, en **Kopieer de details** (en
+**Sla op als bestand…**) met uw gebruikersnaam, de computernaam, e-mailadressen, sleutels en IP-adressen gemaskeerd. Er wordt niets verzonden.
+
+De vraag **Afsluiten …?** (getoond wanneer **Vragen vóór afsluiten** is ingeschakeld) bevat een **Niet opnieuw vragen**-vakje: als u dit vakje aanvinkt en op **Afsluiten** drukt, wordt **Vragen vóór afsluiten** uitgeschakeld, en in Instellingen kunt u het weer inschakelen. Geen ander pop-upvenster heeft zo'n vakje; de Gevaarzone en alles wat bestanden verplaatst of verwijdert, vraagt elke keer opnieuw.
 
 ## Zelf controleren
 
 - **De code:** alles wat de app uitvoert staat in deze repo (`desktop/` en `web/`).
-- **Gebouwd door GitHub:** elke release wordt gemaakt door GitHub Actions van deze code ([`.github/workflows/build.yml`](.github/workflows/build.yml)), op de eigen machines van GitHub (Windows en Linux); er wordt niets handmatig geüpload. Elke release noemt de commit en linkt naar de exacte build.
-- **Ondertekende verklaringen:** GitHub ondertekent een overzicht van welke build elk bestand heeft gemaakt. Met de [GitHub CLI](https://cli.github.com):
+- **Gebouwd door GitHub:** elke release wordt gemaakt door GitHub Actions uit deze code ([`.github/workflows/build.yml`](.github/workflows/build.yml)), op GitHub's eigen machines (Windows en Linux); er wordt niets handmatig geüpload. Elke release noemt de commit en linkt naar de exacte build.
+- **Ondertekende attestaties:** GitHub ondertekent een record van welke build elk bestand heeft gemaakt. Met de [GitHub CLI](https://cli.github.com):
 
   ```
   gh attestation verify aGoldenGIF.exe -R SirGoldenTaco/agoldengif-public
   gh attestation verify aGoldenGIF.AppImage -R SirGoldenTaco/agoldengif-public
   ```
 
-- **SHA-256 en VirusTotal:** bij elke release worden de SHA-256-hashes van alle bestanden vermeld en een link naar de VirusTotal-scan (ongeveer 70 antivirusprogramma's).
-- **Geen logserver:** de app heeft geen adres waarnaar logs of rapporten worden gestuurd.
-- **Zelf bouwen:** fork de repo en voer de *Build apps* workflow uit, of op je PC (Node.js 22):
+- **SHA-256 en VirusTotal:** elke release bevat de SHA-256 van elk bestand en een link naar de VirusTotal-scan (ongeveer 70 antivirusmotoren).
+- **Geen logserver:** de app heeft geen adres waar logs of rapporten naar worden verzonden.
+- **Zelf bouwen:** fork de repo en voer de *Build apps*-workflow uit, of op je PC (Node.js 22):
 
   ```
   cd desktop
@@ -156,29 +216,32 @@ De vraag **Sluiten…?** (weergegeven wanneer **Vraag voor het sluiten** is inge
   npm run dist:linux    (Linux)
   ```
 
-## Removing it
+## Verwijderen
 
-> ⚠️ **Reset de app** en **Verwijderen** kunnen niet ongedaan worden: ze verwijderen de instellingen, je Claude API-sleutel en de tools die je eraan gekoppeld hebt. **Bestanden die je hebt opgeslagen blijven bestaan** tenzij je de onderstaande vakje aanvinkt.
+> ⚠️ **Reset the app** en **Uninstall** zijn onomkeerbaar: ze verwijderen de instellingen, je AI-sleutels, de foutlog en de tools die je hebt gekozen. **Bestanden die je hebt opgeslagen blijven behouden**, tenzij je het vakje hieronder aanvinkt, en ook de kopieën van Backup blijven behouden (`Backups`, en de locaties die je hebt gekozen): verwijder ze zelf als je ze niet meer wilt.
 
-**Vanuit de app:** Instellingen → **Gevaarlijke zone** (donkerrood, ingeklapt tot je het opent). Druk 3 keer op een knop, dan vraagt de app nog een keer en toont precies wat er gaat en wat er blijft; er gebeurt niets tenzij je Ja zegt.
+**Via de app:** Instellingen → **Danger zone** (donkerrood, ingeklapt tot je het opent). Druk 3 keer op een knop, daarna
+vraagt de app nogmaals om bevestiging en toont precies wat er wordt verwijderd en wat er blijft; er gebeurt niets tenzij je Ja zegt.
 
-- **Reset de app** leegt de `Settings` map en opent deze opnieuw.
-- **Verwijderen** verwijdert de `Settings` en `bin` mappen, de snelkoppelingen en bij het opstarten van Windows (Linux: bij inloggen), en vertelt je
-  waar de .exe zich bevindt (die wordt ook verwijderd als hij zich in de map van de app bevindt; anders moet je hem zelf verwijderen).
-  **GIF's die je hebt opgeslagen blijven bestaan**, tenzij je **Ook mijn opgeslagen bestanden verwijderen (N bestanden, X MB)** aanvinkt (standaard niet aangevinkt). Een map die je zelf hebt gekozen blijft altijd bestaan. De map van de app verdwijnt alleen als er niets meer in zit.
+- **Reset the app** leegt de `Settings`-map en opent deze opnieuw.
+- **Uninstall** verwijdert de `Settings`- en `bin`-mappen, de snelkoppelingen en het opstarten met Windows (Linux: bij aanmelden), en geeft daarna aan
+  waar de .exe staat (deze wordt alleen ook verwijderd als deze zich in de map van de app bevindt; anders verwijder je deze zelf).
+  **GIF's die je hebt opgeslagen blijven behouden**, tenzij je **Also delete my saved files (N files, X MB)** aanvinkt (standaard niet aangevinkt). Een map die
+  je zelf hebt gekozen, blijft altijd behouden. De map van de app wordt alleen verwijderd als er niets meer in staat.
 
 **Handmatig:**
 
-**Windows:** Sluit het (ook vanuit het systeemvak) en verwijder `aGoldenGIF.exe` waar je het ook hebt geplaatst, en vervolgens `C:\Users\<you>\aGolden\aGoldenGIF`
-(de `Files` map bevat wat je hebt opgeslagen: bewaar deze als je hem wilt behouden). Als je *Starten met Windows* hebt ingeschakeld, schakel het dan eerst uit. Tools die je met *Downloaden* hebt gekregen, staan in `%LOCALAPPDATA%\aGolden tools` (andere aGolden apps gebruiken ze ook: verwijder het alleen als niets het nodig heeft).
+**Windows:** Sluit de app (ook via het systeemvak) en verwijder `aGoldenGIF.exe` waar je deze ook hebt geplaatst, daarna `C:\Users\<you>\aGolden\aGoldenGIF`
+(de `Files`-map bevat wat je hebt opgeslagen, en `Backups` bevat de kopieën van Backup: bewaar ze als je ze wilt). Als je *Start with Windows* hebt ingeschakeld, schakel je dit eerst uit. Tools die je hebt verkregen via *Get it* staan in `%LOCALAPPDATA%\aGolden tools` (andere aGolden-apps gebruiken ze ook: verwijder deze map alleen als geen van hen ze nodig heeft).
 
-**Linux:** Sluit het (ook vanuit het systeemvak) en verwijder `aGoldenGIF.AppImage`, en vervolgens `~/aGolden/aGoldenGIF`. Als je *Starten bij inloggen* hebt ingeschakeld,
-schakel het dan eerst uit (of verwijder het bestand in `~/.config/autostart`). Een sleutel die in je systeem keyring is opgeslagen, blijft daar staan totdat je hem verwijdert met de keyring-app van je desktop. Tools staan in `~/.local/share/aGolden tools`.
+**Linux:** Sluit de app (ook via het systeemvak) en verwijder `aGoldenGIF.AppImage`, daarna `~/aGolden/aGoldenGIF`. Als je *Start when I sign in* hebt ingeschakeld,
+schakel je dit eerst uit (of verwijder het bestand in `~/.config/autostart`). Een sleutel die in je systeemkeyring staat, blijft daar staan tot je deze verwijdert
+met de keyring-app van je desktop. Tools staan in `~/.local/share/aGolden tools`.
 
 ## Wat er veranderd is
 
-Bekijk [CHANGELOG.md](CHANGELOG.md).
+Zie [CHANGELOG.md](CHANGELOG.md).
 
-## Licence
+## Licentie
 
-MIT, bekijk [LICENSE](LICENSE). De gratis tools die het gebruikt hebben hun eigen licenties (zie hierboven). Een hobbyproject, geleverd zoals het is, zonder garantie.
+MIT, zie [LICENSE](LICENSE). De gratis tools die het gebruikt, hebben hun eigen licenties (zie hierboven). Een hobbyproject, verstrekt zoals het is, zonder garantie.

@@ -200,6 +200,16 @@ function fontFile() {
 }
 const ffPath = (p) => "'" + p.replace(/\\/g, '/').replace(/:/g, '\\:').replace(/'/g, "\\'") + "'";
 
+// Colour looks (the page shows each one on the video with a CSS filter close to these)
+const LOOKS = {
+  bw: 'hue=s=0',
+  sepia: 'colorchannelmixer=.393:.769:.189:0:.349:.686:.168:0:.272:.534:.131',
+  warm: 'colorchannelmixer=rr=1.12:gg=1.02:bb=.84',      // the page's preview uses the same numbers (index.html lookShow)
+  cool: 'colorchannelmixer=rr=.86:gg=1:bb=1.14',
+  vivid: 'eq=saturation=1.45:contrast=1.08',
+  faded: 'eq=contrast=.85:saturation=.72:brightness=.05',
+};
+
 function filters(s, info, width, fps, extra) {
   const f = [];
   // Smooth the seam: the clip's last moment fades into its first, so the loop has no visible jump.
@@ -219,6 +229,7 @@ function filters(s, info, width, fps, extra) {
   const cw = s.crop ? s.crop.w : info.width;
   if (width && width < cw) f.push(`scale=${width}:-2:flags=lanczos`);
   if (s.flip) f.push('hflip');
+  if (s.look && LOOKS[s.look]) f.push(LOOKS[s.look]);      // before the caption, so the caption stays white
   if (s.caption && s.captionFile) {
     const font = fontFile();
     if (font) {
@@ -376,7 +387,7 @@ async function prepareJob(b, h) {
     const caption = String(b.caption || '').trim().slice(0, 200);
     const data = {
       src: sj.data.work, info, name: String(b.name || sj.data.name || 'clip').replace(/[\\/:*?"<>|]/g, '_').slice(0, 80) || 'clip',
-      start, len, speed, fps, format, mode, crop, seam: mode === 'normal' ? num(b.seam, 0, 3, 0) : 0, width: width && width < cw ? width : 0, loop: b.loop === true, flip: !!b.flip, sound: !!b.sound,
+      start, len, speed, fps, format, mode, crop, seam: mode === 'normal' ? num(b.seam, 0, 3, 0) : 0, width: width && width < cw ? width : 0, loop: b.loop === true, flip: !!b.flip, look: LOOKS[b.look] ? b.look : '', sound: !!b.sound,
       quality: Math.round(num(b.quality, 1, 100, 90)), lossy: Math.round(num(b.lossy, 1, 100, 100)),
       maxBytes: b.maxMB ? Math.round(num(b.maxMB, 0.2, 2000, 0) * 1048576) : 0,
       caption, captionFrom: num(b.captionFrom, 0, 3600, 0), captionTo: num(b.captionTo, 0, 3600, 0), captionPos: b.captionPos === 'top' ? 'top' : 'bottom', captionSize: ['s', 'm', 'l'].includes(b.captionSize) ? b.captionSize : 'm',

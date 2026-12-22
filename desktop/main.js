@@ -4,6 +4,7 @@ require("./self").clean();
 const { app, BrowserWindow, ipcMain, net, shell } = require("electron");
 require("electron").app.on("session-created", (s) => { try { s.setSpellCheckerEnabled(false); s.setSpellCheckerLanguages([]); } catch (e) {} });   // no spelling dictionary downloaded from Google when the app opens
 require("./home").setup();      // everything in C:\Users\<you>\aGolden\<app> (Settings, Files, bin), wherever the .exe is; the old settings folder is moved there once
+require("./backup").setup();      // Backup: the save icon next to Settings (kit backup.js)
 
 // Ctrl + / Ctrl - / Ctrl 0 change the text size (each aGolden page handles it), instead of Electron's own zoom
 app.on("web-contents-created", (_e, wc) => {
@@ -44,7 +45,24 @@ function createWindow() {
   });
   // If the page ever crashes (e.g. out of memory on a huge preview), bring it straight back instead of a blank window
   win.webContents.on("render-process-gone", (_e, d) => { if (d.reason !== "clean-exit" && win && !win.isDestroyed()) setTimeout(() => win.reload(), 500); });
-  win.webContents.on("unresponsive", () => setTimeout(() => { if (win && !win.isDestroyed()) win.reload(); }, 15000));
+  // A long freeze (e.g. a big GIF being made) is not a crash: never reload by itself, as that loses the GIF being worked
+  // on. Only if it is still stuck after a minute, ask; and only reload if it is still stuck when you answer (12-17 sweep)
+  let hung = false, hangT = null, asking = false;
+  const arm = () => {
+    hangT = setTimeout(async () => {
+      hangT = null; if (!hung || !win || win.isDestroyed() || asking) return;
+      asking = true;
+      try {
+        const r = await require("./agdialog").box(win, { type: "warning", title: APP, noLink: true, defaultId: 0, cancelId: 0,
+          message: APP + " isn't responding.", detail: "It may still be busy. Reloading loses the GIF you're working on.",
+          buttons: ["Keep waiting", "Reload"] });
+        if (r.response === 1 && hung && win && !win.isDestroyed()) { hung = false; win.reload(); }
+      } finally { asking = false; }
+      if (hung && win && !win.isDestroyed() && !hangT) arm();      // still stuck after Keep waiting: ask again in a minute
+    }, 60000);
+  };
+  win.webContents.on("unresponsive", () => { hung = true; if (!hangT && !asking) arm(); });
+  win.webContents.on("responsive", () => { hung = false; clearTimeout(hangT); hangT = null; });
   win.loadFile(path.join(__dirname, "web", "index.html"));
   require("./tray").attach(win, { name: "aGoldenGIF", ui: {"row": "toggle", "spots": [["#winCard", "append"]]} });   // the "Minimize to the system tray" switch
 }
@@ -111,6 +129,10 @@ ipcMain.handle("update-install", async (e) => {
       if (total) { const pct = Math.floor((done * 100) / total); if (pct !== last) { last = pct; e.sender.send("update-progress", pct); } }
     }
     await new Promise((r, j) => out.end((err) => (err ? j(err) : r())));
+    // the whole program or nothing (12-17 sweep): a dropped connection must never copy a cut-off file over the app
+    { let sz = -1, mz = ""; try { sz = fs.statSync(tmp).size; const fd = fs.openSync(tmp, "r"), b = Buffer.alloc(2); fs.readSync(fd, b, 0, 2, 0); fs.closeSync(fd); mz = b.toString("latin1"); } catch {}
+      if (sz <= 0 || (total && sz !== total) || mz !== (process.platform === "linux" ? "\x7fE" : "MZ")) { try { fs.rmSync(tmp, { force: true }); } catch {} return { ok: false, error: "incomplete" }; } }
+    if (/[%^&|<>!"]/.test(target) || /[%^&|<>!"]/.test(os.tmpdir())) return { ok: false, error: "odd-path" };      // these break the update script
     if (process.platform === "linux") {           // a new file next to the AppImage, renamed over it, then started
       const next = target + ".new"; fs.copyFileSync(tmp, next); fs.chmodSync(next, 0o755); fs.renameSync(next, target); try { fs.unlinkSync(tmp); } catch {}
       spawn(target, [], { detached: true, stdio: "ignore" }).unref(); setTimeout(() => app.quit(), 300); return { ok: true };
