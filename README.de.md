@@ -1,4 +1,4 @@
-<!-- source-sha256: ba98e80128a0aa6fd2384bde7c02dbdb1f52fecf51fcbe272cdf32a2203849a4 -->
+<!-- source-sha256: fd20879155c5757af12a78512e46340b5abb1409c93085932cb0e12bf7afdf40 -->
 > Diese Seite wurde maschinell übersetzt und kann Fehler enthalten. Maßgeblich ist die englische Seite: [README.md](README.md).
 
 # aGoldenGIF
@@ -75,7 +75,7 @@ Haben Sie ein Tool bereits woanders? Die App findet es auch in seinen üblichen 
 Jeder Schalter startet aus: GIFs aus Links erstellen, ✨ KI, Minimieren und Schließen in den Systembereich, Mit Windows starten (Linux: Beim Anmelden starten), Vor dem Beenden fragen, Beim Starten der App nach Updates suchen, Sofort installieren, wenn ich Nach Updates suchen drücke, und aGoldenHub-Leiste unten in der App anzeigen. Das Thema folgt der hellen oder dunklen Einstellung Ihres Systems, bis Sie eine auswählen. **Einstellungen → KI/Internet:** **Internet** startet aus (während es aus ist, geht nichts in der App online, außer Update-Prüfungen, die eigene Schalter haben; GIFs aus Links erstellen und Holen benötigen es eingeschaltet) und **Wer antwortet ✨** startet auf **Aus** (kein ✨-Button irgendwo, nichts wird jemals an eine KI gesendet). **Sicherung** ist aus. Protokolle werden nur auf diesem Computer gespeichert.
 
 - **In einem breiten Fenster** ist jede Gruppe eine Karte, in 2 oder 3 Spalten, mit einer Suche oben (sie findet auch ähnliche Treffer), und Updates und die Gefahrenzone unten quer. **Wo die App ist** zeigt die .exe (AppImage) mit **Anzeigen** und **Verschieben…** (Mit Windows starten und die Shortcuts folgen ihr).
-- **Sicherung (optional, aus):** das Speichern-Symbol neben Einstellungen. Eine Kopie der App-Einstellungen (Ihre Schlüssel nur in einer kopierten, mit einem Passwort gesperrten Version) geht an die Orte, die Sie wählen: **ein Ordner** (OneDrive-, Google Drive- oder Dropbox-Ordner funktionieren auch), **ein USB-Stick** (kopiert, wenn er eingesteckt ist) oder **WebDAV / Nextcloud** (nur während Internet eingeschaltet ist), bei jeder Änderung, einmal am Tag oder nur, wenn Sie drücken. **Mit einem Passwort sperren** verschlüsselt die Kopie (AES-256-GCM, Schlüssel aus Ihrem Passwort mit scrypt); **Vergleichen** zeigt, was eine Kopie ändern würde, und **Wiederherstellen** stellt sie wieder her. Kopien werden in `C:\Users\<you>\aGolden\aGoldenGIF\Backups` (Linux `~/aGolden/aGoldenGIF/Backups`) und den Orten, die Sie gewählt haben, gespeichert.
+- **Sicherung (optional, aus):** das Speichern-Symbol neben Einstellungen. Eine Kopie der App-Einstellungen (Ihre Schlüssel nur in einer kopierten, mit einem Passwort gesperrten Version) geht an die Orte, die Sie wählen: **ein Ordner** (OneDrive-, Google Drive- oder Dropbox-Ordner funktionieren auch), **ein USB-Stick** (kopiert, wenn er eingesteckt ist) oder **WebDAV / Nextcloud** (nur während Internet eingeschaltet ist), bei jeder Änderung, einmal am Tag oder nur, wenn Sie drücken. **Mit einem Passwort sperren** verschlüsselt die Kopie (AES-256-GCM, Schlüssel aus Ihrem Passwort mit scrypt); **Wiederherstellen** zeigt zuerst, was eine Kopie ändern würde, und stellt sie dann wieder her. Kopien werden in `C:\Users\<you>\aGolden\aGoldenGIF\Backups` (Linux `~/aGolden/aGoldenGIF/Backups`) und den Orten, die Sie gewählt haben, gespeichert.
 - **Protokolle:** die App führt eine kurze Liste ihrer eigenen Fehler nur auf diesem Computer (`Settings\logs\errors.txt`, maximal 512 KB, eine ältere Datei wird behalten; Zurücksetzen leert sie). Nichts wird gesendet. **Meine Protokolle exportieren** speichert eine Kopie, aus der zuerst persönliche Details entfernt wurden (Ihr Benutzername, der Name dieses Computers, Ihr Home-Ordner, E-Mail- und Internetadressen, Schlüssel) und zeigt sie an, bevor Sie sie speichern.
 - **Großer Text:** die Textgröße ist der echte Zoom des Fensters; 150 % und 200 % Text gelten als schmaleres Fenster, wenn das Layout gewählt wird, die oberste Zeile bleibt eine Zeile (Nach Updates suchen und Einstellungen werden bei Bedarf zu Icons), und Pop-ups bleiben innerhalb des Fensters.
 - **Touchscreens:** wischen Sie nach links oder rechts, um Tabs zu wechseln.
@@ -151,6 +151,8 @@ einem .downloads-Ordner innerhalb des gemeinsamen aGolden-Tools-Ordners (nach je
 
 Die Starteinstellung **bring settings from another aGolden app** liest nur die `look.json`-Dateien der anderen aGolden-Apps in
 `C:\Users\<you>\aGolden` (Linux `~/aGolden`), auf diesem Computer.
+
+**Startmenü-Eintrag:** Windows bekommt einen für die App, wenn sie zum ersten Mal eine Meldung zeigt. Bei jedem Start prüft die App, ob dieser Eintrag (und eine an die Taskleiste angeheftete Kopie) die `.exe` öffnet, die Sie behalten, damit Symbol und Eintrag auch nach einem Update funktionieren. Sonst wird im Startmenü nichts angefasst.
 
 ## Lizenzen
 

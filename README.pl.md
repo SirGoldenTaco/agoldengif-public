@@ -1,4 +1,4 @@
-<!-- source-sha256: ba98e80128a0aa6fd2384bde7c02dbdb1f52fecf51fcbe272cdf32a2203849a4 -->
+<!-- source-sha256: fd20879155c5757af12a78512e46340b5abb1409c93085932cb0e12bf7afdf40 -->
 > Ta strona została przetłumaczona maszynowo i może zawierać błędy. Wersją odniesienia jest strona po angielsku: [README.md](README.md).
 
 # aGoldenGIF
@@ -103,7 +103,7 @@ Masz już narzędzie w innym miejscu? Aplikacja znajdzie je również w standard
 Każdy przełącznik jest początkowo wyłączony: Stwórz GIF-y z linków, ✨ AI, Minimalizuj i zamykaj do zasobnika systemowego, Uruchamiaj z Windows (Linux: Uruchamiaj przy logowaniu), Pytaj przed zamknięciem, Sprawdzaj dostępność aktualizacji przy uruchomieniu aplikacji, Instaluj od razu po naciśnięciu Sprawdź dostępność aktualizacji oraz Pokazuj pasek aGoldenHub na dole aplikacji. Motyw podąża za ustawieniem jasnym lub ciemnym systemu, dopóki nie wybierzesz innego. **Ustawienia → AI/Internet:** **Internet** jest początkowo wyłączony (gdy jest wyłączony, nic w aplikacji nie łączy się z internetem, z wyjątkiem sprawdzania aktualizacji, które mają własne przełączniki; Stwórz GIF-y z linków i Pobierz wymagają włączenia) oraz **Kto odpowiada ✨** jest początkowo ustawione na **Wyłączone** (brak przycisku ✨ w żadnym miejscu, nic nie jest wysyłane do AI). **Kopia zapasowa** jest wyłączona. Dzienniki są przechowywane wyłącznie na tym komputerze.
 
 - **W szerokim oknie** każda grupa jest kartą, w 2 lub 3 kolumnach, z jednym polem wyszukiwania na górze (znajduje też podobne dopasowania), a Aktualizacje i Strefa niebezpieczna na dole. **Gdzie jest aplikacja** pokazuje .exe (AppImage) z przyciskami **Pokaż** i **Przenieś…** (Uruchamiaj z Windows i skróty podążają za nią).
-- **Kopia zapasowa (opcjonalna, wyłączona):** ikona zapisu obok Ustawień. Kopia ustawień aplikacji (klucze tylko w kopii zabezpieczonej hasłem) jest wysyłana do wybranych przez Ciebie miejsc: **folder** (działają też foldery OneDrive, Google Drive lub Dropbox), **klucz USB** (kopiowane przy podłączeniu) lub **WebDAV / Nextcloud** (tylko gdy Internet jest włączony), przy każdej zmianie, raz dziennie lub tylko po naciśnięciu. **Zabezpiecz hasłem** szyfruje kopię (AES-256-GCM, klucz z hasła za pomocą scrypt); **Porównaj** pokazuje, co zmieni kopia, a **Przywróć** ją przywraca. Kopie są przechowywane w `C:\Users\<you>\aGolden\aGoldenGIF\Backups` (Linux `~/aGolden/aGoldenGIF/Backups`) oraz w wybranych przez Ciebie miejscach.
+- **Kopia zapasowa (opcjonalna, wyłączona):** ikona zapisu obok Ustawień. Kopia ustawień aplikacji (klucze tylko w kopii zabezpieczonej hasłem) jest wysyłana do wybranych przez Ciebie miejsc: **folder** (działają też foldery OneDrive, Google Drive lub Dropbox), **klucz USB** (kopiowane przy podłączeniu) lub **WebDAV / Nextcloud** (tylko gdy Internet jest włączony), przy każdej zmianie, raz dziennie lub tylko po naciśnięciu. **Zabezpiecz hasłem** szyfruje kopię (AES-256-GCM, klucz z hasła za pomocą scrypt); **Przywróć** najpierw pokazuje, co zmieni kopia, a potem ją przywraca. Kopie są przechowywane w `C:\Users\<you>\aGolden\aGoldenGIF\Backups` (Linux `~/aGolden/aGoldenGIF/Backups`) oraz w wybranych przez Ciebie miejscach.
 - **Dzienniki:** aplikacja przechowuje krótką listę własnych błędów wyłącznie na tym komputerze (`Settings\logs\errors.txt`, maksymalnie 512 KB, zachowywany jeden starszy plik; Reset czyści go). Nic nie jest wysyłane. **Eksportuj moje dzienniki** zapisuje kopię z wcześniej usuniętymi danymi osobowymi (nazwa użytkownika, nazwa tego komputera, folder domowy, adresy e-mail i internetowe, klucze) i pokazuje ją przed zapisaniem.
 - **Duży tekst:** rozmiar tekstu to rzeczywisty zoom okna; tekst 150% i 200% jest traktowany jako węższe okno przy wyborze układu, górny wiersz pozostaje jednym wierszem (Sprawdzaj dostępność aktualizacji i Ustawienia stają się ikonami, gdy to konieczne), a okna wyskakujące pozostają wewnątrz okna.
 - **Ekrany dotykowe:** przesuwaj w lewo lub w prawo, aby zmieniać zakładki.
@@ -180,6 +180,8 @@ folderze .downloads wewnątrz wspólnego folderu narzędzi aGolden (opróżniany
 
 **bring settings from another aGolden app** w konfiguracji startowej odczytuje wyłącznie pliki `look.json` innych aplikacji aGolden w
 `C:\Users\<you>\aGolden` (Linux `~/aGolden`) na tym komputerze.
+
+**Wpis w menu Start:** Windows otrzymuje wpis dla aplikacji, gdy po raz pierwszy pokaże ona powiadomienie. Przy każdym uruchomieniu aplikacja sprawdza, czy ten wpis (i kopia przypięta do paska zadań) otwiera zachowany przez Ciebie plik `.exe`, aby ikona i wpis działały także po aktualizacji. Nic innego w menu Start nie jest zmieniane.
 
 ## Licencje
 

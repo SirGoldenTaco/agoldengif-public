@@ -1,4 +1,4 @@
-<!-- source-sha256: ba98e80128a0aa6fd2384bde7c02dbdb1f52fecf51fcbe272cdf32a2203849a4 -->
+<!-- source-sha256: fd20879155c5757af12a78512e46340b5abb1409c93085932cb0e12bf7afdf40 -->
 > Questa pagina è stata tradotta automaticamente e può contenere errori. La pagina in inglese è il riferimento: [README.md](README.md).
 
 # aGoldenGIF
@@ -75,7 +75,7 @@ Hai già uno strumento altrove? L'app lo trova anche nelle sue cartelle di insta
 Ogni interruttore inizia disattivato: Crea GIF da link, ✨ AI, Minimizza e Chiudi nella barra di sistema, Avvia con Windows (Linux: Avvia quando accedo), Chiedi prima di uscire, Controlla aggiornamenti all'avvio dell'app, Installa subito quando premo Controlla aggiornamenti e Mostra la barra aGoldenHub in basso nell'app. Il tema segue l'impostazione chiara o scura del sistema finché non ne scegli uno. **Impostazioni → AI/Internet:** **Internet** inizia disattivato (mentre è disattivato, nulla nell'app va online tranne i controlli degli aggiornamenti, che hanno i propri interruttori; Crea GIF da link e Ottienilo lo richiedono attivo) e **Chi risponde ✨** inizia su **Disattivato** (nessun pulsante ✨ da nessuna parte, nulla viene mai inviato a un'AI). **Backup** è disattivato. I log sono conservati solo su questo computer.
 
 - **Su una finestra larga** ogni gruppo è una card, in 2 o 3 colonne, con una ricerca in alto (trova anche corrispondenze approssimative), e Aggiornamenti e la Zona pericolosa in basso. **Dove si trova l'app** mostra il .exe (AppImage) con **Mostra** e **Sposta…** (Avvia con Windows e le scorciatoie lo seguono).
-- **Backup (facoltativo, disattivato):** l'icona di salvataggio accanto a Impostazioni. Una copia delle impostazioni dell'app (le tue chiavi solo in una copia bloccata con una password) viene inviata ai luoghi che scegli: **una cartella** (funzionano anche cartelle di OneDrive, Google Drive o Dropbox), **una chiavetta USB** (copiata quando è collegata) o **WebDAV / Nextcloud** (solo mentre Internet è attivo), a ogni modifica, una volta al giorno o solo quando premi. **Blocca con una password** crittografa la copia (AES-256-GCM, chiave derivata dalla tua password con scrypt); **Confronta** mostra cosa cambierebbe una copia e **Ripristina** la ripristina. Le copie sono conservate in `C:\Users\<you>\aGolden\aGoldenGIF\Backups` (Linux `~/aGolden/aGoldenGIF/Backups`) e nei luoghi che hai scelto.
+- **Backup (facoltativo, disattivato):** l'icona di salvataggio accanto a Impostazioni. Una copia delle impostazioni dell'app (le tue chiavi solo in una copia bloccata con una password) viene inviata ai luoghi che scegli: **una cartella** (funzionano anche cartelle di OneDrive, Google Drive o Dropbox), **una chiavetta USB** (copiata quando è collegata) o **WebDAV / Nextcloud** (solo mentre Internet è attivo), a ogni modifica, una volta al giorno o solo quando premi. **Blocca con una password** crittografa la copia (AES-256-GCM, chiave derivata dalla tua password con scrypt); **Riporta indietro** mostra prima cosa cambierebbe una copia, poi la ripristina. Le copie sono conservate in `C:\Users\<you>\aGolden\aGoldenGIF\Backups` (Linux `~/aGolden/aGoldenGIF/Backups`) e nei luoghi che hai scelto.
 - **Log:** l'app mantiene un breve elenco dei propri errori solo su questo computer (`Settings\logs\errors.txt`, al massimo 512 KB, un file più vecchio conservato; Reset lo svuota). Nulla viene inviato. **Esporta i miei log** salva una copia con i dettagli personali rimossi prima (il tuo nome utente, il nome di questo computer, la tua cartella home, indirizzi e-mail e internet, chiavi) e la mostra prima che tu la salvi.
 - **Testo grande:** la dimensione del testo è lo zoom reale della finestra; testo al 150% e 200% conta come una finestra più stretta quando viene scelto il layout, la riga superiore resta una riga (Controlla aggiornamenti e Impostazioni diventano icone se necessario) e i pop-up restano dentro la finestra.
 - **Schermi touch:** scorri a sinistra o a destra per cambiare scheda.
@@ -150,6 +150,8 @@ una cartella .downloads all'interno della cartella strumenti aGolden condivisa (
 
 La configurazione iniziale **bring settings from another aGolden app** legge solo i file `look.json` delle altre app aGolden in
 `C:\Users\<you>\aGolden` (Linux `~/aGolden`), su questo computer.
+
+**Voce del menu Start:** Windows ne riceve una per l'app la prima volta che mostra un avviso. A ogni avvio l'app controlla che questa voce (e una copia aggiunta alla barra delle applicazioni) apra il file `.exe` che conservi, così l'icona e la voce funzionano anche dopo un aggiornamento. Nient'altro nel menu Start viene toccato.
 
 ## Licenze
 

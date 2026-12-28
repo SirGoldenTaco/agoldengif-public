@@ -1,4 +1,4 @@
-<!-- source-sha256: ba98e80128a0aa6fd2384bde7c02dbdb1f52fecf51fcbe272cdf32a2203849a4 -->
+<!-- source-sha256: fd20879155c5757af12a78512e46340b5abb1409c93085932cb0e12bf7afdf40 -->
 > Deze pagina is automatisch vertaald en kan fouten bevatten. De Engelse pagina is de referentie: [README.md](README.md).
 
 # aGoldenGIF
@@ -103,7 +103,7 @@ Heb je al een tool ergens anders? De app vindt deze ook in de gebruikelijke inst
 Elke schakelaar begint uit: GIF's maken uit links, ✨ AI, Minimaliseren en Sluiten naar het systeemvak, Start met Windows (Linux: Start wanneer ik inlog), Vragen voordat ik afsluit, Controleer op updates bij het openen van de app, Direct installeren wanneer ik op Controleer op updates druk, en Toon de aGoldenHub-balk onderaan de app. Het thema volgt de lichte of donkere instelling van je systeem totdat je er zelf een kiest. **Instellingen → AI/Internet:** **Internet** begint uit (terwijl het uit staat, gaat niets in de app online behalve updatecontroles, die hun eigen schakelaars hebben; GIF's maken uit links en Downloaden hebben het aan nodig) en **Wie antwoordt ✨** begint op **Uit** (geen ✨-knop ergens, niets wordt ooit naar een AI gestuurd). **Back-up** is uit. Logs worden alleen op deze computer bewaard.
 
 - **In een breed venster** is elke groep een kaart, in 2 of 3 kolommen, met één zoekbalk bovenaan (die ook nabije matches vindt), en Updates en het Gevaarzone-gedeelte onderaan. **Waar de app staat** toont de .exe (AppImage) met **Toon** en **Verplaatsen…** (Start met Windows en de snelkoppelingen volgen hiermee mee).
-- **Back-up (optioneel, uit):** het bewaaricon naast Instellingen. Een kopie van de app-instellingen (je sleutels alleen in een met een wachtwoord vergrendelde kopie) gaat naar de locaties die je kiest: **een map** (OneDrive-, Google Drive- of Dropbox-mappen werken ook), **een USB-stick** (gekopieerd wanneer deze is aangesloten) of **WebDAV / Nextcloud** (alleen terwijl Internet aan is), bij elke wijziging, eenmaal per dag of alleen wanneer je op de knop drukt. **Vergrendelen met een wachtwoord** versleutelt de kopie (AES-256-GCM, sleutel afgeleid van je wachtwoord met scrypt); **Vergelijken** toont wat een kopie zou wijzigen en **Terugzetten** herstelt deze. Kopieën worden bewaard in `C:\Users\<you>\aGolden\aGoldenGIF\Backups` (Linux `~/aGolden/aGoldenGIF/Backups`) en de locaties die je hebt gekozen.
+- **Back-up (optioneel, uit):** het bewaaricon naast Instellingen. Een kopie van de app-instellingen (je sleutels alleen in een met een wachtwoord vergrendelde kopie) gaat naar de locaties die je kiest: **een map** (OneDrive-, Google Drive- of Dropbox-mappen werken ook), **een USB-stick** (gekopieerd wanneer deze is aangesloten) of **WebDAV / Nextcloud** (alleen terwijl Internet aan is), bij elke wijziging, eenmaal per dag of alleen wanneer je op de knop drukt. **Vergrendelen met een wachtwoord** versleutelt de kopie (AES-256-GCM, sleutel afgeleid van je wachtwoord met scrypt); **Terugzetten** toont eerst wat een kopie zou wijzigen en zet die daarna terug. Kopieën worden bewaard in `C:\Users\<you>\aGolden\aGoldenGIF\Backups` (Linux `~/aGolden/aGoldenGIF/Backups`) en de locaties die je hebt gekozen.
 - **Logs:** de app houdt een korte lijst bij van zijn eigen fouten, alleen op deze computer (`Settings\logs\errors.txt`, maximaal 512 KB, één oudere bestand wordt bewaard; Reset leegt het). Er wordt niets verstuurd. **Mijn logs exporteren** bewaart een kopie waarbij eerst persoonlijke gegevens zijn verwijderd (je gebruikersnaam, de naam van deze computer, je thuismap, e-mail- en internetadressen, sleutels) en toont deze voordat je hem opslaat.
 - **Grote tekst:** tekstgrootte is de echte zoom van het venster; 150% en 200% tekst tellen als een smaller venster wanneer de lay-out wordt gekozen, de bovenste rij blijft één rij (Controleer op updates en Instellingen worden iconen indien nodig), en pop-ups blijven binnen het venster.
 - **Touchscreens:** veeg naar links of rechts om van tab te wisselen.
@@ -174,6 +174,8 @@ een .downloads-map binnen de gedeelde aGolden-toolsmap (geleegd na elk bestand).
 
 De **instellingen overnemen van een andere aGolden-app** in de startopstelling leest alleen de `look.json`-bestanden van
 andere aGolden-apps in `C:\Users\<you>\aGolden` (Linux `~/aGolden`), op deze computer.
+
+**Item in het menu Start:** Windows krijgt er een voor de app zodra die voor het eerst een melding toont. Bij elke start controleert de app of dit item (en een kopie die aan de taakbalk is vastgemaakt) de `.exe` opent die u bewaart, zodat het pictogram en het item ook na een update blijven werken. Verder wordt niets in het menu Start aangeraakt.
 
 ## Licenties
 

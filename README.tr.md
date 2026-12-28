@@ -1,4 +1,4 @@
-<!-- source-sha256: ba98e80128a0aa6fd2384bde7c02dbdb1f52fecf51fcbe272cdf32a2203849a4 -->
+<!-- source-sha256: fd20879155c5757af12a78512e46340b5abb1409c93085932cb0e12bf7afdf40 -->
 > Bu sayfa makine çevirisidir ve hatalar içerebilir. Esas alınan sayfa İngilizce olandır: [README.md](README.md).
 
 # aGoldenGIF
@@ -76,7 +76,7 @@ Zaten başka bir yerde bir aracınız var mı? Uygulama onu standart kurulum kla
 Her anahtar kapalı olarak başlar: Bağlantılardan GIF oluştur, ✨ AI, Sistem tepsisine küçült ve kapat, Windows ile başlat (Linux: Giriş yaptığımda başlat), Kapatmadan önce sor, Uygulama açıldığında güncellemeleri kontrol et, Güncellemeleri kontrol et'e bastığımda hemen yükle ve Uygulamanın alt kısmında aGoldenHub çubuğunu göster. Tema, siz bir seçim yapana kadar sisteminizin açık veya koyu ayarını takip eder. **Ayarlar → AI/İnternet:** **İnternet** kapalı olarak başlar (kapalıyken, kendi anahtarlarına sahip güncelleme kontrolleri dışında uygulamada hiçbir şey çevrimiçi olmaz; Bağlantılardan GIF oluştur ve Hemen al bunun açık olmasını gerektirir) ve **✨ Kim yanıtlar** **Kapalı** olarak başlar (hiçbir yerde ✨ düğmesi yok, hiçbir şey bir yapay zekaya gönderilmez). **Yedekleme** kapalıdır. Kayıtlar yalnızca bu bilgisayarda tutulur.
 
 - **Geniş bir pencerede** her grup, üstte tek bir arama kutusuyla (yakın eşleşmeleri de bulur) 2 veya 3 sütun halinde kart olarak görünür ve Güncellemeler ile Tehlike bölgesi altta tam genişlikte yer alır. **Uygulamanın konumu**, .exe'yi (AppImage) **Göster** ve **Taşı…** ile gösterir (Windows ile başlat ve kısayollar buna uyar).
-- **Yedekleme (isteğe bağlı, kapalı):** Ayarlar'ın yanındaki kayıt simgesi. Uygulamanın ayarlarının bir kopyası (anahtarlarınız yalnızca şifreyle kilitli bir kopyada) seçtiğiniz yerlere gider: **bir klasör** (OneDrive, Google Drive veya Dropbox klasörleri de işe yarar), **bir USB anahtar** (takıldığında kopyalanır) veya **WebDAV / Nextcloud** (yalnızca İnternet açıkken), her değişiklikte, günde bir kez veya yalnızca siz bastığınızda. **Şifreyle kilitle** kopyayı şifreler (AES-256-GCM, anahtar şifrenizden scrypt ile türetilir); **Karşılaştır** bir kopyanın neyi değiştireceğini gösterir ve **Geri getir** onu geri yükler. Kopyalar `C:\Users\<you>\aGolden\aGoldenGIF\Backups` (Linux `~/aGolden/aGoldenGIF/Backups`) ve seçtiğiniz yerlerde tutulur.
+- **Yedekleme (isteğe bağlı, kapalı):** Ayarlar'ın yanındaki kayıt simgesi. Uygulamanın ayarlarının bir kopyası (anahtarlarınız yalnızca şifreyle kilitli bir kopyada) seçtiğiniz yerlere gider: **bir klasör** (OneDrive, Google Drive veya Dropbox klasörleri de işe yarar), **bir USB anahtar** (takıldığında kopyalanır) veya **WebDAV / Nextcloud** (yalnızca İnternet açıkken), her değişiklikte, günde bir kez veya yalnızca siz bastığınızda. **Şifreyle kilitle** kopyayı şifreler (AES-256-GCM, anahtar şifrenizden scrypt ile türetilir); **Geri getir** önce bir kopyanın neyi değiştireceğini gösterir, sonra onu geri yükler. Kopyalar `C:\Users\<you>\aGolden\aGoldenGIF\Backups` (Linux `~/aGolden/aGoldenGIF/Backups`) ve seçtiğiniz yerlerde tutulur.
 - **Kayıtlar:** uygulama, kendi hatalarının kısa bir listesini yalnızca bu bilgisayarda tutar (`Settings\logs\errors.txt`, en fazla 512 KB, bir eski dosya saklanır; Sıfırla bunu boşaltır). Hiçbir şey gönderilmez. **Kayıtlarımı dışa aktar**, önce kişisel ayrıntıları (kullanıcı adınız, bu bilgisayarın adı, ana dizininiz, e-posta ve internet adresleri, anahtarlar) çıkararak bir kopya kaydeder ve kaydetmeden önce gösterir.
 - **Büyük metin:** metin boyutu pencerenin gerçek yakınlaştırmasıdır; 150% ve 200% metin, yerleşim seçilirken daha dar bir pencere sayılır, üst satır tek satır olarak kalır (Gerekirse Güncellemeleri kontrol et ve Ayarlar simgeye dönüşür) ve açılır pencereler pencere içinde kalır.
 - **Dokunmatik ekranlar:** sekmeler arasında geçiş yapmak için sola veya sağa kaydırın.
@@ -145,6 +145,8 @@ paylaşılan aGolden araçlar klasörünün içindeki .downloads klasöründe (h
 
 Başlangıç ayarlarının **diğer bir aGolden uygulamasından ayarları getir** özelliği, yalnızca bu bilgisayardaki diğer aGolden uygulamalarının `look.json` dosyalarını okur
 `C:\Users\<you>\aGolden` (Linux `~/aGolden`).
+
+**Başlat menüsü girdisi:** Uygulama ilk kez bir bildirim gösterdiğinde Windows'ta onun için bir girdi oluşur. Uygulama her açılışta bu girdinin (ve görev çubuğuna sabitlenmiş kopyasının) sakladığınız `.exe` dosyasını açtığını denetler; böylece simgesi ve girdi güncellemeden sonra da çalışır. Başlat menüsünde başka hiçbir şeye dokunulmaz.
 
 ## Lisanslar
 

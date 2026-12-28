@@ -1,4 +1,4 @@
-<!-- source-sha256: ba98e80128a0aa6fd2384bde7c02dbdb1f52fecf51fcbe272cdf32a2203849a4 -->
+<!-- source-sha256: fd20879155c5757af12a78512e46340b5abb1409c93085932cb0e12bf7afdf40 -->
 > Esta página foi traduzida automaticamente e pode conter erros. A página em inglês é a referência: [README.md](README.md).
 
 # aGoldenGIF
@@ -76,7 +76,7 @@ Já tem uma ferramenta em outro lugar? O aplicativo também a encontra em suas p
 Todas as alternâncias começam desligadas: Criar GIFs a partir de links, ✨ IA, Minimizar e Fechar para a bandeja do sistema, Iniciar com o Windows (Linux: Iniciar quando eu fizer login), Perguntar antes de sair, Verificar atualizações ao abrir o aplicativo, Instalar imediatamente quando eu pressionar Verificar atualizações e Mostrar a barra do aGoldenHub na parte inferior do aplicativo. O tema segue a configuração de claro ou escuro do seu sistema até que você escolha um. **Configurações → IA/Internet:** **Internet** começa desligado (enquanto está desligado, nada no aplicativo vai para a internet, exceto as verificações de atualização, que têm suas próprias alternâncias; Criar GIFs a partir de links e Obter precisam que esteja ligado) e **Quem responde ✨** começa em **Desligado** (nenhum botão ✨ em lugar nenhum, nada é enviado para uma IA). **Backup** está desligado. Os logs são mantidos apenas neste computador.
 
 - **Em uma janela larga**, cada grupo é um cartão, em 2 ou 3 colunas, com uma busca no topo (ela também encontra correspondências próximas), e Atualizações e a Zona de Perigo na parte inferior. **Onde o aplicativo está** mostra o .exe (AppImage) com **Mostrar** e **Mover…** (Iniciar com o Windows e os atalhos o seguem).
-- **Backup (opcional, desligado):** o ícone de salvar ao lado de Configurações. Uma cópia das configurações do aplicativo (suas chaves apenas em uma cópia bloqueada com uma senha) vai para os lugares que você escolher: **uma pasta** (pastas do OneDrive, Google Drive ou Dropbox também funcionam), **uma chave USB** (copiada quando está conectada) ou **WebDAV / Nextcloud** (apenas enquanto Internet está ligado), a cada alteração, uma vez por dia ou apenas quando você pressionar. **Bloquear com uma senha** criptografa a cópia (AES-256-GCM, chave a partir da sua senha com scrypt); **Comparar** mostra o que uma cópia alteraria e **Restaurar** a recupera. As cópias são mantidas em `C:\Users\<you>\aGolden\aGoldenGIF\Backups` (Linux `~/aGolden/aGoldenGIF/Backups`) e nos lugares que você escolheu.
+- **Backup (opcional, desligado):** o ícone de salvar ao lado de Configurações. Uma cópia das configurações do aplicativo (suas chaves apenas em uma cópia bloqueada com uma senha) vai para os lugares que você escolher: **uma pasta** (pastas do OneDrive, Google Drive ou Dropbox também funcionam), **uma chave USB** (copiada quando está conectada) ou **WebDAV / Nextcloud** (apenas enquanto Internet está ligado), a cada alteração, uma vez por dia ou apenas quando você pressionar. **Bloquear com uma senha** criptografa a cópia (AES-256-GCM, chave a partir da sua senha com scrypt); **Restaurar** mostra primeiro o que uma cópia mudaria e depois a restaura. As cópias são mantidas em `C:\Users\<you>\aGolden\aGoldenGIF\Backups` (Linux `~/aGolden/aGoldenGIF/Backups`) e nos lugares que você escolheu.
 - **Logs:** o aplicativo mantém uma lista curta dos próprios erros apenas neste computador (`Settings\logs\errors.txt`, no máximo 512 KB, um arquivo mais antigo mantido; Reset o esvazia). Nada é enviado. **Exportar meus logs** salva uma cópia com os detalhes pessoais removidos primeiro (seu nome de usuário, o nome deste computador, sua pasta inicial, endereços de e-mail e internet, chaves) e a mostra antes de você salvá-la.
 - **Texto grande:** o tamanho do texto é o zoom real da janela; texto de 150% e 200% conta como uma janela mais estreita quando o layout é escolhido, a linha do topo permanece uma linha (Verificar atualizações e Configurações se tornam ícones quando necessário) e as janelas pop-up permanecem dentro da janela.
 - **Telas de toque:** deslize para a esquerda ou para a direita para mudar de abas.
@@ -152,6 +152,8 @@ uma pasta .downloads dentro da pasta compartilhada de ferramentas aGolden (esvaz
 
 A configuração inicial **trazer configurações de outro app aGolden** lê apenas os arquivos `look.json` dos outros apps aGolden em
 `C:\Users\<you>\aGolden` (Linux `~/aGolden`), neste computador.
+
+**Entrada no menu Iniciar:** O Windows recebe uma para o aplicativo na primeira vez que ele mostra um aviso. A cada início, o aplicativo verifica se essa entrada (e uma cópia fixada na barra de tarefas) abre o `.exe` que você guarda, para que o ícone e a entrada continuem funcionando depois de uma atualização. Nada mais no menu Iniciar é alterado.
 
 ## Licenças
 
