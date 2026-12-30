@@ -1,5 +1,7 @@
-<!-- source-sha256: fd20879155c5757af12a78512e46340b5abb1409c93085932cb0e12bf7afdf40 -->
+<!-- source-sha256: fbd7c684af028ec7d00fcc6ea6682f488a21d411165943896c682ac6a57c861d -->
 > Эта страница переведена автоматически и может содержать ошибки. Основной считается страница на английском: [README.md](README.md).
+
+<p align="center"><img src="docs/screenshots/banner.png" alt="aGoldenGIF" width="100%"></p>
 
 # aGoldenGIF
 
@@ -214,7 +216,7 @@ GPL в сборках BtbN; gifski: AGPL-3.0; yt-dlp: Unlicense; ImageMagick: с
 
 ## Что изменилось
 
-См. [CHANGELOG.md](CHANGELOG.md).
+См. [CHANGELOG.md](CHANGELOG.md). В приложении: **Настройки → Предложить идею или сообщить об ошибке** (открывает эту страницу; само приложение ничего не отправляет).
 
 ## Лицензия
 

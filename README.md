@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/screenshots/banner.png" alt="aGoldenGIF" width="100%"></p>
+
 # aGoldenGIF
 
 Makes smooth, small GIFs from your videos, on your own computer. For Windows and Linux.
@@ -249,7 +251,7 @@ it with your desktop's keyring app. Tools are in `~/.local/share/aGolden tools`.
 
 ## What changed
 
-See [CHANGELOG.md](CHANGELOG.md).
+See [CHANGELOG.md](CHANGELOG.md). In the app: **Settings → Suggest or report a bug** (it opens this page; the app itself sends nothing).
 
 ## Licence
 

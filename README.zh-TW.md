@@ -1,5 +1,7 @@
-<!-- source-sha256: fd20879155c5757af12a78512e46340b5abb1409c93085932cb0e12bf7afdf40 -->
+<!-- source-sha256: fbd7c684af028ec7d00fcc6ea6682f488a21d411165943896c682ac6a57c861d -->
 > 本頁面為機器翻譯，可能有錯誤。以英文頁面為準：[README.md](README.md)
+
+<p align="center"><img src="docs/screenshots/banner.png" alt="aGoldenGIF" width="100%"></p>
 
 # aGoldenGIF
 
@@ -192,7 +194,7 @@ Move…** 可為您執行此操作：它會將應用程式複製到您選擇的�
 
 ## 更新內容
 
-請參閱 [CHANGELOG.md](CHANGELOG.md)。
+請參閱 [CHANGELOG.md](CHANGELOG.md)。在應用程式中：**設定 → 提出建議或回報錯誤**（會開啟此頁面；應用程式本身不傳送任何內容）。
 
 ## 授權
 

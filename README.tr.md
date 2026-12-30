@@ -1,5 +1,7 @@
-<!-- source-sha256: fd20879155c5757af12a78512e46340b5abb1409c93085932cb0e12bf7afdf40 -->
+<!-- source-sha256: fbd7c684af028ec7d00fcc6ea6682f488a21d411165943896c682ac6a57c861d -->
 > Bu sayfa makine çevirisidir ve hatalar içerebilir. Esas alınan sayfa İngilizce olandır: [README.md](README.md).
+
+<p align="center"><img src="docs/screenshots/banner.png" alt="aGoldenGIF" width="100%"></p>
 
 # aGoldenGIF
 
@@ -210,7 +212,7 @@ kaldırana kadar orada kalır. Araçlar `~/.local/share/aGolden tools` konumunda
 
 ## Neler değişti
 
-[CHANGELOG.md](CHANGELOG.md) dosyasına bakın.
+[CHANGELOG.md](CHANGELOG.md) dosyasına bakın. Uygulamada: **Ayarlar → Fikir öner veya hata bildir** (bu sayfayı açar; uygulamanın kendisi hiçbir şey göndermez).
 
 ## Lisans
 

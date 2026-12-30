@@ -1,5 +1,7 @@
-<!-- source-sha256: fd20879155c5757af12a78512e46340b5abb1409c93085932cb0e12bf7afdf40 -->
+<!-- source-sha256: fbd7c684af028ec7d00fcc6ea6682f488a21d411165943896c682ac6a57c861d -->
 > 本页面为机器翻译，可能存在错误。以英文页面为准：[README.md](README.md)
+
+<p align="center"><img src="docs/screenshots/banner.png" alt="aGoldenGIF" width="100%"></p>
 
 # aGoldenGIF
 
@@ -184,7 +186,7 @@ GIF 由您电脑上的免费工具生成。**设置 → 工具** 会列出每个
 
 ## 更新内容
 
-参见 [CHANGELOG.md](CHANGELOG.md)。
+参见 [CHANGELOG.md](CHANGELOG.md)。在应用中：**设置 → 提出建议或报告错误**（会打开此页面；应用本身不发送任何内容）。
 
 ## 许可证
 

@@ -1,5 +1,7 @@
-<!-- source-sha256: fd20879155c5757af12a78512e46340b5abb1409c93085932cb0e12bf7afdf40 -->
+<!-- source-sha256: fbd7c684af028ec7d00fcc6ea6682f488a21d411165943896c682ac6a57c861d -->
 > このページは機械翻訳されており、誤りが含まれている可能性があります。英語のページが基準です: [README.md](README.md)
+
+<p align="center"><img src="docs/screenshots/banner.png" alt="aGoldenGIF" width="100%"></p>
 
 # aGoldenGIF
 
@@ -195,7 +197,7 @@ GIF は、お使いのコンピューター上の無料ツールによって作�
 
 ## 変更点
 
-[CHANGELOG.md](CHANGELOG.md) を参照してください。
+[CHANGELOG.md](CHANGELOG.md) を参照してください。アプリ内では **設定 → アイデアの提案・不具合の報告** から（このページが開きます。アプリ自体は何も送信しません）。
 
 ## ライセンス
 
